@@ -25,19 +25,18 @@ Rather than an Eclipse `RESTART`-based warm start, every stage reruns every
 realization (ensemble and truth) from the beginning with the full control
 history applied so far. This is simpler and more robust -- no schedule/deck
 surgery needed at runtime, no restart-file bookkeeping -- at the cost of
-some redundant simulation. `data/Egg_CCS/WAG_BASE_RESTART` shows the
-`RESTART` mechanism does exist and work in this codebase if a future version
-of the loop wants to warm-start instead.
+some redundant simulation. A future version of the loop could warm-start
+from a `RESTART` file instead, if that redundancy becomes a problem.
 
-## Why PERMX, not the SPE10 layer-21 ensemble
+## Why PERMX, not a discrete relperm-curve pick
 
-An early version of this plan used `data/SPE10/spe10_layer21_ensemble`,
-whose uncertain parameter is *which* of 16 pre-baked relative-permeability
-curves each realization uses -- a discrete pick, not a continuous field
-ES-MDA can update. The Egg model's uncertainty is the full permeability
-field itself (100 open-source realizations), which is exactly what ES-MDA
-is meant for, and matches the thesis's own real (non-toy) CLRM experiment.
-See `data/Egg/README.md` for how the deck/data were adapted for this.
+An early version of this plan used an ensemble whose uncertain parameter was
+*which* of several pre-baked relative-permeability curves each realization
+uses -- a discrete pick, not a continuous field ES-MDA can update. The Egg
+model's uncertainty is the full permeability field itself (100 open-source
+realizations), which is exactly what ES-MDA is meant for, and matches the
+thesis's own real (non-toy) CLRM experiment. See `data/Egg/README.md` for
+how the deck/data were adapted for this.
 
 ## Running the demo
 
@@ -136,5 +135,6 @@ so its substituted value is a plain inline value/array (e.g.
 `PERMX\n$PERMFILE\n/` or `300*$POROSITY /`, *not* inside an `INCLUDE`, since
 later generations substitute raw numbers, not a filename), and (2)
 `WCONPROD`/`WCONINJE`-style control blocks with per-stage `$CONTROLNAMEk`
-placeholders between `TSTEP` groups, following the exact convention already
-used by `data/SPE10/spe10_layer21_ensemble/ECL_5SPOT_5C.DATA`.
+placeholders between `TSTEP` groups, following the same convention already
+used by `data/Egg/Egg_Model_Data_Files_v2/Eclipse/EGG_CLRM.DATA` and
+`data/SPE1_Ensemble/SPE1_CLRM.DATA`.

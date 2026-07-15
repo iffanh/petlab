@@ -29,9 +29,10 @@ ensemble of 100 equiprobable permeability realizations.
     checkpoints of 40x30-day `TSTEP`s each (same total 3600-day / ~9.86 year
     horizon and time discretization as the original schedule, just with
     control breakpoints inserted), with `$PRODnBHP{stage}` / `$INJECTnRATE{stage}`
-    placeholders following the exact convention already used by
-    `data/SPE10/spe10_layer21_ensemble/ECL_5SPOT_5C.DATA`. This is inlined
-    directly into `EGG_CLRM.DATA` rather than a separate `INCLUDE`d file --
+    placeholders between `TSTEP` groups (same convention as
+    `data/SPE1_Ensemble/SPE1_CLRM.DATA`'s `$PRODRATE{stage}`/`$INJRATE{stage}`).
+    This is inlined directly into `EGG_CLRM.DATA` rather than a separate
+    `INCLUDE`d file --
     `petlab.deck.apply_controls` only rewrites the one `.DATA` file it's
     given, it doesn't follow into includes, so every `$PLACEHOLDER` a control
     or parameter needs to reach must live in that one file (the original

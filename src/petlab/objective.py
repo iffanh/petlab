@@ -234,9 +234,8 @@ def snap_controls_to_valid_locations(controls: list[ControlSpec], pairs: list[li
 
     This is a generalization of a hardcoded 2-pair snap that used to live
     directly in ``optimize_ensemble.cost_function``, for well-placement
-    problems (e.g. ``data/Egg_CCS``) where the optimizer works with
-    continuous coordinates but the deck only accepts a fixed set of valid
-    grid locations.
+    problems where the optimizer works with continuous coordinates but the
+    deck only accepts a fixed set of valid grid locations.
     """
 
     if not pairs:

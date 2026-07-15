@@ -3,8 +3,8 @@ history-match backend needs, from a completed :class:`petlab.ensemble.Study`
 and its ``historymatching`` config section.
 
 This is only used by the *standalone* ``historymatch`` CLI command, matching
-a real/recorded field-history dataset (as the old ``hm_ensemble.py`` did --
-see e.g. ``data/SPE10/spe10model2``). :mod:`petlab.clrm` does not use this: it
+a real/recorded field-history dataset (as the old ``hm_ensemble.py`` did).
+:mod:`petlab.clrm` does not use this: it
 builds its "truth" data directly from the held-out realization's own
 extraction, in the same run.
 """

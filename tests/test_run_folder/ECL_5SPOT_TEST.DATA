@@ -3,7 +3,7 @@ TITLE
 ECL 5-SPOT 60x60
 
 -- PATHS
--- '$ECLINC' '../../data/SPE10/spe10_layer21/include/' /
+-- '$ECLINC' './include/' /
 -- /
 
 
@@ -97,28 +97,28 @@ TOPS
 -- ____________________________________________________
 -- PERMX
 INCLUDE
-'../../data/SPE10/spe10_layer21/include/permx_01_lyr_21X.INC' /
+'./include/permx_01_lyr_21X.INC' /
 -- '$ECLINC/permx_01_lyr_21X.INC' /
 -- 'permporo_lyr21/permx_21_lyr.in' /
 
 -- ____________________________________________________
 -- PERMY
 INCLUDE
-'../../data/SPE10/spe10_layer21/include/permy_01_lyr_21X.INC' /
+'./include/permy_01_lyr_21X.INC' /
 -- '$ECLINC/permy_01_lyr_21X.INC' /
 -- 'permporo_lyr21/permy_21_lyr.in' /
 
 -- ____________________________________________________
 -- PERMZ
 INCLUDE
-'../../data/SPE10/spe10_layer21/include/permz_01_lyr_21X.INC' /
+'./include/permz_01_lyr_21X.INC' /
 --'$ECLINC/permz_01_lyr_21X.INC' /
 --'permporo_lyr21/permz_21_lyr.in' /
 
 -- ____________________________________________________
 -- PORO
 INCLUDE
-'../../data/SPE10/spe10_layer21/include/poro_01_lyr_21X.INC' /
+'./include/poro_01_lyr_21X.INC' /
 -- '$ECLINC/poro_01_lyr_21X.INC' /
 --'permporo_lyr21/poro_21_lyr.in' /
 
@@ -129,11 +129,11 @@ PROPS
 -- PVT
 
 INCLUDE
-'../../data/SPE10/spe10_layer21/include/ECL_5SPOT_PROPS_PVDO_MULT_MRST.INC' /
+'./include/ECL_5SPOT_PROPS_PVDO_MULT_MRST.INC' /
 -- '$ECLINC/ECL_5SPOT_PROPS_PVDO_MULT_MRST.INC' /
 
 INCLUDE
-'../../data/SPE10/spe10_layer21/include/ECL_5SPOT_PROPS_MRST.INC' /
+'./include/ECL_5SPOT_PROPS_MRST.INC' /
 -- '$ECLINC/ECL_5SPOT_PROPS_MRST.INC' /
 
 -- ____________________________________________________
