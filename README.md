@@ -35,8 +35,10 @@ scripts under `examples/` don't need to change.
   package, see `pyproject.toml`'s `[project.optional-dependencies]`) --
   see `petlab.optimization.extras`.
 - **Closed-loop management**: `petlab clrm` runs the actual receding-horizon
-  MPC loop (thesis Ch. 7) -- see `docs/CLRM.md` and the Egg model demo under
-  `data/Egg/`.
+  MPC loop (thesis Ch. 7) -- see `docs/CLRM.md`. Two demos are included:
+  `data/SPE1_Ensemble/SPE1_CLRM.json` (seconds per simulation, good for
+  checking the pipeline end-to-end quickly) and `data/Egg/Egg_CLRM.json`
+  (the real, thesis-scale case -- hours per run).
 
 ## Configuring a study
 

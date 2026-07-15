@@ -138,9 +138,13 @@ def cmd_clrm(args: argparse.Namespace) -> None:
 
     print(f"CLRM run '{result.name}' finished after {len(result.stages)} stage(s)")
     for s in result.stages:
+        rmse = ", ".join(
+            f"{name}: {s.parameter_rmse_before[name]:.3g} -> {s.parameter_rmse_after[name]:.3g}"
+            for name in s.parameter_rmse_before
+        )
         print(
             f"  stage {s.stage} (t<={s.checkpoint_years:.2f}y): predicted={s.predicted_objective:.3g} "
-            f"truth_so_far={s.truth_objective_so_far:.3g} log-PERMX RMSE {s.log_permx_rmse_before:.3g} -> {s.log_permx_rmse_after:.3g}"
+            f"truth_so_far={s.truth_objective_so_far:.3g} parameter RMSE {rmse}"
         )
     print(f"Final true objective (applying the fully-decided controls to the truth model): {result.final_truth_objective:.3g}")
     print(f"Results saved under {result.output_dir}/clrm_result.json")

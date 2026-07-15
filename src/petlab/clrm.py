@@ -10,12 +10,21 @@ Per stage:
    the rest) on the held-out truth realization.
 3. **Truncate & history-match**: truncate the truth's production data to
    this stage's checkpoint, then run ES-MDA (PLSR-reduced --
-   ``historymatch.esmda.update_plsr``) on the ensemble's log-PERMX field
-   against it.
-4. **Regenerate** the ensemble's decks with the posterior PERMX field
+   ``historymatch.esmda.update_plsr``) on the ensemble's uncertain
+   parameters against it.
+4. **Regenerate** the ensemble's decks with the posterior parameter values
    (``IncrementalValue``, reading the ``.npy`` files this step writes)
-   instead of the original ``IncrementalArray`` pick, becoming the "current
+   instead of however they were sampled originally, becoming the "current
    ensemble" for the next stage.
+
+``config.updated_parameters`` names one or more ``ParameterSpec``s to run
+ES-MDA on. Each one's *sampled value* (recorded by ``ensemble.create`` in
+``Study.sampled_parameters``, whether it's a single scalar -- e.g. SPE1's
+``$PERMX1``/``$POROSITY`` -- or a full field -- e.g. Egg's ``$PERMFILE``) is
+used directly; there's no need to re-extract anything from simulator output,
+since the deck's input values don't change during simulation. Anything
+named "PERM" is log-transformed before the update and exponentiated back
+after, matching the convention used everywhere else in this repo.
 
 Re-simulation strategy: every stage reruns every realization (ensemble and
 truth) from t=0 with the full control history so far, rather than an
@@ -43,8 +52,8 @@ class StageDiagnostics:
     x_best: list[float]
     predicted_objective: float
     truth_objective_so_far: float
-    log_permx_rmse_before: float
-    log_permx_rmse_after: float
+    parameter_rmse_before: dict[str, float]
+    parameter_rmse_after: dict[str, float]
     n_evaluations: int
 
 
@@ -84,24 +93,82 @@ def _make_stage_evaluator(config: EnsembleConfig, study: ensemble.Study, simulat
     return cf, eqs, ineqs
 
 
-def _with_permx_from_posterior(config: EnsembleConfig, updated_parameter: str, npy_prefix: str) -> EnsembleConfig:
-    """Return a copy of ``config`` whose ``updated_parameter`` (e.g.
-    ``$PERMFILE``) now reads the ES-MDA posterior ``.npy`` files at
-    ``{npy_prefix}{case_number}.npy`` instead of picking one of the original
-    pre-generated realizations."""
+def _is_log_transformed(param_name: str) -> bool:
+    """Matches the convention used everywhere else in this repo
+    (``hm_ensemble.get_static3d``'s ``if 'PERM' in model``): permeability-like
+    parameters are updated in log space, everything else in linear space."""
+    return "PERM" in param_name.upper()
+
+
+def _updated_parameter_matrix(study: ensemble.Study, param_names: list[str]) -> tuple[np.ndarray, list[tuple[int, int]]]:
+    """Build the (Ne, Nc_total) ES-MDA parameter matrix by horizontally
+    concatenating each named parameter's *sampled* value (as recorded by
+    ``ensemble.create``, not re-extracted from simulator output) across
+    realizations. Each parameter may be a scalar (one column) or a full
+    field (many columns). Returns the matrix and, per parameter, the
+    ``(start, stop)`` column range it occupies -- needed to split the
+    posterior back apart afterwards."""
+
+    names = list(study.sampled_parameters.keys())
+    columns = []
+    ranges = []
+    offset = 0
+    for p in param_names:
+        values = np.array([np.atleast_1d(study.sampled_parameters[n][p]) for n in names], dtype=float)
+        if _is_log_transformed(p):
+            values = np.log(values)
+        columns.append(values)
+        ranges.append((offset, offset + values.shape[1]))
+        offset += values.shape[1]
+
+    return np.concatenate(columns, axis=1), ranges
+
+
+def _save_posterior(m_post: np.ndarray, ranges: list[tuple[int, int]], param_names: list[str], case_numbers: list[int], posterior_dir: str) -> dict[str, str]:
+    """Split ``m_post`` back into one block per parameter, undo the
+    log-transform where it was applied, and save one ``.npy`` per
+    (parameter, realization). Returns ``{param_name: npy_prefix}`` --
+    ``f"{prefix}{case_number}.npy"`` is where that realization's posterior
+    value for that parameter lives."""
+
+    Path(posterior_dir).mkdir(parents=True, exist_ok=True)
+    prefixes = {}
+    for p, (lo, hi) in zip(param_names, ranges):
+        block = m_post[:, lo:hi]
+        if _is_log_transformed(p):
+            block = np.exp(block)
+        prefix = os.path.join(posterior_dir, f"{p.lstrip('$')}_")
+        for row, case_number in zip(block, case_numbers):
+            np.save(f"{prefix}{case_number}.npy", row)
+        prefixes[p] = prefix
+
+    return prefixes
+
+
+def _parameter_rmse(matrix: np.ndarray, ranges: list[tuple[int, int]], param_names: list[str], truth_row: np.ndarray) -> dict[str, float]:
+    """Per-parameter RMSE between the ensemble mean and the (known, since
+    this is a synthetic-truth experiment) truth value -- a diagnostic only,
+    not something a real deployment could compute against a real reservoir."""
+
+    ensemble_mean = np.mean(matrix, axis=0)
+    return {
+        p: float(np.sqrt(np.mean((ensemble_mean[lo:hi] - truth_row[lo:hi]) ** 2)))
+        for p, (lo, hi) in zip(param_names, ranges)
+    }
+
+
+def _with_posterior_parameters(config: EnsembleConfig, param_names: list[str], prefixes: dict[str, str]) -> EnsembleConfig:
+    """Return a copy of ``config`` whose named parameters now read the
+    ES-MDA posterior ``.npy`` files instead of however they were sampled for
+    this generation (``SingleValue``, ``IncrementalArray``, ...)."""
 
     new_params = []
     for p in config.parameters:
-        if p.name == updated_parameter:
-            new_params.append(ParameterSpec(name=p.name, type="IncrementalValue", distribution={"parameters": {"prefix": npy_prefix, "suffix": ".npy"}}))
+        if p.name in prefixes:
+            new_params.append(ParameterSpec(name=p.name, type="IncrementalValue", distribution={"parameters": {"prefix": prefixes[p.name], "suffix": ".npy"}}))
         else:
             new_params.append(p)
     return dc_replace(config, parameters=new_params)
-
-
-def _log_permx_matrix(study: ensemble.Study) -> np.ndarray:
-    names = list(study.static3d.keys())
-    return np.log(np.array([np.load(study.static3d[n]["PERMX"]) for n in names]))
 
 
 def _truncate_and_build_hm_data(prior_study: ensemble.Study, truth_study: ensemble.Study, checkpoint_years: float) -> tuple[np.ndarray, np.ndarray]:
@@ -144,7 +211,7 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
     # Each generation's base decks get their own directory: `ensemble.create`
     # writes to `{storage_dir}/BASE_{config.name}/...`, and `config.name`
     # doesn't change between generations (only `parameters` does, via
-    # `_with_permx_from_posterior`), so reusing one `storage_dir` across
+    # `_with_posterior_parameters`), so reusing one `storage_dir` across
     # stages would silently alias stage N's file *paths* onto stage N+1's
     # (different-content) decks -- and `ensemble.simulate`'s cache is keyed
     # on those paths, not file content, so it would then return stale
@@ -184,18 +251,17 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
         truth_simfolder = os.path.join(config.output_dir, f"stage_{stage_idx}", "truth")
         truth_eval = objective.evaluate(full_best_x, truth_config, truth_study, simulator_path, truth_simfolder)
 
-        m_prior = _log_permx_matrix(prior_study)
-        truth_permx = _log_permx_matrix(truth_study)[0]
-        rmse_before = float(np.sqrt(np.mean((np.mean(m_prior, axis=0) - truth_permx) ** 2)))
+        m_prior, ranges = _updated_parameter_matrix(prior_study, config.updated_parameters)
+        truth_row, _ = _updated_parameter_matrix(truth_study, config.updated_parameters)
+        truth_row = truth_row[0]
+        rmse_before = _parameter_rmse(m_prior, ranges, config.updated_parameters, truth_row)
 
         sim_array, hist_vector = _truncate_and_build_hm_data(prior_study, truth_study, stage.checkpoint_years)
-        m_post_log = update_plsr(m_prior, sim_array, hist_vector, ncomponent=prior_config.historymatching.ncomponent, alpha=1.0)
-        rmse_after = float(np.sqrt(np.mean((np.mean(m_post_log, axis=0) - truth_permx) ** 2)))
+        m_post = update_plsr(m_prior, sim_array, hist_vector, ncomponent=prior_config.historymatching.ncomponent, alpha=1.0)
+        rmse_after = _parameter_rmse(m_post, ranges, config.updated_parameters, truth_row)
 
         posterior_dir = os.path.join(config.output_dir, f"stage_{stage_idx}", "posterior")
-        Path(posterior_dir).mkdir(parents=True, exist_ok=True)
-        for row, case_number in zip(m_post_log, prior_study.case_numbers):
-            np.save(os.path.join(posterior_dir, f"PERMX_{case_number}.npy"), np.exp(row))
+        prefixes = _save_posterior(m_post, ranges, config.updated_parameters, prior_study.case_numbers, posterior_dir)
 
         result.stages.append(
             StageDiagnostics(
@@ -204,16 +270,16 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
                 x_best=list(full_best_x),
                 predicted_objective=-eval_at_best.objective,
                 truth_objective_so_far=-truth_eval.objective,
-                log_permx_rmse_before=rmse_before,
-                log_permx_rmse_after=rmse_after,
+                parameter_rmse_before=rmse_before,
+                parameter_rmse_after=rmse_after,
                 n_evaluations=opt_result.n_evaluations,
             )
         )
 
-        # Next stage's ensemble: same wells/schedule, posterior permeability,
+        # Next stage's ensemble: same wells/schedule, posterior parameters,
         # written to its own stage_{n+1} directory (see the comment above
         # the first `ensemble.create` call for why that matters).
-        next_config = _with_permx_from_posterior(prior_config, config.updated_parameter, os.path.join(posterior_dir, "PERMX_"))
+        next_config = _with_posterior_parameters(prior_config, config.updated_parameters, prefixes)
         next_storage_dir = os.path.join(config.output_dir, f"stage_{stage_idx + 1}")
         prior_study = ensemble.create(next_config, storage_dir=next_storage_dir, case_numbers=prior_study.case_numbers)
         prior_config = next_config

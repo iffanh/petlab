@@ -42,7 +42,7 @@ def _make_config(name: str, ne: int) -> EnsembleConfig:
         parameters=[ParameterSpec(name="$PERMFILE", type="IncrementalArray", distribution={"parameters": {"prefix": "unused_", "suffix": ".INC"}})],
         controls=[ControlSpec(name=f"$C{i}", default=1.0, kind="float", lb=0.0, ub=2.0) for i in range(4)],
         n_parallel=1,
-        vectors=VectorsConfig(summary=["FOPR"], static3d=["PERMX"]),
+        vectors=VectorsConfig(summary=["FOPR"]),
         historymatching=HistoryMatchConfig(ncomponent=2),
         optimization=OptimizationConfig(optimizer="DFTR", cost_function="NPV", max_iter=1, constraints={}),
     )
@@ -56,10 +56,7 @@ def _fake_create(storage_root: Path):
         case_numbers = list(case_numbers) if case_numbers is not None else list(range(1, config.ne + 1))
         study = ensemble.Study(name=config.name, config=config, case_numbers=case_numbers)
 
-        static_dir = Path(storage_dir) / "static"
-        static_dir.mkdir(parents=True, exist_ok=True)
         rng = np.random.default_rng(1000 + call_count["n"])
-
         permx_param = next(p for p in config.parameters if p.name == "$PERMFILE")
 
         for case_number in case_numbers:
@@ -75,9 +72,7 @@ def _fake_create(storage_root: Path):
             else:
                 permx = np.clip(rng.normal(loc=PRIOR_PERMX_MEAN, scale=20.0, size=N_CELLS), 1.0, None)
 
-            permx_path = static_dir / f"PERMX_{name}.npy"
-            np.save(permx_path, permx)
-            study.static3d[name] = {"PERMX": str(permx_path)}
+            study.sampled_parameters[name] = {"$PERMFILE": permx}
 
         return study
 
@@ -85,11 +80,11 @@ def _fake_create(storage_root: Path):
 
 
 def _fake_evaluate(x, config, study, simulator_path, simfolder_path):
-    names = list(study.static3d.keys())
+    names = list(study.sampled_parameters.keys())
     years = np.array([0.5, 1.0, 1.5, 2.0])
 
     for name in names:
-        mean_permx = float(np.mean(np.load(study.static3d[name]["PERMX"])))
+        mean_permx = float(np.mean(study.sampled_parameters[name]["$PERMFILE"]))
         total_rate = float(np.sum(x))
         fopr = total_rate * mean_permx / 100.0 * years  # a synthetic, monotone-in-time response
 
@@ -127,7 +122,7 @@ def test_clrm_stage_loop_reduces_permx_mismatch(tmp_path, monkeypatch):
             CLRMStageConfig(checkpoint_years=1.0, control_indices=[0, 1]),
             CLRMStageConfig(checkpoint_years=2.0, control_indices=[2, 3]),
         ],
-        updated_parameter="$PERMFILE",
+        updated_parameters=["$PERMFILE"],
         output_dir=str(tmp_path / "clrm_out"),
     )
 
@@ -140,11 +135,11 @@ def test_clrm_stage_loop_reduces_permx_mismatch(tmp_path, monkeypatch):
     for stage in result.stages:
         assert np.isfinite(stage.predicted_objective)
         assert np.isfinite(stage.truth_objective_so_far)
-        assert stage.log_permx_rmse_before > 0  # prior is deliberately biased away from truth
+        assert stage.parameter_rmse_before["$PERMFILE"] > 0  # prior is deliberately biased away from truth
 
     # ES-MDA should have pulled the (biased) prior mean permeability toward
     # the truth's, at least on average across the two stages.
-    improved = [s.log_permx_rmse_after < s.log_permx_rmse_before for s in result.stages]
+    improved = [s.parameter_rmse_after["$PERMFILE"] < s.parameter_rmse_before["$PERMFILE"] for s in result.stages]
     assert sum(improved) >= 1
 
     assert Path(config.output_dir, "clrm_result.json").is_file()

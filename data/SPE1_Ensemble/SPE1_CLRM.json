@@ -1,0 +1,343 @@
+{
+    "Name": "SPE1_CLRM_Demo",
+    "prior": {
+        "Name": "SPE1_CLRM_Prior",
+        "Ne": 12,
+        "n_parallel": 6,
+        "root": "./data/SPE1_Ensemble/SPE1_CLRM.DATA",
+        "parameters": [
+            {
+                "Name": "$POROSITY",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Normal",
+                    "parameters": {
+                        "mean": 0.3,
+                        "std": 0.02,
+                        "min": 0.2,
+                        "max": 0.35,
+                        "type": "float"
+                    }
+                }
+            },
+            {
+                "Name": "$PERMX1",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Normal",
+                    "parameters": {
+                        "mean": 500,
+                        "std": 100,
+                        "min": 400,
+                        "max": 650,
+                        "type": "float"
+                    }
+                }
+            },
+            {
+                "Name": "$PERMX2",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Normal",
+                    "parameters": {
+                        "mean": 50,
+                        "std": 10,
+                        "min": 0.1,
+                        "max": 100,
+                        "type": "float"
+                    }
+                }
+            },
+            {
+                "Name": "$PERMX3",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Normal",
+                    "parameters": {
+                        "mean": 200,
+                        "std": 40,
+                        "min": 20,
+                        "max": 400,
+                        "type": "float"
+                    }
+                }
+            }
+        ],
+        "controls": [
+            {
+                "Name": "$PRODRATE1",
+                "Default": 15000.0,
+                "lb": 5000,
+                "ub": 20000,
+                "type": "float"
+            },
+            {
+                "Name": "$INJRATE1",
+                "Default": 90000.0,
+                "lb": 40000,
+                "ub": 150000,
+                "type": "float"
+            },
+            {
+                "Name": "$PRODRATE2",
+                "Default": 15000.0,
+                "lb": 5000,
+                "ub": 20000,
+                "type": "float"
+            },
+            {
+                "Name": "$INJRATE2",
+                "Default": 90000.0,
+                "lb": 40000,
+                "ub": 150000,
+                "type": "float"
+            },
+            {
+                "Name": "$PRODRATE3",
+                "Default": 15000.0,
+                "lb": 5000,
+                "ub": 20000,
+                "type": "float"
+            },
+            {
+                "Name": "$INJRATE3",
+                "Default": 90000.0,
+                "lb": 40000,
+                "ub": 150000,
+                "type": "float"
+            }
+        ],
+        "vectors": {
+            "summary": [
+                "FOPR",
+                "FGOR",
+                "WGOR",
+                "WBHP",
+                "WOPR",
+                "WGPR",
+                "WWPR",
+                "FOPT"
+            ],
+            "static3d": [],
+            "dynamic3d": []
+        },
+        "historymatching": {
+            "method": "ESMDA",
+            "updatepath": "./simulations/clrm/spe1_demo/posterior",
+            "model3d": [],
+            "timestep": "",
+            "objectives": {},
+            "ncomponent": 4,
+            "alphas": [
+                9.333,
+                7.0,
+                4.0,
+                2.0
+            ]
+        },
+        "optimization": {
+            "parameters": {
+                "maxIter": 60,
+                "optimizer": "DFTR",
+                "costFunction": "NPV",
+                "constraints": {},
+                "constants": {
+                    "gamma_0": 0.6,
+                    "gamma_1": 0.8,
+                    "gamma_2": 1.5,
+                    "eta_1": 1e-12,
+                    "eta_2": 1e-11,
+                    "mu": 0.01,
+                    "gamma_vartheta": 0.1,
+                    "kappa_vartheta": 0.0001,
+                    "kappa_radius": 0.8,
+                    "kappa_mu": 10,
+                    "kappa_tmd": 0.01,
+                    "init_radius": 0.5,
+                    "stopping_radius": 1e-05,
+                    "L_threshold": 10.0
+                },
+                "options": {
+                    "budget": 150,
+                    "max_points": 13
+                }
+            }
+        }
+    },
+    "truth": {
+        "Name": "SPE1_CLRM_Truth",
+        "Ne": 1,
+        "n_parallel": 1,
+        "root": "./data/SPE1_Ensemble/SPE1_CLRM.DATA",
+        "parameters": [
+            {
+                "Name": "$POROSITY",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Constant",
+                    "parameters": {
+                        "value": 0.3,
+                        "type": "float"
+                    }
+                }
+            },
+            {
+                "Name": "$PERMX1",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Constant",
+                    "parameters": {
+                        "value": 500,
+                        "type": "float"
+                    }
+                }
+            },
+            {
+                "Name": "$PERMX2",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Constant",
+                    "parameters": {
+                        "value": 50,
+                        "type": "float"
+                    }
+                }
+            },
+            {
+                "Name": "$PERMX3",
+                "Type": "SingleValue",
+                "Distribution": {
+                    "name": "Constant",
+                    "parameters": {
+                        "value": 200,
+                        "type": "float"
+                    }
+                }
+            }
+        ],
+        "controls": [
+            {
+                "Name": "$PRODRATE1",
+                "Default": 15000.0,
+                "lb": 5000,
+                "ub": 20000,
+                "type": "float"
+            },
+            {
+                "Name": "$INJRATE1",
+                "Default": 90000.0,
+                "lb": 40000,
+                "ub": 150000,
+                "type": "float"
+            },
+            {
+                "Name": "$PRODRATE2",
+                "Default": 15000.0,
+                "lb": 5000,
+                "ub": 20000,
+                "type": "float"
+            },
+            {
+                "Name": "$INJRATE2",
+                "Default": 90000.0,
+                "lb": 40000,
+                "ub": 150000,
+                "type": "float"
+            },
+            {
+                "Name": "$PRODRATE3",
+                "Default": 15000.0,
+                "lb": 5000,
+                "ub": 20000,
+                "type": "float"
+            },
+            {
+                "Name": "$INJRATE3",
+                "Default": 90000.0,
+                "lb": 40000,
+                "ub": 150000,
+                "type": "float"
+            }
+        ],
+        "vectors": {
+            "summary": [
+                "FOPR",
+                "FGOR",
+                "WGOR",
+                "WBHP",
+                "WOPR",
+                "WGPR",
+                "WWPR",
+                "FOPT"
+            ],
+            "static3d": [],
+            "dynamic3d": []
+        },
+        "historymatching": {
+            "method": "ESMDA",
+            "updatepath": "",
+            "model3d": [],
+            "timestep": "",
+            "objectives": {}
+        },
+        "optimization": {
+            "parameters": {
+                "maxIter": 0,
+                "optimizer": "DFTR",
+                "costFunction": "NPV",
+                "constraints": {},
+                "constants": {
+                    "gamma_0": 0.6,
+                    "gamma_1": 0.8,
+                    "gamma_2": 1.5,
+                    "eta_1": 1e-12,
+                    "eta_2": 1e-11,
+                    "mu": 0.01,
+                    "gamma_vartheta": 0.1,
+                    "kappa_vartheta": 0.0001,
+                    "kappa_radius": 0.8,
+                    "kappa_mu": 10,
+                    "kappa_tmd": 0.01,
+                    "init_radius": 0.5,
+                    "stopping_radius": 1e-05,
+                    "L_threshold": 10.0
+                },
+                "options": {
+                    "budget": 0,
+                    "max_points": 0
+                }
+            }
+        }
+    },
+    "truth_case_number": 100,
+    "stages": [
+        {
+            "checkpoint_years": 3.326488706365503,
+            "control_indices": [
+                0,
+                1
+            ]
+        },
+        {
+            "checkpoint_years": 6.661190965092403,
+            "control_indices": [
+                2,
+                3
+            ]
+        },
+        {
+            "checkpoint_years": 9.99315537303217,
+            "control_indices": [
+                4,
+                5
+            ]
+        }
+    ],
+    "updated_parameters": [
+        "$POROSITY",
+        "$PERMX1",
+        "$PERMX2",
+        "$PERMX3"
+    ],
+    "output_dir": "simulations/clrm/spe1_demo"
+}

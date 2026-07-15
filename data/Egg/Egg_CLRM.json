@@ -715,6 +715,8 @@
             ]
         }
     ],
-    "updated_parameter": "$PERMFILE",
-    "output_dir": "simulations/clrm/egg_demo"
+    "output_dir": "simulations/clrm/egg_demo",
+    "updated_parameters": [
+        "$PERMFILE"
+    ]
 }

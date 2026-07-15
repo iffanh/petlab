@@ -248,7 +248,7 @@ class CLRMConfig:
     truth: EnsembleConfig
     truth_case_number: int
     stages: list[CLRMStageConfig]
-    updated_parameter: str
+    updated_parameters: list[str]
     output_dir: str = "simulations/clrm"
 
     @classmethod
@@ -259,13 +259,18 @@ class CLRMConfig:
             CLRMStageConfig(checkpoint_years=s["checkpoint_years"], control_indices=list(s["control_indices"]))
             for s in d["stages"]
         ]
+        # accept both the current "updated_parameters": [...] and the
+        # earlier single-parameter "updated_parameter": "..." shape
+        updated_parameters = d.get("updated_parameters")
+        if updated_parameters is None:
+            updated_parameters = [d["updated_parameter"]]
         return cls(
             name=d["Name"],
             prior=prior,
             truth=truth,
             truth_case_number=d["truth_case_number"],
             stages=stages,
-            updated_parameter=d["updated_parameter"],
+            updated_parameters=list(updated_parameters),
             output_dir=d.get("output_dir", "simulations/clrm"),
         )
 
