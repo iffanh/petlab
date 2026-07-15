@@ -10,7 +10,7 @@ from petlab.cli import main as petlab_main
 
 
 def main(argv):
-    """Ex: "python3 src/create_ensemble.py data/SPE1_Ensemble/SPE1_Poro.json" """
+    """Ex: "python3 src/create_ensemble.py data/SPE1_Ensemble/SPE1_CLRM_Prior.json" """
     petlab_main(["create-ensemble", *argv])
 
 

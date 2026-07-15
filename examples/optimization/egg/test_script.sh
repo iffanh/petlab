@@ -1,5 +1,4 @@
-
-python3 src/create_ensemble.py data/Egg/Egg_4Controls_const.json
-python3 src/run_ensemble.py /usr/bin/flow simulations/studies/IE_Egg_4Controls_const.json
-python3 src/extract_ensemble.py simulations/studies/IE_Egg_4Controls_const.json 
-python3 src/optimize_ensemble.py /usr/bin/flow simulations/studies/IE_Egg_4Controls_const.json
+petlab create-ensemble data/Egg/Egg_CLRM_Prior.json
+petlab run /usr/bin/flow simulations/studies/Egg_CLRM_Prior.json
+petlab extract simulations/studies/Egg_CLRM_Prior.json
+petlab optimize /usr/bin/flow simulations/studies/Egg_CLRM_Prior.json

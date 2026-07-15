@@ -20,12 +20,14 @@ check the plumbing works.
   the same convention as `data/Egg/Egg_Model_Data_Files_v2/Eclipse/EGG_CLRM.DATA`.
 - `SPE1_CLRM_Prior.json` / `SPE1_CLRM_Truth.json` -- ensemble configs for a
   12-member prior (POROSITY/PERMX1-3 sampled around the textbook Odeh
-  values, same distributions as `SPE1_PoroPerm.json`) and a single truth
-  realization *fixed* at those exact textbook values (porosity 0.3, layer
-  permeabilities 500/50/200 mD) -- there's no ambiguity about what the
-  "true" reservoir looks like here, unlike Egg's held-out realization, which
-  makes this a simple, easy-to-reason-about sanity check: does the loop
-  recover known values from a deliberately biased prior?
+  values) and a single truth realization *fixed* at those exact textbook
+  values (porosity 0.3, layer permeabilities 500/50/200 mD) -- there's no
+  ambiguity about what the "true" reservoir looks like here, unlike Egg's
+  held-out realization, which makes this a simple, easy-to-reason-about
+  sanity check: does the loop recover known values from a deliberately
+  biased prior? `SPE1_CLRM_Prior.json` also doubles as a plain (non-CLRM)
+  ensemble config -- see `examples/optimization/spe1/test_script.sh` for a
+  single-shot create/run/extract/optimize demo using it.
 - `SPE1_CLRM.json` -- the top-level `petlab.clrm` config tying the two
   together with the 3-stage schedule.
 
