@@ -100,3 +100,53 @@ def plot_production_fan_charts(
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
+
+
+def plot_control_schedule(
+    well_names: list[str],
+    stage_boundaries: list[float],
+    plans: list[dict[str, np.ndarray]],
+    applied: dict[str, np.ndarray],
+    out_path: str,
+) -> None:
+    """One subplot per well: a step-plot of its control value across the
+    receding horizon's time segments, one line per CLRM stage showing that
+    stage's *plan* (frozen-so-far + best-guessed-future -- the ``x_best``
+    CLRM optimized at that point, before later stages revise the
+    not-yet-frozen part), colored from light (early stage) to dark (late
+    stage), plus the final *applied* schedule (bold black) -- the actual
+    decision once every segment got frozen. Watching earlier stages' guessed
+    future segments converge onto the applied line *is* the receding-horizon
+    idea: each re-optimization only has to get the immediate future right.
+
+    ``stage_boundaries``: cumulative years marking the end of each horizon
+    segment (e.g. ``[1.6, 3.2, 4.8, 6.4, 8.0]``).
+    ``plans[p][well]``: array of length ``len(stage_boundaries)`` -- the
+    full-horizon plan for that well as of CLRM stage ``p`` (0-indexed).
+    ``applied[well]``: same shape -- the final, fully-realized schedule.
+    """
+
+    n_wells = len(well_names)
+    time_edges = np.concatenate([[0.0], stage_boundaries])
+    cmap = plt.get_cmap("viridis")
+
+    fig, axes = plt.subplots(1, n_wells, figsize=(3.0 * n_wells, 3.2), squeeze=False, constrained_layout=True)
+    axes = axes[0]
+
+    for ax, well in zip(axes, well_names):
+        for p, plan in enumerate(plans):
+            values = plan[well]
+            color = cmap(p / max(1, len(plans) - 1))
+            ax.step(time_edges, np.concatenate([values[:1], values]), where="pre", color=color, alpha=0.7, lw=1.2, label=f"plan @ stage {p + 1}")
+
+        values = applied[well]
+        ax.step(time_edges, np.concatenate([values[:1], values]), where="pre", color="black", lw=2.0, label="applied")
+
+        ax.set_title(well, fontsize=10)
+        ax.set_xlabel("years")
+
+    axes[0].set_ylabel("control value")
+    axes[-1].legend(fontsize=6, loc="best")
+    fig.suptitle("Well control schedule: evolving plan vs. applied")
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)

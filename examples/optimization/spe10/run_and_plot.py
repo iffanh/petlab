@@ -1,33 +1,42 @@
 #!/usr/bin/env python3
-"""Run the SPE10 CLRM demo (data/SPE10_CLRM/SPE10_CLRM.json) and produce two
-diagnostic figures under this folder's ``figs/``:
+"""Run the SPE10 CLRM demo (data/SPE10_CLRM/SPE10_CLRM.json) and produce
+three diagnostic figures under this folder's ``figs/``:
 
 1. ``permx_progress.png``   -- ensemble-mean PERMX at each CLRM stage vs. the
    held-out truth's actual PERMX field (data we'd never have in a real
    deployment, only available here because this is a synthetic-truth demo).
 2. ``production_fan_charts.png`` -- ensemble production (FOPR/FWIR) spread
-   vs. the truth's own production, at each stage.
+   vs. the truth's own production, at each stage, *including* a "Prior"
+   column: the original (pre-ES-MDA) ensemble simulated with the default
+   (un-optimized) controls -- the "if we'd done nothing yet" baseline.
+3. ``control_schedule.png`` -- for each well, the evolving control schedule:
+   one line per CLRM stage showing that stage's plan (frozen-so-far +
+   best-guessed-future), plus the final applied schedule.
 
 Usage: ``python3 examples/optimization/spe10/run_and_plot.py [simulator_path]``
 (defaults to ``/usr/bin/flow``). Pass ``--skip-run`` to re-plot an
 already-completed run (e.g. after tweaking ``FAN_KEYS`` below) without
-re-simulating everything.
+re-running the (expensive) CLRM loop -- the small prior-baseline simulation
+for figure 2 still runs either way, since it's not part of a saved
+``clrm_result.json``.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from plotting import plot_field_progress, plot_production_fan_charts  # noqa: E402
+from plotting import plot_control_schedule, plot_field_progress, plot_production_fan_charts  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "src"))
-from petlab import clrm  # noqa: E402
+from petlab import clrm, ensemble, objective  # noqa: E402
 from petlab.config import CLRMConfig  # noqa: E402
 from petlab.io import resample  # noqa: E402
 
@@ -116,6 +125,74 @@ def _fan_chart_data(config: CLRMConfig) -> tuple[list[dict], dict, list[str]]:
     return stage_data, truth_data, labels
 
 
+def _prior_fan_chart_data(config: CLRMConfig, simulator_path: str) -> dict:
+    """Simulate the *original* (pre-ES-MDA) prior ensemble with the default
+    (un-optimized) controls -- not part of `clrm.run`'s own output, since
+    CLRM only ever evaluates the prior ensemble at an optimized control
+    vector. This is the "if we'd done nothing yet" baseline the production
+    fan chart's other columns implicitly improve on."""
+
+    prior = config.prior
+    stem = _deck_stem(prior)
+    case_numbers = list(range(1, prior.ne + 1))
+
+    base_dir = f"{config.output_dir}/stage_0/BASE_{prior.name}"
+    baseline_study = ensemble.Study(
+        name=f"{prior.name}_baseline",
+        config=prior,
+        case_numbers=case_numbers,
+        base_realizations={f"{stem}_{c}": f"{base_dir}/{stem}_{c}/{stem}_{c}.DATA" for c in case_numbers},
+    )
+
+    x0 = np.array([c.default for c in prior.controls])
+    simfolder = f"{config.output_dir}/baseline/ensemble"
+    objective.evaluate(x0, prior, baseline_study, simulator_path, simfolder)
+
+    summary_dir = f"{simfolder}/results/summary"
+    ref_years, _ = _load_summary(summary_dir, f"{stem}_1", FAN_KEYS[0])
+    data = {}
+    for key in FAN_KEYS:
+        ens_values = []
+        for c in case_numbers:
+            real_years, real_values = _load_summary(summary_dir, f"{stem}_{c}", key)
+            ens_values.append(resample(ref_years, real_years, real_values))
+        data[key] = (ref_years, np.array(ens_values))
+    return data
+
+
+_CONTROL_NAME_RE = re.compile(r"^\$(PROD\d+BHP|INJ\d+BHP)(\d+)$")
+
+
+def _control_schedule_data(config: CLRMConfig) -> tuple[list[str], list[float], list[dict[str, np.ndarray]], dict[str, np.ndarray]]:
+    """Parse SPE10_CLRM's `$PRODnBHP{stage}`/`$INJnBHP{stage}` control
+    naming convention to regroup the flat 25-control vectors CLRM records
+    (`x_best` per stage, `applied_controls` at the end) into one time
+    series per well. Dataset-specific (Egg/SPE1 use different control
+    names), unlike `plotting.plot_control_schedule` itself."""
+
+    with open(f"{config.output_dir}/clrm_result.json") as f:
+        result = json.load(f)
+
+    control_names = [c.name for c in config.prior.controls]
+    matches = [_CONTROL_NAME_RE.match(n) for n in control_names]
+    if any(m is None for m in matches):
+        raise ValueError(f"Control name(s) don't match the expected $WELLBHP{{stage}} pattern: {control_names}")
+
+    wells = sorted({m.group(1) for m in matches})
+    n_stages = len(config.stages)
+
+    def to_per_well(x: list[float]) -> dict[str, np.ndarray]:
+        per_well = {w: np.zeros(n_stages) for w in wells}
+        for m, v in zip(matches, x):
+            per_well[m.group(1)][int(m.group(2)) - 1] = v
+        return per_well
+
+    plans = [to_per_well(s["x_best"]) for s in result["stages"]]
+    applied = to_per_well(result["applied_controls"])
+    boundaries = [s.checkpoint_years for s in config.stages]
+    return wells, boundaries, plans, applied
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("simulator", nargs="?", default="/usr/bin/flow")
@@ -141,14 +218,25 @@ def main() -> None:
     print(f"Wrote {FIGS_DIR}/permx_progress.png")
 
     stage_data, truth_data, labels = _fan_chart_data(config)
+    prior_data = _prior_fan_chart_data(config, args.simulator)
     plot_production_fan_charts(
         keys=FAN_KEYS,
-        stage_labels=labels,
-        stage_data=stage_data,
+        stage_labels=["Prior"] + labels,
+        stage_data=[prior_data] + stage_data,
         truth_data=truth_data,
         out_path=os.path.join(FIGS_DIR, "production_fan_charts.png"),
     )
     print(f"Wrote {FIGS_DIR}/production_fan_charts.png")
+
+    wells, boundaries, plans, applied = _control_schedule_data(config)
+    plot_control_schedule(
+        well_names=wells,
+        stage_boundaries=boundaries,
+        plans=plans,
+        applied=applied,
+        out_path=os.path.join(FIGS_DIR, "control_schedule.png"),
+    )
+    print(f"Wrote {FIGS_DIR}/control_schedule.png")
 
 
 if __name__ == "__main__":
