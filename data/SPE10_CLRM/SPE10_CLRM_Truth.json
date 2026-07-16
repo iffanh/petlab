@@ -1,0 +1,84 @@
+{
+    "Name": "SPE10_CLRM_Truth",
+    "Ne": 1,
+    "n_parallel": 1,
+    "root": "./data/SPE10_CLRM/SPE10_CLRM.DATA",
+    "parameters": [
+        {
+            "Name": "$PERMXARR",
+            "Type": "IncrementalArray",
+            "Distribution": {
+                "parameters": {
+                    "prefix": "data/SPE10_CLRM/realizations/PERMX_",
+                    "suffix": ".INC"
+                }
+            }
+        },
+        {
+            "Name": "$PERMYARR",
+            "Type": "IncrementalArray",
+            "Distribution": {
+                "parameters": {
+                    "prefix": "data/SPE10_CLRM/realizations/PERMY_",
+                    "suffix": ".INC"
+                }
+            }
+        },
+        {
+            "Name": "$PERMZARR",
+            "Type": "IncrementalArray",
+            "Distribution": {
+                "parameters": {
+                    "prefix": "data/SPE10_CLRM/realizations/PERMZ_",
+                    "suffix": ".INC"
+                }
+            }
+        }
+    ],
+    "controls": [
+        {"Name": "$PROD1BHP1", "Default": 215.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD2BHP1", "Default": 223.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD3BHP1", "Default": 185.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD4BHP1", "Default": 222.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$INJ1BHP1", "Default": 400.0, "lb": 250, "ub": 450, "type": "float"},
+        {"Name": "$PROD1BHP2", "Default": 188.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD2BHP2", "Default": 199.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD3BHP2", "Default": 125.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD4BHP2", "Default": 81.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$INJ1BHP2", "Default": 300.0, "lb": 250, "ub": 450, "type": "float"},
+        {"Name": "$PROD1BHP3", "Default": 152.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD2BHP3", "Default": 227.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD3BHP3", "Default": 223.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD4BHP3", "Default": 90.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$INJ1BHP3", "Default": 314.0, "lb": 250, "ub": 450, "type": "float"},
+        {"Name": "$PROD1BHP4", "Default": 143.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD2BHP4", "Default": 238.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD3BHP4", "Default": 71.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD4BHP4", "Default": 226.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$INJ1BHP4", "Default": 284.0, "lb": 250, "ub": 450, "type": "float"},
+        {"Name": "$PROD1BHP5", "Default": 232.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD2BHP5", "Default": 238.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD3BHP5", "Default": 236.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$PROD4BHP5", "Default": 87.0, "lb": 50, "ub": 250, "type": "float"},
+        {"Name": "$INJ1BHP5", "Default": 292.0, "lb": 250, "ub": 450, "type": "float"}
+    ],
+    "vectors": {
+        "summary": ["FOPR", "FWPR", "FLPR", "FWIR", "FOPT", "FWPT", "WBHP", "WOPR", "WWPR", "WWCT"],
+        "static3d": [],
+        "dynamic3d": []
+    },
+    "historymatching": {
+        "method": "ESMDA",
+        "updatepath": "",
+        "model3d": [],
+        "timestep": "",
+        "objectives": {}
+    },
+    "optimization": {
+        "parameters": {
+            "optimizer": "DFTR",
+            "costFunction": "NPV",
+            "constraints": {}
+        }
+    }
+}

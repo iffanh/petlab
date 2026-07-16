@@ -10,7 +10,7 @@ Per stage:
    the rest) on the held-out truth realization.
 3. **Truncate & history-match**: truncate the truth's production data to
    this stage's checkpoint, then run ES-MDA (PLSR-reduced --
-   ``historymatch.esmda.update_plsr``) on the ensemble's uncertain
+   ``historymatch.esmda.update_plsr_schedule``) on the ensemble's uncertain
    parameters against it.
 4. **Regenerate** the ensemble's decks with the posterior parameter values
    (``IncrementalValue``, reading the ``.npy`` files this step writes)
@@ -41,7 +41,8 @@ import numpy as np
 
 from petlab import ensemble, objective, optimization
 from petlab.config import CLRMConfig, EnsembleConfig, ParameterSpec
-from petlab.historymatch.esmda import update_plsr
+from petlab.historymatch.data import build_parameter_matrix, save_parameter_blocks
+from petlab.historymatch.esmda import update_plsr_schedule
 from petlab.io import resample, save_to_json
 
 
@@ -91,58 +92,6 @@ def _make_stage_evaluator(config: EnsembleConfig, study: ensemble.Study, simulat
     eqs = [(lambda x, i=i: cached(x).equalities[i]) for i in range(n_eq)]
     ineqs = [(lambda x, i=i: cached(x).inequalities[i]) for i in range(n_ineq)]
     return cf, eqs, ineqs
-
-
-def _is_log_transformed(param_name: str) -> bool:
-    """Matches the convention used everywhere else in this repo
-    (``hm_ensemble.get_static3d``'s ``if 'PERM' in model``): permeability-like
-    parameters are updated in log space, everything else in linear space."""
-    return "PERM" in param_name.upper()
-
-
-def _updated_parameter_matrix(study: ensemble.Study, param_names: list[str]) -> tuple[np.ndarray, list[tuple[int, int]]]:
-    """Build the (Ne, Nc_total) ES-MDA parameter matrix by horizontally
-    concatenating each named parameter's *sampled* value (as recorded by
-    ``ensemble.create``, not re-extracted from simulator output) across
-    realizations. Each parameter may be a scalar (one column) or a full
-    field (many columns). Returns the matrix and, per parameter, the
-    ``(start, stop)`` column range it occupies -- needed to split the
-    posterior back apart afterwards."""
-
-    names = list(study.sampled_parameters.keys())
-    columns = []
-    ranges = []
-    offset = 0
-    for p in param_names:
-        values = np.array([np.atleast_1d(study.sampled_parameters[n][p]) for n in names], dtype=float)
-        if _is_log_transformed(p):
-            values = np.log(values)
-        columns.append(values)
-        ranges.append((offset, offset + values.shape[1]))
-        offset += values.shape[1]
-
-    return np.concatenate(columns, axis=1), ranges
-
-
-def _save_posterior(m_post: np.ndarray, ranges: list[tuple[int, int]], param_names: list[str], case_numbers: list[int], posterior_dir: str) -> dict[str, str]:
-    """Split ``m_post`` back into one block per parameter, undo the
-    log-transform where it was applied, and save one ``.npy`` per
-    (parameter, realization). Returns ``{param_name: npy_prefix}`` --
-    ``f"{prefix}{case_number}.npy"`` is where that realization's posterior
-    value for that parameter lives."""
-
-    Path(posterior_dir).mkdir(parents=True, exist_ok=True)
-    prefixes = {}
-    for p, (lo, hi) in zip(param_names, ranges):
-        block = m_post[:, lo:hi]
-        if _is_log_transformed(p):
-            block = np.exp(block)
-        prefix = os.path.join(posterior_dir, f"{p.lstrip('$')}_")
-        for row, case_number in zip(block, case_numbers):
-            np.save(f"{prefix}{case_number}.npy", row)
-        prefixes[p] = prefix
-
-    return prefixes
 
 
 def _parameter_rmse(matrix: np.ndarray, ranges: list[tuple[int, int]], param_names: list[str], truth_row: np.ndarray) -> dict[str, float]:
@@ -251,17 +200,22 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
         truth_simfolder = os.path.join(config.output_dir, f"stage_{stage_idx}", "truth")
         truth_eval = objective.evaluate(full_best_x, truth_config, truth_study, simulator_path, truth_simfolder)
 
-        m_prior, ranges = _updated_parameter_matrix(prior_study, config.updated_parameters)
-        truth_row, _ = _updated_parameter_matrix(truth_study, config.updated_parameters)
+        m_prior, ranges = build_parameter_matrix(prior_study, config.updated_parameters)
+        truth_row, _ = build_parameter_matrix(truth_study, config.updated_parameters)
         truth_row = truth_row[0]
         rmse_before = _parameter_rmse(m_prior, ranges, config.updated_parameters, truth_row)
 
         sim_array, hist_vector = _truncate_and_build_hm_data(prior_study, truth_study, stage.checkpoint_years)
-        m_post = update_plsr(m_prior, sim_array, hist_vector, ncomponent=prior_config.historymatching.ncomponent, alpha=1.0)
+        m_post = update_plsr_schedule(
+            m_prior, sim_array, hist_vector,
+            ncomponent=prior_config.historymatching.ncomponent,
+            alphas=prior_config.historymatching.alphas,
+            inflation=prior_config.historymatching.inflation,
+        )
         rmse_after = _parameter_rmse(m_post, ranges, config.updated_parameters, truth_row)
 
         posterior_dir = os.path.join(config.output_dir, f"stage_{stage_idx}", "posterior")
-        prefixes = _save_posterior(m_post, ranges, config.updated_parameters, prior_study.case_numbers, posterior_dir)
+        prefixes = save_parameter_blocks(m_post, ranges, config.updated_parameters, prior_study.case_numbers, posterior_dir)
 
         result.stages.append(
             StageDiagnostics(

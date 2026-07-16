@@ -2,33 +2,79 @@
 history-match backend needs, from a completed :class:`petlab.ensemble.Study`
 and its ``historymatching`` config section.
 
-This is only used by the *standalone* ``historymatch`` CLI command, matching
-a real/recorded field-history dataset (as the old ``hm_ensemble.py`` did).
-:mod:`petlab.clrm` does not use this: it
-builds its "truth" data directly from the held-out realization's own
-extraction, in the same run.
+This is used by the *standalone* ``historymatch`` CLI command, matching a
+real/recorded field-history dataset (as the old ``hm_ensemble.py`` did), and
+by :mod:`petlab.clrm`'s per-stage update -- both go through
+``build_parameter_matrix``/``save_parameter_blocks`` below, so a dataset's
+uncertain parameters (named in ``historymatching.model3d`` for the
+standalone CLI, or ``updated_parameters`` for CLRM) are read the same way
+either way: from ``study.sampled_parameters`` (the value ``ensemble.create``
+recorded per realization, whether a scalar -- e.g. SPE1's ``$PERMX1`` -- or a
+full field -- e.g. Egg's ``$PERMFILE``/SPE10's ``$PERMXARR``). This
+replaced an earlier version that only worked for statically re-extracted
+3D grid properties (Egg's old ``model3d: ["PERMX"]``, sourced from
+``study.static3d``) and couldn't represent scalar parameters at all.
 """
 
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
-from petlab.config import EnsembleConfig
 from petlab.ensemble import Study
 from petlab.io import resample
 
 
-def build_parameter_matrix(study: Study, model3d: list[str]) -> np.ndarray:
-    """Stack the requested static3d properties (e.g. ``PERMX``) across every
-    realization into an (Ne, Nc) matrix, log-transforming permeability."""
+def is_log_transformed(param_name: str) -> bool:
+    """Matches the convention used everywhere else in this repo
+    (``hm_ensemble.get_static3d``'s ``if 'PERM' in model``): permeability-like
+    parameters are updated in log space, everything else in linear space."""
+    return "PERM" in param_name.upper()
 
+
+def build_parameter_matrix(study: Study, param_names: list[str]) -> tuple[np.ndarray, list[tuple[int, int]]]:
+    """Build the (Ne, Nc_total) parameter matrix by horizontally
+    concatenating each named parameter's *sampled* value (as recorded by
+    ``ensemble.create``) across realizations. Each parameter may be a
+    scalar (one column) or a full field (many columns). Returns the matrix
+    and, per parameter, the ``(start, stop)`` column range it occupies --
+    needed to split the posterior back apart afterwards."""
+
+    names = list(study.sampled_parameters.keys())
     columns = []
-    for prop in model3d:
-        values = np.array([np.load(study.static3d[name][prop]) for name in study.static3d])
-        if "PERM" in prop:
+    ranges = []
+    offset = 0
+    for p in param_names:
+        values = np.array([np.atleast_1d(study.sampled_parameters[n][p]) for n in names], dtype=float)
+        if is_log_transformed(p):
             values = np.log(values)
         columns.append(values)
-    return np.concatenate(columns, axis=1)
+        ranges.append((offset, offset + values.shape[1]))
+        offset += values.shape[1]
+
+    return np.concatenate(columns, axis=1), ranges
+
+
+def save_parameter_blocks(m_post: np.ndarray, ranges: list[tuple[int, int]], param_names: list[str], case_numbers: list[int], output_dir: str) -> dict[str, str]:
+    """Split ``m_post`` back into one block per parameter, undo the
+    log-transform where it was applied, and save one ``.npy`` per
+    (parameter, realization) under ``output_dir``. Returns
+    ``{param_name: npy_prefix}`` -- ``f"{prefix}{case_number}.npy"`` is
+    where that realization's posterior value for that parameter lives."""
+
+    os.makedirs(output_dir, exist_ok=True)
+    prefixes = {}
+    for p, (lo, hi) in zip(param_names, ranges):
+        block = m_post[:, lo:hi]
+        if is_log_transformed(p):
+            block = np.exp(block)
+        prefix = os.path.join(output_dir, f"{p.lstrip('$')}_")
+        for row, case_number in zip(block, case_numbers):
+            np.save(f"{prefix}{case_number}.npy", row)
+        prefixes[p] = prefix
+
+    return prefixes
 
 
 def build_response_arrays(study: Study, objectives: dict[str, str], timestep_path: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

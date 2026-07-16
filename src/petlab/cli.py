@@ -36,7 +36,8 @@ def _study_path(name: str) -> str:
 
 def cmd_create_ensemble(args: argparse.Namespace) -> None:
     config = EnsembleConfig.from_json(args.config)
-    study = ensemble.create(config, storage_dir=STORAGE_DIR)
+    case_numbers = [int(c) for c in args.case_numbers.split(",")] if args.case_numbers else None
+    study = ensemble.create(config, storage_dir=STORAGE_DIR, case_numbers=case_numbers)
 
     Path(STUDIES_DIR).mkdir(parents=True, exist_ok=True)
     save_to_json(_study_path(config.name), study.to_dict())
@@ -86,13 +87,13 @@ def cmd_optimize(args: argparse.Namespace) -> None:
 
 
 def cmd_historymatch(args: argparse.Namespace) -> None:
-    from petlab.historymatch.data import build_parameter_matrix, build_response_arrays
+    from petlab.historymatch.data import build_parameter_matrix, build_response_arrays, save_parameter_blocks
 
     study = ensemble.Study.from_dict(read_json(args.study))
     hm = study.config.historymatching
     method = args.method or hm.method
 
-    m_prior = build_parameter_matrix(study, hm.model3d)
+    m_prior, ranges = build_parameter_matrix(study, hm.model3d)
     darray, sim_array, hist_vector = build_response_arrays(study, hm.objectives, hm.timestep)
 
     if method == "ESMDA":
@@ -104,15 +105,7 @@ def cmd_historymatch(args: argparse.Namespace) -> None:
     else:
         raise ValueError(f"Unknown history-match method {method!r}")
 
-    Path(hm.updatepath).mkdir(parents=True, exist_ok=True)
-    ncell = m_post.shape[1] // len(hm.model3d)
-    for i, model in enumerate(hm.model3d):
-        block = m_post[:, i * ncell:(i + 1) * ncell]
-        if "PERM" in model:
-            block = np.exp(block)
-        for row, case_number in zip(block, study.case_numbers):
-            np.save(os.path.join(hm.updatepath, f"{model}_{case_number}.npy"), row)
-
+    save_parameter_blocks(m_post, ranges, hm.model3d, study.case_numbers, hm.updatepath)
     print(f"History match ({method}) done -> posterior saved under {hm.updatepath}")
 
 
@@ -156,6 +149,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("create-ensemble", help="Sample uncertain parameters and write one deck per realization")
     p.add_argument("config", help="Path to an EnsembleConfig JSON file")
+    p.add_argument("--case-numbers", default=None, help="Comma-separated realization numbers to create (default: 1..Ne). Useful for a held-out truth realization, e.g. --case-numbers 100")
     p.set_defaults(func=cmd_create_ensemble)
 
     p = sub.add_parser("run", help="Apply the configured default controls and simulate")

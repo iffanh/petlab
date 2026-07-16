@@ -65,6 +65,28 @@ recovering the known-textbook-case parameters from a biased prior, a small
 and easy-to-reason-about sanity check of the whole loop. Results land in
 `simulations/clrm/spe1_demo/clrm_result.json`.
 
+### A heavier full-field test: SPE10-style 5-spot (minutes per run)
+
+`data/SPE10_CLRM/SPE10_CLRM.json` runs the same loop on a 60x60x1 five-spot
+pattern with three full-field uncertain parameters (PERMX, PERMY, PERMZ --
+3600 cells each, 10800 total), instead of Egg's single PERMX field or SPE1's
+four scalars. Cheaper than Egg (single layer, ~5x fewer cells) but a real
+multi-field-ES-MDA case, unlike SPE1.
+
+```bash
+petlab clrm /usr/bin/flow data/SPE10_CLRM/SPE10_CLRM.json
+```
+
+Building this demo surfaced two real ES-MDA bugs by running against actual
+simulator output (not just unit tests) -- both now fixed in
+`petlab.historymatch.esmda` and used by `petlab.clrm` by default (a
+multi-step `alphas` schedule + covariance inflation instead of one
+full-strength step, and filtering near-constant response columns before
+fitting PLSR). See `data/SPE10_CLRM/README.md`'s "On ensemble collapse"
+section for what went wrong and how it was diagnosed -- worth reading
+before adapting this to a new full-field case, since neither failure mode
+is SPE10-specific.
+
 ### The real thing: Egg (hours per run)
 
 ```bash
@@ -98,18 +120,32 @@ full stage-loop control flow (optimize -> apply -> truncate -> history-match
 response with a simple analytic formula -- a test double, not a real
 reservoir model, used only to prove the wiring is correct.
 
-The SPE1 demo above has also been run end-to-end against a real OPM `flow`
-install (each simulation takes ~2 seconds, so the full closed loop is
-practical to verify directly) -- that's the one part of the pipeline no
-amount of unit testing can stand in for. The Egg demo has not, since it
-takes hours; only its deck generation and control substitution (not the
-actual multi-hour simulation) have been checked directly against the real
-data.
+The SPE1 and SPE10 demos above have also been run end-to-end against a real
+OPM `flow` install (each SPE1 simulation takes ~2 seconds and each SPE10
+one a few seconds, so the full closed loop is practical to verify directly)
+-- that's the one part of the pipeline no amount of unit testing can stand
+in for, and it's how the two ES-MDA bugs described in `data/SPE10_CLRM/
+README.md` were actually found. The Egg demo has not been run end-to-end,
+since it takes hours; only its deck generation and control substitution
+(not the actual multi-hour simulation) have been checked directly against
+the real data.
+
+Each of `examples/optimization/{egg,spe1,spe10}/` also has three standalone
+scripts exercising the *non*-CLRM features on the same data:
+`test_script_optimization.sh` (single-shot `create-ensemble`/`run`/
+`extract`/`optimize`), `test_script_historymatch.sh` (the standalone
+`petlab historymatch` command, matching the held-out truth realization's
+own production instead of CLRM's built-in truth-vs-ensemble mechanism), and
+`test_script_clrm.sh` (the one-line closed loop). `spe10/run_and_plot.py`
+additionally produces two diagnostic figures (PERMX-vs-truth progress,
+production fan charts) from a CLRM run -- see its module docstring;
+`spe10/plotting.py`'s two plotting functions are dataset-agnostic, only
+the data-loading half is SPE10-specific.
 
 ## Adapting this to a different model
 
-A CLRM config (see `data/Egg/Egg_CLRM.json` or
-`data/SPE1_Ensemble/SPE1_CLRM.json`) needs:
+A CLRM config (see `data/Egg/Egg_CLRM.json`, `data/SPE1_Ensemble/
+SPE1_CLRM.json`, or `data/SPE10_CLRM/SPE10_CLRM.json`) needs:
 
 - `prior` / `truth`: two `EnsembleConfig` blocks (same shape as any other
   ensemble config in `data/`) sharing one deck, differing only in which
@@ -136,5 +172,14 @@ so its substituted value is a plain inline value/array (e.g.
 later generations substitute raw numbers, not a filename), and (2)
 `WCONPROD`/`WCONINJE`-style control blocks with per-stage `$CONTROLNAMEk`
 placeholders between `TSTEP` groups, following the same convention already
-used by `data/Egg/Egg_Model_Data_Files_v2/Eclipse/EGG_CLRM.DATA` and
-`data/SPE1_Ensemble/SPE1_CLRM.DATA`.
+used by `data/Egg/Egg_Model_Data_Files_v2/Eclipse/EGG_CLRM.DATA`,
+`data/SPE1_Ensemble/SPE1_CLRM.DATA`, and `data/SPE10_CLRM/SPE10_CLRM.DATA`.
+Any fixed (non-uncertain, non-control) `INCLUDE`d file needs a relative
+path matching the actual depth a realization's deck ends up at once
+`petlab.clrm` writes it -- `simulations/clrm/<name>/stage_<n>/ensemble/
+<realization>/`, 6 levels below the repo root -- not however many levels
+an `INCLUDE` elsewhere in the codebase happens to use, since that depends
+on `output_dir`'s own path depth too (see `data/SPE10_CLRM/README.md` for
+a concrete case where this was gotten wrong by mistake and only caught by
+actually running the simulator, since a syntax-valid but wrong relative
+path just fails at simulate time, not at deck-templating time).

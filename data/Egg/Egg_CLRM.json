@@ -294,10 +294,13 @@
             "method": "ESMDA",
             "updatepath": "./simulations/clrm/egg_demo/posterior",
             "model3d": [
-                "PERMX"
+                "$PERMFILE"
             ],
-            "timestep": "",
-            "objectives": {},
+            "timestep": "./simulations/storage/Egg_CLRM_Truth/results/summary/EGG_CLRM_100/YEARS.npy",
+            "objectives": {
+                "FOPR": "./simulations/storage/Egg_CLRM_Truth/results/summary/EGG_CLRM_100/FOPR.npy",
+                "FOPT": "./simulations/storage/Egg_CLRM_Truth/results/summary/EGG_CLRM_100/FOPT.npy"
+            },
             "ncomponent": 8,
             "alphas": [
                 9.333,

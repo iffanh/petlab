@@ -1,6 +1,7 @@
 
 test/object_pick.py
 *.pyc
+__pycache__/
 *.DBG
 *.EGRID
 *.INFOSTEP

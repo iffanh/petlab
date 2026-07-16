@@ -124,9 +124,17 @@
         "historymatching": {
             "method": "ESMDA",
             "updatepath": "./simulations/clrm/spe1_demo/posterior",
-            "model3d": [],
-            "timestep": "",
-            "objectives": {},
+            "model3d": [
+                "$POROSITY",
+                "$PERMX1",
+                "$PERMX2",
+                "$PERMX3"
+            ],
+            "timestep": "./simulations/storage/SPE1_CLRM_Truth/results/summary/SPE1_CLRM_100/YEARS.npy",
+            "objectives": {
+                "FOPR": "./simulations/storage/SPE1_CLRM_Truth/results/summary/SPE1_CLRM_100/FOPR.npy",
+                "FOPT": "./simulations/storage/SPE1_CLRM_Truth/results/summary/SPE1_CLRM_100/FOPT.npy"
+            },
             "ncomponent": 4,
             "alphas": [
                 9.333,

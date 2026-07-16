@@ -35,10 +35,16 @@ scripts under `examples/` don't need to change.
   package, see `pyproject.toml`'s `[project.optional-dependencies]`) --
   see `petlab.optimization.extras`.
 - **Closed-loop management**: `petlab clrm` runs the actual receding-horizon
-  MPC loop (thesis Ch. 7) -- see `docs/CLRM.md`. Two demos are included:
-  `data/SPE1_Ensemble/SPE1_CLRM.json` (seconds per simulation, good for
-  checking the pipeline end-to-end quickly) and `data/Egg/Egg_CLRM.json`
-  (the real, thesis-scale case -- hours per run).
+  MPC loop (thesis Ch. 7) -- see `docs/CLRM.md`. Three demos are included:
+  `data/SPE1_Ensemble/SPE1_CLRM.json` (seconds per simulation, scalar
+  parameters only, good for checking the pipeline end-to-end quickly),
+  `data/SPE10_CLRM/SPE10_CLRM.json` (a heavier full-field case -- three
+  3600-cell permeability fields -- minutes per run), and
+  `data/Egg/Egg_CLRM.json` (the real, thesis-scale case -- hours per run).
+  Each of `examples/optimization/{egg,spe1,spe10}/` also has standalone
+  `test_script_{optimization,historymatch,clrm}.sh` scripts exercising the
+  single-shot-optimize, standalone-history-match, and closed-loop features
+  separately on the same data.
 
 ## Configuring a study
 

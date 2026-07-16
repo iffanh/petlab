@@ -97,6 +97,7 @@ class HistoryMatchConfig:
     ncomponent: int = 10
     alphas: list[float] = field(default_factory=lambda: [9.333, 7.0, 4.0, 2.0])
     polynomial_order: int = 3
+    inflation: float = 2.0
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "HistoryMatchConfig":
@@ -110,6 +111,7 @@ class HistoryMatchConfig:
             ncomponent=d.get("ncomponent", 10),
             alphas=list(d.get("alphas", [9.333, 7.0, 4.0, 2.0])),
             polynomial_order=d.get("polynomial_order", 3),
+            inflation=d.get("inflation", 2.0),
         )
 
     def to_dict(self) -> dict:
@@ -122,6 +124,7 @@ class HistoryMatchConfig:
             "ncomponent": self.ncomponent,
             "alphas": self.alphas,
             "polynomial_order": self.polynomial_order,
+            "inflation": self.inflation,
         }
 
 
