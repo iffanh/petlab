@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """Run the SPE10 CLRM demo (data/SPE10_CLRM/SPE10_CLRM.json) and produce
-three diagnostic figures under this folder's ``figs/``:
+four diagnostic figures under this folder's ``figs/``:
 
 1. ``permx_progress.png``   -- ensemble-mean PERMX at each CLRM stage vs. the
    held-out truth's actual PERMX field (data we'd never have in a real
    deployment, only available here because this is a synthetic-truth demo).
-2. ``production_fan_charts.png`` -- ensemble production (FOPR/FWIR) spread
-   vs. the truth's own production, at each stage, *including* a "Prior"
-   column: the original (pre-ES-MDA) ensemble simulated with the default
-   (un-optimized) controls -- the "if we'd done nothing yet" baseline.
-3. ``control_schedule.png`` -- for each well, the evolving control schedule:
+2. ``production_fan_charts.png`` -- field-level ensemble production
+   (FOPR/FWIR) spread vs. the truth's own production, at each stage,
+   *including* a "Prior" column: the original (pre-ES-MDA) ensemble
+   simulated with the default (un-optimized) controls -- the "if we'd done
+   nothing yet" baseline.
+3. ``production_fan_charts_per_well.png`` -- the same idea, per well
+   (WOPR for each producer, WBHP for the injector) instead of field totals
+   -- useful since a field-level match can hide individual wells that are
+   badly off (or vice versa: a well average can look fine while offsetting
+   errors cancel out).
+4. ``control_schedule.png`` -- for each well, the evolving control schedule:
    one line per CLRM stage showing that stage's plan (frozen-so-far +
    best-guessed-future), plus the final applied schedule.
 
 Usage: ``python3 examples/optimization/spe10/run_and_plot.py [simulator_path]``
 (defaults to ``/usr/bin/flow``). Pass ``--skip-run`` to re-plot an
-already-completed run (e.g. after tweaking ``FAN_KEYS`` below) without
-re-running the (expensive) CLRM loop -- the small prior-baseline simulation
-for figure 2 still runs either way, since it's not part of a saved
-``clrm_result.json``.
+already-completed run (e.g. after tweaking ``FAN_KEYS``/``PER_WELL_FAN_KEYS``
+below) without re-running the (expensive) CLRM loop -- the small
+prior-baseline simulation for figures 2-3 still runs either way, since it's
+not part of a saved ``clrm_result.json``.
 """
 
 from __future__ import annotations
@@ -45,6 +51,7 @@ GRID_SHAPE = (60, 60)  # (nx, ny) -- DIMENS 60 60 1
 FIELD_NAME = "$PERMXARR"
 TRUTH_PERMX_PATH = "data/SPE10_CLRM/realizations/PERMX_100.INC"
 FAN_KEYS = ["FOPR", "FWIR"]
+PER_WELL_FAN_KEYS = ["WOPR:PROD1", "WOPR:PROD2", "WOPR:PROD3", "WOPR:PROD4", "WBHP:INJ1"]
 FIGS_DIR = os.path.join(os.path.dirname(__file__), "figs")
 
 
@@ -93,7 +100,7 @@ def _load_summary(summary_dir: str, name: str, key: str) -> tuple[np.ndarray, np
     return years, values
 
 
-def _fan_chart_data(config: CLRMConfig) -> tuple[list[dict], dict, list[str]]:
+def _fan_chart_data(config: CLRMConfig, keys: list[str]) -> tuple[list[dict], dict, list[str]]:
     prior = config.prior
     stem = _deck_stem(prior)
     case_numbers = list(range(1, prior.ne + 1))
@@ -105,9 +112,9 @@ def _fan_chart_data(config: CLRMConfig) -> tuple[list[dict], dict, list[str]]:
         truth_dir = f"{config.output_dir}/stage_{stage_idx}/truth/results/summary"
         ens_dir = f"{config.output_dir}/stage_{stage_idx}/ensemble/results/summary"
 
-        truth_years, _ = _load_summary(truth_dir, truth_name, FAN_KEYS[0])
+        truth_years, _ = _load_summary(truth_dir, truth_name, keys[0])
         data = {}
-        for key in FAN_KEYS:
+        for key in keys:
             ens_values = []
             for c in case_numbers:
                 real_years, real_values = _load_summary(ens_dir, f"{stem}_{c}", key)
@@ -120,17 +127,19 @@ def _fan_chart_data(config: CLRMConfig) -> tuple[list[dict], dict, list[str]]:
     # control sequence), same as `clrm.py`'s own `final_truth_objective`.
     last_stage = len(config.stages) - 1
     truth_dir = f"{config.output_dir}/stage_{last_stage}/truth/results/summary"
-    truth_data = {key: _load_summary(truth_dir, truth_name, key) for key in FAN_KEYS}
+    truth_data = {key: _load_summary(truth_dir, truth_name, key) for key in keys}
 
     return stage_data, truth_data, labels
 
 
-def _prior_fan_chart_data(config: CLRMConfig, simulator_path: str) -> dict:
+def _simulate_prior_baseline(config: CLRMConfig, simulator_path: str) -> str:
     """Simulate the *original* (pre-ES-MDA) prior ensemble with the default
     (un-optimized) controls -- not part of `clrm.run`'s own output, since
     CLRM only ever evaluates the prior ensemble at an optimized control
     vector. This is the "if we'd done nothing yet" baseline the production
-    fan chart's other columns implicitly improve on."""
+    fan chart's other columns implicitly improve on. Returns the simfolder
+    path so callers can pull whichever summary keys they need out of it
+    without re-simulating (see `_prior_fan_chart_data`)."""
 
     prior = config.prior
     stem = _deck_stem(prior)
@@ -147,11 +156,21 @@ def _prior_fan_chart_data(config: CLRMConfig, simulator_path: str) -> dict:
     x0 = np.array([c.default for c in prior.controls])
     simfolder = f"{config.output_dir}/baseline/ensemble"
     objective.evaluate(x0, prior, baseline_study, simulator_path, simfolder)
+    return simfolder
+
+
+def _prior_fan_chart_data(config: CLRMConfig, keys: list[str], simfolder: str) -> dict:
+    """Pull ``keys`` out of an already-simulated prior baseline (see
+    `_simulate_prior_baseline`)."""
+
+    prior = config.prior
+    stem = _deck_stem(prior)
+    case_numbers = list(range(1, prior.ne + 1))
 
     summary_dir = f"{simfolder}/results/summary"
-    ref_years, _ = _load_summary(summary_dir, f"{stem}_1", FAN_KEYS[0])
+    ref_years, _ = _load_summary(summary_dir, f"{stem}_1", keys[0])
     data = {}
-    for key in FAN_KEYS:
+    for key in keys:
         ens_values = []
         for c in case_numbers:
             real_years, real_values = _load_summary(summary_dir, f"{stem}_{c}", key)
@@ -217,8 +236,10 @@ def main() -> None:
     )
     print(f"Wrote {FIGS_DIR}/permx_progress.png")
 
-    stage_data, truth_data, labels = _fan_chart_data(config)
-    prior_data = _prior_fan_chart_data(config, args.simulator)
+    baseline_simfolder = _simulate_prior_baseline(config, args.simulator)
+
+    stage_data, truth_data, labels = _fan_chart_data(config, FAN_KEYS)
+    prior_data = _prior_fan_chart_data(config, FAN_KEYS, baseline_simfolder)
     plot_production_fan_charts(
         keys=FAN_KEYS,
         stage_labels=["Prior"] + labels,
@@ -227,6 +248,17 @@ def main() -> None:
         out_path=os.path.join(FIGS_DIR, "production_fan_charts.png"),
     )
     print(f"Wrote {FIGS_DIR}/production_fan_charts.png")
+
+    well_stage_data, well_truth_data, well_labels = _fan_chart_data(config, PER_WELL_FAN_KEYS)
+    well_prior_data = _prior_fan_chart_data(config, PER_WELL_FAN_KEYS, baseline_simfolder)
+    plot_production_fan_charts(
+        keys=PER_WELL_FAN_KEYS,
+        stage_labels=["Prior"] + well_labels,
+        stage_data=[well_prior_data] + well_stage_data,
+        truth_data=well_truth_data,
+        out_path=os.path.join(FIGS_DIR, "production_fan_charts_per_well.png"),
+    )
+    print(f"Wrote {FIGS_DIR}/production_fan_charts_per_well.png")
 
     wells, boundaries, plans, applied = _control_schedule_data(config)
     plot_control_schedule(
