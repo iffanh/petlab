@@ -25,8 +25,9 @@ PERMZ fields, used directly as this demo's held-out "truth" (case number
 
 - `SPE10_CLRM.DATA` -- the restaged deck: `PERMX`/`PERMY`/`PERMZ` are inline
   `$PERMXARR`/`$PERMYARR`/`$PERMZARR` placeholders (substituted by
-  `petlab.deck`, either a `RandomField` sample for the prior or an ES-MDA
-  posterior for later CLRM generations); `PORO` is inlined as a fixed,
+  `petlab.deck`, either one of the pre-generated realizations
+  (`IncrementalArray`) for the first generation or an ES-MDA posterior
+  (`IncrementalValue`) for later CLRM generations); `PORO` is inlined as a fixed,
   known array (not part of this demo's uncertainty); the fixed PROPS
   includes are referenced with a `../../../../../../data/SPE10_CLRM/...`
   relative path, matching the actual on-disk depth of a realization's
@@ -35,21 +36,49 @@ PERMZ fields, used directly as this demo's held-out "truth" (case number
   below the repo root) -- **not** 4 levels, unlike what the Egg deck's
   equivalent include used to say before this was caught and fixed here
   (see `docs/CLRM.md`'s change history / the CLRM.py docstring).
-- `SPE10_CLRM_Prior.json` -- a 16-member ensemble, `$PERMXARR`/`$PERMYARR`
-  sampled from the same `Normal(mean=247.7, std=323.22, min=1, max=1000)`
-  truncated-Gaussian random field (matching the truth's own PERMX/PERMY
-  statistics -- in reality you wouldn't know these, but this demo assumes
-  you do, same simplification as Egg/SPE1's synthetic-truth setup) and
-  `$PERMZARR` from `Normal(mean=87.48, std=195.96, min=1, max=1000)`
-  (PERMZ's own statistics). `historymatching.ncomponent=6` and
-  `inflation=3.0` are tuned, not defaults -- see "On ensemble collapse"
-  below.
+- `SPE10_CLRM_Prior.json` -- a 16-member ensemble, `$PERMXARR`/`$PERMYARR`/
+  `$PERMZARR` each an `IncrementalArray` picking one of 16 pre-generated
+  realizations (`realizations/PERMX_{1..16}.INC` etc. -- see "Building a
+  realistic prior" below for how these were generated, not sampled fresh
+  per run). `historymatching.ncomponent=6` and `inflation=3.0` are tuned,
+  not defaults -- see "On ensemble collapse" below.
 - `SPE10_CLRM_Truth.json` -- a single realization (case 100) using the
   real PERMX/PERMY/PERMZ fields from `realizations/`, `IncrementalArray`
   type (same mechanism as Egg's held-out realization).
 - `SPE10_CLRM.json` -- the top-level `petlab.clrm` config: 5 stages of
   ~1.6 years each (the deck's existing 5x8x73-day `TSTEP` schedule,
   unchanged), `updated_parameters: ["$PERMXARR", "$PERMYARR", "$PERMZARR"]`.
+
+## Building a realistic prior
+
+An earlier version of this demo sampled each realization's PERMX/Y/Z as an
+unstructured `RandomField` (uncorrelated with the truth's actual spatial
+layout beyond matching its mean/std) -- functionally fine for exercising
+ES-MDA, but the ensemble-mean-vs-truth figure looked wrong: the prior bore
+no visual resemblance to the truth at all, which isn't how a real prior
+would look (you'd normally have *some* structural information, e.g. from
+seismic, even before history-matching production data). Regenerated via
+`generate_prior_realizations.py`, each realization is now:
+
+1. A **trend** model: the truth's own PERMX/PERMY/PERMZ field, heavily
+   Gaussian-smoothed (`scipy.ndimage.gaussian_filter`, sigma=6 cells) --
+   standing in for a seismic-derived regional trend, which has the right
+   large-scale shape but none of the fine detail -- times a small constant
+   bias factor (1.15, i.e. deliberately ~15% too high), since even a
+   real trend model wouldn't be perfectly calibrated.
+2. A per-realization correlated Gaussian random field (`gstools`, same
+   correlation length as the old `RandomField` approach), used as
+   log-normal multiplicative noise (mean ~1) on top of the trend --
+   standing in for the sub-seismic-resolution heterogeneity the trend
+   can't resolve.
+
+Each realization is `trend x noise_i`, clipped to `[1, 1000]` mD. The
+result: every realization's ensemble mean now visibly resembles the
+truth's actual high/low-permeability regions (unlike the old unstructured
+prior), while still leaving genuine cell-to-cell uncertainty for ES-MDA to
+resolve. Re-run `python3 data/SPE10_CLRM/generate_prior_realizations.py`
+to regenerate `realizations/{PERMX,PERMY,PERMZ}_{1..16}.INC` (the truth's
+own `_100.INC` files are a read-only input, never touched).
 
 ## On ensemble collapse (why `ncomponent`/`inflation` are tuned, not default)
 

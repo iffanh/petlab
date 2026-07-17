@@ -8,76 +8,31 @@
         "parameters": [
             {
                 "Name": "$PERMXARR",
-                "Type": "RandomField",
+                "Type": "IncrementalArray",
                 "Distribution": {
-                    "name": "Normal",
-                    "size": [
-                        60,
-                        60,
-                        1
-                    ],
-                    "scale": [
-                        6,
-                        3,
-                        1
-                    ],
-                    "angles": 45,
                     "parameters": {
-                        "mean": 247.7,
-                        "std": 323.22,
-                        "min": 1.0,
-                        "max": 1000.0,
-                        "type": "float"
+                        "prefix": "data/SPE10_CLRM/realizations/PERMX_",
+                        "suffix": ".INC"
                     }
                 }
             },
             {
                 "Name": "$PERMYARR",
-                "Type": "RandomField",
+                "Type": "IncrementalArray",
                 "Distribution": {
-                    "name": "Normal",
-                    "size": [
-                        60,
-                        60,
-                        1
-                    ],
-                    "scale": [
-                        6,
-                        3,
-                        1
-                    ],
-                    "angles": 45,
                     "parameters": {
-                        "mean": 247.7,
-                        "std": 323.22,
-                        "min": 1.0,
-                        "max": 1000.0,
-                        "type": "float"
+                        "prefix": "data/SPE10_CLRM/realizations/PERMY_",
+                        "suffix": ".INC"
                     }
                 }
             },
             {
                 "Name": "$PERMZARR",
-                "Type": "RandomField",
+                "Type": "IncrementalArray",
                 "Distribution": {
-                    "name": "Normal",
-                    "size": [
-                        60,
-                        60,
-                        1
-                    ],
-                    "scale": [
-                        6,
-                        3,
-                        1
-                    ],
-                    "angles": 45,
                     "parameters": {
-                        "mean": 87.48,
-                        "std": 195.96,
-                        "min": 1.0,
-                        "max": 1000.0,
-                        "type": "float"
+                        "prefix": "data/SPE10_CLRM/realizations/PERMZ_",
+                        "suffix": ".INC"
                     }
                 }
             }
@@ -277,7 +232,7 @@
         },
         "historymatching": {
             "method": "ESMDA",
-            "updatepath": "./simulations/clrm/spe10_demo/posterior",
+            "updatepath": "./simulations/historymatch/spe10_demo/posterior",
             "model3d": [
                 "$PERMXARR",
                 "$PERMYARR",
