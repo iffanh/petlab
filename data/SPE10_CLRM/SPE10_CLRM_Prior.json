@@ -223,7 +223,8 @@
             "WBHP",
             "WOPR",
             "WWPR",
-            "WWCT"
+            "WWCT",
+            "WWIR"
         ],
         "static3d": [],
         "dynamic3d": []
@@ -238,8 +239,15 @@
         ],
         "timestep": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/YEARS.npy",
         "objectives": {
-            "FOPR": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/FOPR.npy",
-            "FOPT": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/FOPT.npy"
+            "WOPR:PROD1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD1.npy",
+            "WWCT:PROD1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD1.npy",
+            "WOPR:PROD2": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD2.npy",
+            "WWCT:PROD2": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD2.npy",
+            "WOPR:PROD3": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD3.npy",
+            "WWCT:PROD3": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD3.npy",
+            "WOPR:PROD4": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD4.npy",
+            "WWCT:PROD4": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD4.npy",
+            "WWIR:INJ1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWIR:INJ1.npy"
         },
         "ncomponent": 6,
         "alphas": [
@@ -252,7 +260,7 @@
     },
     "optimization": {
         "parameters": {
-            "maxIter": 60,
+            "maxIter": 15,
             "optimizer": "DFTR",
             "costFunction": "NPV",
             "constraints": {},
@@ -273,8 +281,8 @@
                 "L_threshold": 10.0
             },
             "options": {
-                "budget": 350,
-                "max_points": 51
+                "budget": 40,
+                "max_points": 26
             }
         }
     }

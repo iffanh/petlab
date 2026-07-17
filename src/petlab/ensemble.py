@@ -44,6 +44,7 @@ class Study:
 
     base_realizations: dict[str, str] = field(default_factory=dict)
     sampled_parameters: dict[str, dict[str, Any]] = field(default_factory=dict)
+    sampled_parameter_files: dict[str, dict[str, str]] = field(default_factory=dict)
 
     realizations: dict[str, str] = field(default_factory=dict)
     is_success: list[bool] = field(default_factory=list)
@@ -52,18 +53,34 @@ class Study:
     static3d: dict[str, dict[str, str]] = field(default_factory=dict)
     dynamic3d: dict[str, dict[str, str]] = field(default_factory=dict)
 
+    def sampled_value(self, real_name: str, param_name: str) -> Any:
+        """Look up one realization's sampled value for one parameter,
+        whichever of ``sampled_parameters``/``sampled_parameter_files`` this
+        study actually has populated -- the in-memory dict within a single
+        process (e.g. :mod:`petlab.clrm`, which never round-trips through
+        JSON), or the ``.npy`` files ``create()`` also writes to disk, for a
+        study reloaded from a saved ``to_dict()`` (the standalone CLI's
+        create/run/extract/historymatch each run as separate processes)."""
+
+        if real_name in self.sampled_parameters and param_name in self.sampled_parameters[real_name]:
+            return self.sampled_parameters[real_name][param_name]
+        return np.load(self.sampled_parameter_files[real_name][param_name])
+
     def to_dict(self) -> dict:
         """JSON-serializable snapshot, for the CLI to round-trip a study
         between separate ``create``/``run``/``extract``/``optimize``
-        invocations. ``sampled_parameters`` is left out -- it can hold large
-        arrays (e.g. a full permeability field) and nothing that reloads a
-        study from disk needs it back (only :mod:`petlab.clrm`, which stays
-        in one process and never round-trips through JSON, does)."""
+        invocations. ``sampled_parameters`` itself is left out -- it can hold
+        large arrays (e.g. a full permeability field) and would bloat this
+        JSON file -- ``sampled_parameter_files`` (paths to the ``.npy``
+        files ``create()`` already writes alongside each deck) is included
+        instead, and ``sampled_value()`` reads through to whichever of the
+        two a given ``Study`` instance actually has."""
         return {
             "name": self.name,
             "config": self.config.to_dict(),
             "case_numbers": self.case_numbers,
             "base_realizations": self.base_realizations,
+            "sampled_parameter_files": self.sampled_parameter_files,
             "realizations": self.realizations,
             "is_success": self.is_success,
             "summary": self.summary,
@@ -78,6 +95,7 @@ class Study:
             config=EnsembleConfig.from_dict(d["config"]),
             case_numbers=d["case_numbers"],
             base_realizations=d.get("base_realizations", {}),
+            sampled_parameter_files=d.get("sampled_parameter_files", {}),
             realizations=d.get("realizations", {}),
             is_success=d.get("is_success", []),
             summary=d.get("summary", {}),
@@ -117,6 +135,14 @@ def create(config: EnsembleConfig, storage_dir: str, case_numbers: list[int] | N
 
         study.base_realizations[real_name] = real_datafile_path
         study.sampled_parameters[real_name] = sampled
+
+        param_dir = os.path.join(base_ens_path, real_name, "sampled_parameters")
+        os.makedirs(param_dir, exist_ok=True)
+        study.sampled_parameter_files[real_name] = {}
+        for param_name, value in sampled.items():
+            path = os.path.join(param_dir, f"{param_name.lstrip('$')}.npy")
+            np.save(path, np.atleast_1d(value))
+            study.sampled_parameter_files[real_name][param_name] = path
 
     return study
 

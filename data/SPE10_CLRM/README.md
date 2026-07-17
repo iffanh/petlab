@@ -10,16 +10,15 @@ without committing to an Egg-scale run.
 
 ## Provenance
 
-The deck (`SPE10_CLRM.DATA`) and its fixed PROPS includes
-(`ECL_5SPOT_PROPS_MRST.INC`, `ECL_5SPOT_PROPS_PVDO_MULT_MRST.INC`) are a
-CLRM-restaged copy of `tests/test_run_folder/ECL_5SPOT_TEST.DATA` (itself an
-SPE10-layer-21-style synthetic case, unrelated to the since-removed
-`data/SPE10` -- see `docs/CLRM.md`'s "Why PERMX" section for why the SPE10
-layer-21 ensemble was dropped as *the* CLRM demo in favor of Egg's full
-permeability-field uncertainty). `realizations/PERMX_100.INC` /
-`PERMY_100.INC` / `PERMZ_100.INC` are the original deck's true PERMX/PERMY/
-PERMZ fields, used directly as this demo's held-out "truth" (case number
-100, matching the Egg/SPE1 convention).
+The deck (`SPE10_CLRM.DATA`) is a CLRM-restaged copy of
+`tests/test_run_folder/ECL_5SPOT_TEST.DATA` (itself an SPE10-layer-21-style
+synthetic case, unrelated to the since-removed `data/SPE10` -- see
+`docs/CLRM.md`'s "Why PERMX" section for why the SPE10 layer-21 ensemble
+was dropped as *the* CLRM demo in favor of Egg's full permeability-field
+uncertainty). `realizations/PERMX_100.INC` / `PERMY_100.INC` /
+`PERMZ_100.INC` are the original deck's true PERMX/PERMY/PERMZ fields, used
+directly as this demo's held-out "truth" (case number 100, matching the
+Egg/SPE1 convention).
 
 ## What's in this folder
 
@@ -27,15 +26,21 @@ PERMZ fields, used directly as this demo's held-out "truth" (case number
   `$PERMXARR`/`$PERMYARR`/`$PERMZARR` placeholders (substituted by
   `petlab.deck`, either one of the pre-generated realizations
   (`IncrementalArray`) for the first generation or an ES-MDA posterior
-  (`IncrementalValue`) for later CLRM generations); `PORO` is inlined as a fixed,
-  known array (not part of this demo's uncertainty); the fixed PROPS
-  includes are referenced with a `../../../../../../data/SPE10_CLRM/...`
-  relative path, matching the actual on-disk depth of a realization's
-  deck once `petlab.clrm` writes it under
-  `simulations/clrm/<name>/stage_<n>/ensemble/<realization>/` (6 levels
-  below the repo root) -- **not** 4 levels, unlike what the Egg deck's
-  equivalent include used to say before this was caught and fixed here
-  (see `docs/CLRM.md`'s change history / the CLRM.py docstring).
+  (`IncrementalValue`) for later CLRM generations); `PORO` is inlined as a
+  fixed, known array (not part of this demo's uncertainty). The fixed PROPS
+  data (PVT/rock tables) is inlined directly rather than `INCLUDE`d from a
+  separate file -- an earlier version referenced
+  `ECL_5SPOT_PROPS_MRST.INC`/`ECL_5SPOT_PROPS_PVDO_MULT_MRST.INC` via a
+  hardcoded `../../../../../../data/SPE10_CLRM/...` relative path, which
+  only worked for `petlab clrm` (realizations 6 levels below the repo
+  root); the standalone `petlab create-ensemble`+`run` path nests
+  realizations only 4 levels deep (`simulations/storage/<name>/
+  <realization>/`), so the same deck's simulations silently failed
+  end-to-end through that path (caught running
+  `examples/optimization/spe10/test_script_historymatch.sh` for real, not
+  by any unit test). Since no single relative path can satisfy both
+  callers, the fixed content is now inlined instead, matching how `PORO`
+  and `COMPDAT` etc. are already handled -- no path dependency at all.
 - `SPE10_CLRM_Prior.json` -- a 16-member ensemble, `$PERMXARR`/`$PERMYARR`/
   `$PERMZARR` each an `IncrementalArray` picking one of 16 pre-generated
   realizations (`realizations/PERMX_{1..16}.INC` etc. -- see "Building a
@@ -134,9 +139,26 @@ See `examples/optimization/spe10/`:
   (single-shot optimize, standalone history-match against the held-out
   truth's production, and the full closed loop), matching the same three
   scripts under `examples/optimization/egg/` and `examples/optimization/spe1/`.
-- `run_and_plot.py` -- runs the CLRM loop via the Python API and saves two
+  `test_script_historymatch.sh` matches per-well `WOPR`/`WWCT` for each
+  producer and `WWIR` for the injector (`historymatching.objectives` in
+  `SPE10_CLRM_Prior.json`) -- not field totals, since those can hide a
+  badly-matched individual well behind an okay-looking aggregate (see
+  `production_fan_charts_per_well.png` below for exactly that happening
+  before the prior was fixed to have a real trend -- PROD2 was badly off
+  while the field-level FOPR/FWIR looked fine).
+- `run_and_plot.py` -- runs the CLRM loop via the Python API and saves four
   diagnostic figures under `figs/`: ensemble-mean PERMX vs. truth across
-  stages, and production fan charts (ensemble spread vs. truth) across
-  stages. `plotting.py`'s two functions are dataset-agnostic (plain numpy
+  stages; field-level and per-well production fan charts (ensemble spread
+  vs. truth, including a "Prior" column simulated at default controls);
+  and the well control schedule (each stage's plan vs. the final applied
+  sequence). `plotting.py`'s functions are dataset-agnostic (plain numpy
   arrays in, PNG out) -- only the data-loading half of `run_and_plot.py`
-  (grid shape, deck parsing, key names) is SPE10-specific.
+  (grid shape, deck parsing, key/control names) is SPE10-specific.
+
+Note `SPE10_CLRM_Prior.json`'s `optimization.parameters.options.budget`
+(40) and `maxIter` (15) are deliberately modest -- DFTR's actual evaluation
+count for this 25-control problem runs well past the configured budget in
+practice (e.g. one stage alone used 265 evaluations against a budget of 60
+in an earlier version of this demo), so even a "small" budget here still
+means a real wait; this isn't meant to produce a fully converged optimum,
+just to keep the demo's per-run cost reasonable.

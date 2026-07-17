@@ -22,7 +22,7 @@ import os
 
 import numpy as np
 
-from petlab.ensemble import Study
+from petlab.ensemble import Study, realization_name
 from petlab.io import resample
 
 
@@ -39,14 +39,23 @@ def build_parameter_matrix(study: Study, param_names: list[str]) -> tuple[np.nda
     ``ensemble.create``) across realizations. Each parameter may be a
     scalar (one column) or a full field (many columns). Returns the matrix
     and, per parameter, the ``(start, stop)`` column range it occupies --
-    needed to split the posterior back apart afterwards."""
+    needed to split the posterior back apart afterwards.
 
-    names = list(study.sampled_parameters.keys())
+    Realization names come from ``study.sampled_parameters.keys()`` when
+    populated (an in-memory ``Study``, e.g. within a single
+    :mod:`petlab.clrm` run), falling back to names derived from
+    ``study.case_numbers`` (always populated) for a ``Study`` reloaded from
+    a saved ``to_dict()`` (see ``Study.sampled_value``'s docstring) -- both
+    orderings match ``case_numbers``, which callers that split the
+    posterior back apart (e.g. ``save_parameter_blocks``) rely on.
+    """
+
+    names = list(study.sampled_parameters.keys()) or [realization_name(study.config.root, c) for c in study.case_numbers]
     columns = []
     ranges = []
     offset = 0
     for p in param_names:
-        values = np.array([np.atleast_1d(study.sampled_parameters[n][p]) for n in names], dtype=float)
+        values = np.array([np.atleast_1d(study.sampled_value(n, p)) for n in names], dtype=float)
         if is_log_transformed(p):
             values = np.log(values)
         columns.append(values)
