@@ -212,17 +212,12 @@ def _control_schedule_data(config: CLRMConfig) -> tuple[list[str], list[float], 
     return wells, boundaries, plans, applied
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("simulator", nargs="?", default="/usr/bin/flow")
-    parser.add_argument("--skip-run", action="store_true", help="re-plot an already-completed run without re-simulating")
-    args = parser.parse_args()
-
-    config = CLRMConfig.from_json(CONFIG_PATH)
-
-    if not args.skip_run:
-        result = clrm.run(config, args.simulator)
-        print(f"CLRM run '{result.name}' finished after {len(result.stages)} stage(s)")
+def plot_all(config: CLRMConfig, simulator_path: str) -> None:
+    """Generate all four figures from a *completed* CLRM run (``clrm_result.json``
+    and every stage's saved posterior/summary output already on disk under
+    ``config.output_dir``) -- doesn't touch the CLRM run itself. Shared by
+    ``run_and_plot.py`` (run then plot) and ``plot_results.py`` (plot only,
+    for when the run was kicked off separately, e.g. in another terminal)."""
 
     os.makedirs(FIGS_DIR, exist_ok=True)
 
@@ -236,7 +231,7 @@ def main() -> None:
     )
     print(f"Wrote {FIGS_DIR}/permx_progress.png")
 
-    baseline_simfolder = _simulate_prior_baseline(config, args.simulator)
+    baseline_simfolder = _simulate_prior_baseline(config, simulator_path)
 
     stage_data, truth_data, labels = _fan_chart_data(config, FAN_KEYS)
     prior_data = _prior_fan_chart_data(config, FAN_KEYS, baseline_simfolder)
@@ -269,6 +264,21 @@ def main() -> None:
         out_path=os.path.join(FIGS_DIR, "control_schedule.png"),
     )
     print(f"Wrote {FIGS_DIR}/control_schedule.png")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("simulator", nargs="?", default="/usr/bin/flow")
+    parser.add_argument("--skip-run", action="store_true", help="re-plot an already-completed run without re-simulating")
+    args = parser.parse_args()
+
+    config = CLRMConfig.from_json(CONFIG_PATH)
+
+    if not args.skip_run:
+        result = clrm.run(config, args.simulator)
+        print(f"CLRM run '{result.name}' finished after {len(result.stages)} stage(s)")
+
+    plot_all(config, args.simulator)
 
 
 if __name__ == "__main__":
