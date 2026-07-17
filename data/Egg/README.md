@@ -35,9 +35,19 @@ ensemble of 100 equiprobable permeability realizations.
     `INCLUDE`d file --
     `petlab.deck.apply_controls` only rewrites the one `.DATA` file it's
     given, it doesn't follow into includes, so every `$PLACEHOLDER` a control
-    or parameter needs to reach must live in that one file (the original
-    Egg deck's `ACTIVE.INC`/`COMPDAT.INC` are fine to keep as separate
-    includes precisely because nothing ever needs to substitute into them).
+    or parameter needs to reach must live in that one file (`COMPDAT.INC`
+    is fine to keep as a separate include in the *original* deck precisely
+    because nothing ever needs to substitute into it).
+  - `ACTIVE.INC` is inlined too, but for a different reason: a relative
+    `INCLUDE` path baked into the deck can only be correct for one specific
+    directory depth, and `petlab.clrm` (realizations 6 levels below the repo
+    root) and the standalone `petlab create-ensemble`/`run` CLI path
+    (4 levels) don't agree on what that depth is -- see
+    `data/SPE10_CLRM/README.md`'s provenance section, where this was first
+    caught for real (the standalone path's simulations failed silently).
+    The original (non-CLRM) deck still includes `ACTIVE.INC` normally, since
+    it's only ever run from its own fixed location, never regenerated at
+    varying depths the way an ensemble realization is.
   - `WBHP` was added to the `SUMMARY` section (the original deck only asked
     for `WOPR`/`WWPR`/`WWIR`/`WLPR`) so injector/producer bottom-hole pressure
     is available for history matching.
