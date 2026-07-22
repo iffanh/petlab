@@ -1,9 +1,10 @@
-"""Reusable CLRM diagnostic plots -- not SPE10-specific. Both functions take
-plain numpy arrays plus labels, so the same two functions should work for
-Egg/SPE1 CLRM runs too (different grid shape, different keys/field names),
-not just SPE10 -- only the *data loading* (grid shape, deck parsing, well
-names) is dataset-specific, and that lives in each example's own
-``run_and_plot.py``.
+"""Reusable CLRM diagnostic plots -- not SPE10-specific (lives in
+``examples/optimization/``, a level above any one dataset's folder, for
+exactly this reason). Every function here takes plain numpy arrays/dicts
+plus labels; only the *data loading* (grid shape or scalar parameters,
+deck/control-name parsing, well names, output_dir layout) is dataset-
+specific, and that lives in each dataset's own ``run_and_plot.py``
+(``examples/optimization/{egg,spe1,spe10}/run_and_plot.py``).
 """
 
 from __future__ import annotations
@@ -148,5 +149,130 @@ def plot_control_schedule(
     axes[0].set_ylabel("control value")
     axes[-1].legend(fontsize=6, loc="best")
     fig.suptitle("Well control schedule: evolving plan vs. applied")
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
+def plot_npv_trajectory(
+    stage_labels: list[str],
+    stage_data: list[tuple[np.ndarray, np.ndarray]],
+    truth_data: tuple[np.ndarray, np.ndarray],
+    out_path: str,
+    percentiles: tuple[float, float] = (10, 90),
+) -> None:
+    """One fan chart per CLRM stage of *cumulative discounted* NPV over
+    time (``petlab.objective.calculate_npv``'s own per-timestep trajectory,
+    not just its final value) -- ensemble spread + mean against the truth's
+    own NPV trajectory.
+
+    ``stage_data[i]`` is ``(years, npv_array)`` with ``npv_array`` shape
+    ``(Ne, len(years))`` (one row per realization, already on a shared
+    time axis -- ``calculate_npv``'s own output shape, transposed).
+    ``truth_data`` is ``(years, values)``, a single trajectory.
+    """
+
+    n_stages = len(stage_labels)
+    fig, axes = plt.subplots(1, n_stages, figsize=(3.2 * n_stages, 3.0), squeeze=False)
+    axes = axes[0]
+
+    for ax, label, (years, npv) in zip(axes, stage_labels, stage_data):
+        lo, hi = np.percentile(npv, percentiles, axis=0)
+        ax.fill_between(years, lo, hi, alpha=0.3, color="tab:green", label=f"P{percentiles[0]:g}-P{percentiles[1]:g}")
+        ax.plot(years, npv.mean(axis=0), color="tab:green", lw=1.3, label="ensemble mean")
+
+        t_years, t_vals = truth_data
+        ax.plot(t_years, t_vals, color="black", lw=1.3, ls="--", label="truth")
+
+        ax.set_title(label, fontsize=10)
+        ax.set_xlabel("years")
+        ax.set_ylabel("NPV")
+
+    axes[0].legend(fontsize=7, loc="best")
+    fig.suptitle("NPV trajectory across CLRM stages")
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
+def plot_optimizer_trace(
+    stage_labels: list[str],
+    stage_traces: list[list[float]],
+    out_path: str,
+    ylabel: str,
+    title: str,
+    higher_is_better: bool = True,
+) -> None:
+    """One subplot per CLRM stage: the optimizer's per-evaluation trace
+    (``StageDiagnostics.optimizer_history``'s ``"f"`` for objective-vs-
+    iteration, or ``"vartheta"`` for the trust-region-filter method's
+    feasibility measure -- see that field's docstring on why "vartheta"
+    isn't literally "the" constraint value when there are no
+    equality/inequality constraints configured, as in the shipped Egg/
+    SPE1/SPE10 demos). A stage with an empty trace (``optimizer_history``
+    wasn't recorded before this was added -- an older saved
+    ``clrm_result.json`` -- or the run had 0 free controls left) is
+    skipped with a note instead of a blank/broken subplot.
+    """
+
+    n_stages = len(stage_labels)
+    fig, axes = plt.subplots(1, n_stages, figsize=(3.2 * n_stages, 3.0), squeeze=False)
+    axes = axes[0]
+
+    for ax, label, trace in zip(axes, stage_labels, stage_traces):
+        if not trace:
+            ax.text(0.5, 0.5, "no data\n(re-run needed)", ha="center", va="center", fontsize=8, transform=ax.transAxes)
+        else:
+            # Some evaluations (e.g. filter-rejected DFTR steps) don't record
+            # every history field -- those show up as None and become gaps
+            # (NaN) in the line rather than crashing or being silently dropped.
+            raw = [np.nan if v is None else v for v in trace]
+            values = [-v for v in raw] if higher_is_better else raw
+            ax.plot(range(1, len(values) + 1), values, color="tab:purple", lw=1.2, marker="o", markersize=2)
+        ax.set_title(label, fontsize=10)
+        ax.set_xlabel("evaluation #")
+
+    axes[0].set_ylabel(ylabel)
+    fig.suptitle(title)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
+def plot_property_bar_chart(
+    param_names: list[str],
+    stage_labels: list[str],
+    stage_values: list[dict[str, np.ndarray]],
+    truth_values: dict[str, float],
+    out_path: str,
+) -> None:
+    """One subplot per scalar parameter: a bar per CLRM stage (ensemble
+    mean, error bar = +/- 1 std across the ensemble) plus a horizontal
+    line marking the true value -- the scalar-parameter equivalent of
+    ``plot_field_progress`` for a full field (SPE1's 4 scalars vs. Egg/
+    SPE10's PERMX/Y/Z fields).
+
+    ``stage_values[i][param]``: 1D array, one value per realization, at
+    CLRM stage ``i`` (``stage_labels[0]`` is conventionally "Prior", the
+    pre-ES-MDA ensemble). ``truth_values[param]``: the single true value.
+    """
+
+    n_params = len(param_names)
+    fig, axes = plt.subplots(1, n_params, figsize=(3.0 * n_params, 3.2), squeeze=False)
+    axes = axes[0]
+
+    x = np.arange(len(stage_labels))
+    for ax, param in zip(axes, param_names):
+        means = [stage_values[i][param].mean() for i in range(len(stage_labels))]
+        stds = [stage_values[i][param].std() for i in range(len(stage_labels))]
+        ax.bar(x, means, yerr=stds, capsize=3, color="tab:blue", alpha=0.7)
+        ax.axhline(truth_values[param], color="black", ls="--", lw=1.3, label="truth")
+
+        ax.set_title(param, fontsize=10)
+        ax.set_xticks(x)
+        ax.set_xticklabels(stage_labels, rotation=45, ha="right", fontsize=8)
+
+    axes[0].legend(fontsize=7, loc="best")
+    fig.suptitle("Ensemble parameter values vs. truth across CLRM stages")
+    fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)

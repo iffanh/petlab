@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run the SPE10 CLRM demo (data/SPE10_CLRM/SPE10_CLRM.json) and produce
-four diagnostic figures under this folder's ``figs/``:
+diagnostic figures under this folder's ``figs/``:
 
 1. ``permx_progress.png``   -- ensemble-mean PERMX at each CLRM stage vs. the
    held-out truth's actual PERMX field (data we'd never have in a real
@@ -18,6 +18,16 @@ four diagnostic figures under this folder's ``figs/``:
 4. ``control_schedule.png`` -- for each well, the evolving control schedule:
    one line per CLRM stage showing that stage's plan (frozen-so-far +
    best-guessed-future), plus the final applied schedule.
+5. ``npv_trajectory.png`` -- ensemble NPV-over-time fan chart vs. the
+   truth's own NPV trajectory, per stage.
+6. ``objective_vs_iteration.png`` / ``constraint_vs_iteration.png`` -- the
+   optimizer's per-evaluation trace within each stage. Needs
+   ``StageDiagnostics.optimizer_history``, which older saved
+   ``clrm_result.json`` files (from before that field existed) don't have
+   -- those stages show "no data" instead of a trace. Note the shipped
+   config has no equality/inequality constraints, so "constraint" here is
+   DFTR's aggregate feasibility measure (vartheta), not a per-constraint
+   value -- see ``StageDiagnostics.optimizer_history``'s docstring.
 
 Usage: ``python3 examples/optimization/spe10/run_and_plot.py [simulator_path]``
 (defaults to ``/usr/bin/flow``). Pass ``--skip-run`` to re-plot an
@@ -38,13 +48,20 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(__file__))
-from plotting import plot_control_schedule, plot_field_progress, plot_production_fan_charts  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from plotting import (  # noqa: E402
+    plot_control_schedule,
+    plot_field_progress,
+    plot_npv_trajectory,
+    plot_optimizer_trace,
+    plot_production_fan_charts,
+)
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "src"))
 from petlab import clrm, ensemble, objective  # noqa: E402
 from petlab.config import CLRMConfig  # noqa: E402
 from petlab.io import resample  # noqa: E402
+from petlab.objective import calculate_npv, get_unit  # noqa: E402
 
 CONFIG_PATH = "data/SPE10_CLRM/SPE10_CLRM.json"
 GRID_SHAPE = (60, 60)  # (nx, ny) -- DIMENS 60 60 1
@@ -212,6 +229,68 @@ def _control_schedule_data(config: CLRMConfig) -> tuple[list[str], list[float], 
     return wells, boundaries, plans, applied
 
 
+_NPV_KEYS = ["YEARS", "FOPR", "FWPR", "FGPR", "FGIR", "FWIR"]
+
+
+def _summary_paths(summary_dir: str, names: list[str]) -> dict[str, dict[str, str]]:
+    """Build the ``{name: {key: path}}`` dict ``petlab.objective.calculate_npv``
+    expects, for whichever of ``_NPV_KEYS`` actually got extracted (missing
+    keys contribute zero cashflow -- see ``calculate_npv``'s docstring)."""
+
+    paths: dict[str, dict[str, str]] = {}
+    for name in names:
+        paths[name] = {}
+        for key in _NPV_KEYS:
+            p = f"{summary_dir}/{name}/{key}.npy"
+            if os.path.isfile(p):
+                paths[name][key] = p
+    return paths
+
+
+def _npv_trajectory_data(config: CLRMConfig) -> tuple[list[tuple[np.ndarray, np.ndarray]], tuple[np.ndarray, np.ndarray]]:
+    """Per-stage ensemble NPV-over-time (``calculate_npv``'s own
+    per-timestep trajectory, not just its final value) vs. the truth's own
+    -- from each stage's already-simulated summary output, no
+    re-simulation needed."""
+
+    prior = config.prior
+    stem = _deck_stem(prior)
+    names = [f"{stem}_{c}" for c in range(1, prior.ne + 1)]
+    truth_name = f"{_deck_stem(config.truth)}_{config.truth_case_number}"
+
+    unit = get_unit(f"{config.output_dir}/stage_0/BASE_{prior.name}/{names[0]}/{names[0]}.DATA")
+
+    stage_data = []
+    for stage_idx in range(len(config.stages)):
+        ens_dir = f"{config.output_dir}/stage_{stage_idx}/ensemble/results/summary"
+        npv = calculate_npv(_summary_paths(ens_dir, names), [True] * len(names), unit)  # (tN, Ne)
+        years = np.load(f"{ens_dir}/{names[0]}/YEARS.npy")[: npv.shape[0]]
+        stage_data.append((years, npv.T))  # -> (Ne, tN)
+
+    last_stage = len(config.stages) - 1
+    truth_dir = f"{config.output_dir}/stage_{last_stage}/truth/results/summary"
+    truth_npv = calculate_npv(_summary_paths(truth_dir, [truth_name]), [True], unit)  # (tN, 1)
+    truth_years = np.load(f"{truth_dir}/{truth_name}/YEARS.npy")[: truth_npv.shape[0]]
+
+    return stage_data, (truth_years, truth_npv[:, 0])
+
+
+def _optimizer_trace_data(config: CLRMConfig, key: str) -> tuple[list[str], list[list[float]]]:
+    """Per-stage optimizer evaluation trace for ``key`` (``"f"`` for
+    objective, ``"vartheta"`` for DFTR's feasibility measure) from
+    ``StageDiagnostics.optimizer_history``, saved in ``clrm_result.json``.
+    An older saved run (from before that field existed) has an empty
+    history per stage -- returned as ``[]``, which ``plot_optimizer_trace``
+    shows as "no data" instead of crashing."""
+
+    with open(f"{config.output_dir}/clrm_result.json") as f:
+        result = json.load(f)
+
+    labels = [f"Stage {s['stage'] + 1}" for s in result["stages"]]
+    traces = [s.get("optimizer_history", {}).get(key, []) for s in result["stages"]]
+    return labels, traces
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("simulator", nargs="?", default="/usr/bin/flow")
@@ -269,6 +348,37 @@ def main() -> None:
         out_path=os.path.join(FIGS_DIR, "control_schedule.png"),
     )
     print(f"Wrote {FIGS_DIR}/control_schedule.png")
+
+    npv_stage_data, npv_truth_data = _npv_trajectory_data(config)
+    plot_npv_trajectory(
+        stage_labels=[f"Stage {i + 1}" for i in range(len(config.stages))],
+        stage_data=npv_stage_data,
+        truth_data=npv_truth_data,
+        out_path=os.path.join(FIGS_DIR, "npv_trajectory.png"),
+    )
+    print(f"Wrote {FIGS_DIR}/npv_trajectory.png")
+
+    obj_labels, obj_traces = _optimizer_trace_data(config, "f")
+    plot_optimizer_trace(
+        stage_labels=obj_labels,
+        stage_traces=obj_traces,
+        out_path=os.path.join(FIGS_DIR, "objective_vs_iteration.png"),
+        ylabel="objective (NPV)",
+        title="Objective vs. evaluation # across CLRM stages",
+        higher_is_better=True,
+    )
+    print(f"Wrote {FIGS_DIR}/objective_vs_iteration.png")
+
+    con_labels, con_traces = _optimizer_trace_data(config, "vartheta")
+    plot_optimizer_trace(
+        stage_labels=con_labels,
+        stage_traces=con_traces,
+        out_path=os.path.join(FIGS_DIR, "constraint_vs_iteration.png"),
+        ylabel="vartheta (feasibility measure)",
+        title="Constraint (DFTR vartheta) vs. evaluation # across CLRM stages",
+        higher_is_better=False,
+    )
+    print(f"Wrote {FIGS_DIR}/constraint_vs_iteration.png")
 
 
 if __name__ == "__main__":

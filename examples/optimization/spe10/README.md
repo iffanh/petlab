@@ -60,9 +60,10 @@ budget for this 25-control problem). Results land in
 
 ## 5. Plotting
 
-Once a CLRM run has completed (step 4), generate the four diagnostic
+Once a CLRM run has completed (step 4), generate the seven diagnostic
 figures under `figs/`: PERMX-vs-truth progress, field-level and per-well
-production fan charts, and the well control schedule.
+production fan charts, the well control schedule, the NPV trajectory fan
+chart, and objective/constraint vs. evaluation number.
 
 ```bash
 # if you haven't run CLRM in this session yet, this runs it first:
@@ -76,3 +77,10 @@ python3 examples/optimization/spe10/run_and_plot.py /usr/bin/flow --skip-run
 charts' "Prior" column simulates the original ensemble at default controls
 (a quick, separate ~16-realization run), which isn't part of CLRM's own
 saved output.
+
+`objective_vs_iteration.png`/`constraint_vs_iteration.png` need
+`StageDiagnostics.optimizer_history`, only saved by CLRM runs from after
+that field was added -- a `clrm_result.json` from an older run shows "no
+data" for those two figures until CLRM is re-run. Also note the shipped
+config has no equality/inequality constraints, so "constraint" is DFTR's
+aggregate feasibility measure (vartheta), not a per-constraint value.

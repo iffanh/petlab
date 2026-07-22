@@ -56,6 +56,17 @@ class StageDiagnostics:
     parameter_rmse_before: dict[str, float]
     parameter_rmse_after: dict[str, float]
     n_evaluations: int
+    optimizer_history: dict[str, list] = field(default_factory=dict)
+    """Whatever the optimizer backend's ``OptimizerResult.history`` recorded
+    per evaluation (DFTR: ``f`` (objective), ``x`` (control vector),
+    ``vartheta`` (the trust-region-filter method's aggregate feasibility/
+    constraint-violation measure -- not the same as per-constraint values;
+    with no equality/inequality constraints configured, as in the shipped
+    Egg/SPE1/SPE10 demos, this is a filter-method internal, not "the"
+    constraint value), ``iteration_type``) -- saved for exactly one reason:
+    plotting objective/constraint-vs-iteration, which needs the *trace*
+    across evaluations, not just the final best point ``x_best`` already
+    captures."""
 
 
 @dataclass
@@ -227,6 +238,7 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
                 parameter_rmse_before=rmse_before,
                 parameter_rmse_after=rmse_after,
                 n_evaluations=opt_result.n_evaluations,
+                optimizer_history=opt_result.history,
             )
         )
 
