@@ -30,7 +30,9 @@ class ESMDA:
         """
         m       : prior parameter matrix, shape (Ne, Nc)
         g_obs   : observed/"truth" response, shape (Nd,)
-        cd      : per-observation measurement-error variance, shape (Nd,)
+        cd      : per-observation measurement-error variance, shape (Nd,) --
+                  build it with :func:`observation_error_variance`, not from
+                  the ensemble's own spread (see that function's docstring)
         """
         assert g_obs.shape[0] == cd.shape[0]
         self.m = m
@@ -50,11 +52,21 @@ class ESMDA:
         single-step "ensemble smoother"; a schedule across several calls for
         true multi-step MDA -- see ``historymatch.esmda`` module docstring).
 
-        Kept numerically identical to the original ``utils/es_mda.py``:
-        gain uses ``cov_gg + (1/alpha) * diag(cd)`` and perturbs the
-        observation with std. dev. ``|cd|`` (not ``alpha``-scaled) -- this is
-        the actual update rule the existing results in this repo were
-        produced with, not the textbook Emerick & Reynolds formula.
+        This is the plain, global update -- every parameter against every
+        observation. It is only safe where ``Nd`` is small relative to
+        ``Ne`` (or where ``m``/``g`` have already been reduced into such a
+        space, as :func:`update_plsr` does): a full ``(Nd, Nd)`` response
+        covariance from a small ensemble is badly rank-deficient. For a
+        wide, spatial parameter matrix use
+        :func:`update_local_analysis_schedule` instead, which never forms
+        the global response covariance at all.
+
+        Observations are perturbed with std. dev. ``sqrt(alpha * cd)``, the
+        Emerick & Reynolds formulation: ``cd`` is a *variance*, so the
+        perturbation takes its square root, and inflating it by ``alpha``
+        in step with the ``(1/alpha) * diag(cd)`` term in the gain is what
+        makes an MDA schedule (``sum(1/alpha) == 1``) equivalent to a
+        single full-strength update.
         """
         cov_mg = self._covariance(m, g)
         cov_gg = self._covariance(g, g)
@@ -62,7 +74,7 @@ class ESMDA:
 
         m_post = np.empty_like(m)
         for j in range(m.shape[0]):
-            perturbed_obs = np.random.normal(self.g_obs, np.abs(self.cd))
+            perturbed_obs = np.random.normal(self.g_obs, np.sqrt(alpha * np.abs(self.cd)))
             m_post[j, :] = m[j, :] + gain @ (perturbed_obs - g[j, :])
         return m_post
 
@@ -82,7 +94,73 @@ def clip_to_prior_range(posterior: np.ndarray, prior: np.ndarray) -> np.ndarray:
     return np.clip(posterior, lo, hi)
 
 
-def _drop_degenerate_response_columns(sim_array: np.ndarray, hist_vector: np.ndarray, rel_threshold: float = 1e-8) -> tuple[np.ndarray, np.ndarray]:
+def observation_error_variance(observed: np.ndarray, ensemble_variance: np.ndarray, relative_error: float) -> np.ndarray:
+    """Per-observation measurement-error variance for :class:`ESMDA`, for
+    observations in *physical* units: ``relative_error`` as a fraction of
+    the observed magnitude, plus a small floor so an observation that
+    happens to sit near zero still gets a finite, non-degenerate error.
+
+    This replaces the ``cd = 1 / ensemble_variance`` this module used to
+    build, which was inverted: it handed the observations the ensemble
+    disagreed about *most* the *smallest* assumed measurement error, i.e.
+    the highest confidence. On the real SPE10 CLRM data that meant a
+    summary vector with an ensemble variance of 2.4e9 was assigned an error
+    variance of 4e-10 -- ES-MDA then fit it essentially exactly, consuming
+    every degree of freedom a 16-member ensemble has and collapsing the
+    posterior to zero spread in a single stage (after which nothing could
+    recover: a collapsed ensemble has zero response variance, so every
+    observation is dropped as degenerate from then on).
+
+    See :func:`score_error_variance` for the PLSR-space counterpart.
+    """
+
+    return (relative_error * np.abs(observed)) ** 2 + 1e-6 * ensemble_variance
+
+
+def score_error_variance(ensemble_variance: np.ndarray, relative_error: float) -> np.ndarray:
+    """Measurement-error variance for observations that have been projected
+    into PLSR *score* space, where :func:`observation_error_variance`'s
+    "fraction of the observed magnitude" rule does not apply: scores are
+    centred on the ensemble, so a score's magnitude says nothing about the
+    underlying measurement's magnitude -- a score that lands near zero
+    would be assigned near-zero error, i.e. near-infinite confidence, which
+    is the same pathology in a different coordinate system.
+
+    Scaling by the score's own ensemble variance is dimensionally
+    consistent and monotone in the right direction (the more room a
+    direction has to vary, the more absolute error is tolerated on it).
+    """
+
+    return (relative_error ** 2) * ensemble_variance
+
+
+def gaspari_cohn_taper(distance: np.ndarray, cutoff: float) -> np.ndarray:
+    """Gaspari & Cohn (1999)'s compactly-supported 5th-order piecewise
+    polynomial: the standard covariance-localization taper in EnKF/ES-MDA.
+    ``1.0`` at ``distance=0``, smoothly decaying to exactly ``0.0`` at
+    ``distance=cutoff`` (and staying ``0`` beyond) -- unlike a hard 0/1 step
+    function, there's no discontinuity to further destabilize an
+    already-noisy small-``Ne`` covariance estimate.
+
+    ``cutoff`` is where the taper reaches zero (not the classic papers'
+    "c", which is half that -- chosen so callers can pass the actual
+    physical radius they mean, e.g. "500m", directly)."""
+
+    r = 2.0 * np.abs(distance) / cutoff
+    taper = np.zeros_like(r, dtype=float)
+
+    m1 = r <= 1
+    r1 = r[m1]
+    taper[m1] = -0.25 * r1**5 + 0.5 * r1**4 + 0.625 * r1**3 - (5.0 / 3.0) * r1**2 + 1
+
+    m2 = (r > 1) & (r <= 2)
+    r2 = r[m2]
+    taper[m2] = (r2**5) / 12 - 0.5 * r2**4 + 0.625 * r2**3 + (5.0 / 3.0) * r2**2 - 5 * r2 + 4 - 2.0 / (3.0 * r2)
+
+    return np.clip(taper, 0.0, 1.0)
+
+
+def _drop_degenerate_response_columns(sim_array: np.ndarray, hist_vector: np.ndarray, rel_threshold: float = 1e-8) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Drop response columns (e.g. a summary vector at a timestep where
     nothing has happened yet -- no production before breakthrough, for
     instance) whose variance across the ensemble is zero, or small enough
@@ -103,11 +181,16 @@ def _drop_degenerate_response_columns(sim_array: np.ndarray, hist_vector: np.nda
     was pure numerical garbage, not a real signal, and every posterior
     ended up identical (ensemble collapse) because ``ESMDA.update`` was
     then correcting toward that garbage target with full confidence.
+
+    Returns ``(sim_array, hist_vector, keep)`` -- ``keep`` (a boolean mask
+    into the *original* columns) is exposed so a caller that also has a
+    per-column localization matrix (built against those same original
+    columns) can apply the identical mask and keep both arrays aligned.
     """
 
     variance = np.var(sim_array, axis=0)
     keep = variance > rel_threshold * variance.max()
-    return sim_array[:, keep], hist_vector[keep]
+    return sim_array[:, keep], hist_vector[keep], keep
 
 
 def update_plsr(
@@ -116,6 +199,7 @@ def update_plsr(
     hist_vector: np.ndarray,
     ncomponent: int,
     alpha: float = 1.0,
+    observation_error: float = 0.05,
 ) -> np.ndarray:
     """One PLSR-reduced ES-MDA correction step.
 
@@ -128,6 +212,9 @@ def update_plsr(
     alpha       : ES-MDA inflation factor for this step (``1.0`` for a
                   single correction; see :func:`update_plsr_schedule` for a
                   multi-step version)
+    observation_error : assumed measurement error, as a fraction of each
+                  observation's magnitude (see
+                  :func:`observation_error_variance`)
 
     Returns the posterior parameter matrix, clipped back to the prior's
     per-column min/max (physical realizability, e.g. no negative
@@ -147,7 +234,7 @@ def update_plsr(
     command, which matches the old ``hm_ensemble.py`` single-step behavior.
     """
 
-    sim_array, hist_vector = _drop_degenerate_response_columns(sim_array, hist_vector)
+    sim_array, hist_vector, _ = _drop_degenerate_response_columns(sim_array, hist_vector)
 
     ncomponent = max(1, min(ncomponent, m_prior.shape[0] - 1, m_prior.shape[1]))
     plsr = PLSRegression(ncomponent)
@@ -159,7 +246,8 @@ def update_plsr(
     variance = np.var(scores_d, axis=0)
     feasible = variance > 0.0
 
-    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=1.0 / variance[feasible])
+    cd = score_error_variance(variance[feasible], observation_error)
+    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=cd)
     scores_m_post = esmda.update(scores_m, scores_d[:, feasible], alpha=alpha)
 
     m_post = plsr.inverse_transform(scores_m_post) + residual
@@ -173,6 +261,7 @@ def update_plsr_schedule(
     ncomponent: int,
     alphas: list[float],
     inflation: float = 1.0,
+    observation_error: float = 0.05,
 ) -> np.ndarray:
     """Multi-step ES-MDA-in-PLSR-space correction, using an ``alphas``
     schedule (each satisfying ``sum(1/alpha) == 1`` across the full
@@ -200,7 +289,7 @@ def update_plsr_schedule(
     ``inflation=1.0`` disables it.
     """
 
-    sim_array, hist_vector = _drop_degenerate_response_columns(sim_array, hist_vector)
+    sim_array, hist_vector, _ = _drop_degenerate_response_columns(sim_array, hist_vector)
 
     ncomponent = max(1, min(ncomponent, m_prior.shape[0] - 1, m_prior.shape[1]))
     plsr = PLSRegression(ncomponent)
@@ -212,7 +301,8 @@ def update_plsr_schedule(
     variance = np.var(scores_d, axis=0)
     feasible = variance > 0.0
 
-    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=1.0 / variance[feasible])
+    cd = score_error_variance(variance[feasible], observation_error)
+    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=cd)
 
     scores_current = scores_m
     for alpha in alphas:
@@ -223,3 +313,121 @@ def update_plsr_schedule(
 
     m_post = plsr.inverse_transform(scores_current) + residual
     return clip_to_prior_range(m_post, m_prior)
+
+
+def _truncated_pinv(matrix: np.ndarray, max_rank: int, rel_threshold: float = 1e-8) -> np.ndarray:
+    """Pseudo-inverse with the rank explicitly capped at ``max_rank``, on
+    top of the usual relative singular-value threshold.
+
+    An ``Ne``-member ensemble can only estimate its own response covariance
+    at rank ``Ne - 1``; every singular value past that is sampling noise,
+    typically ~1e-14 against a leading value of ~1e9. ``np.linalg.pinv``'s
+    default ``rcond`` is relative to the *largest* singular value, so with
+    that kind of dynamic range it happily keeps and inverts those noise
+    directions, producing gain entries many orders of magnitude too large.
+    Observed directly on the SPE10 CLRM run: a 100-observation update from
+    a 16-member ensemble gave a ``cov_gg`` condition number of ~6e15 and
+    Kalman gains up to ~5e6, which pushed every cell far outside its prior
+    range; ``clip_to_prior_range`` then pinned all 16 members to the same
+    bound, collapsing the ensemble to exactly zero spread in a single step
+    (and, once collapsed, every later stage's response had zero variance,
+    so no further update could ever recover).
+    """
+
+    u, s, vt = np.linalg.svd(matrix, full_matrices=False)
+    keep = s > rel_threshold * s[0] if s.size and s[0] > 0 else np.zeros(s.shape, dtype=bool)
+    keep[max_rank:] = False
+    return (vt[keep].T / s[keep]) @ u[:, keep].T
+
+
+def _remap_groups(groups: list, keep: np.ndarray) -> list:
+    """Re-index each group's observation columns after degenerate response
+    columns have been dropped, so groups built against the original column
+    layout stay aligned with the trimmed ``sim_array``."""
+
+    from petlab.geometry import LocalAnalysisGroup
+
+    new_position = np.cumsum(keep) - 1
+    remapped = []
+    for group in groups:
+        survived = keep[group.obs_indices]
+        remapped.append(
+            LocalAnalysisGroup(
+                cell_indices=group.cell_indices,
+                obs_indices=new_position[group.obs_indices[survived]],
+                taper=group.taper[:, survived],
+            )
+        )
+    return remapped
+
+
+def update_local_analysis_schedule(
+    m_prior: np.ndarray,
+    sim_array: np.ndarray,
+    hist_vector: np.ndarray,
+    groups: list,
+    alphas: list[float],
+    inflation: float = 1.0,
+    observation_error: float = 0.05,
+) -> np.ndarray:
+    """Multi-step ES-MDA correction directly in physical parameter space
+    (no PLSR dimensionality reduction), using **local analysis**: each
+    parameter column is updated only against the observations within its
+    localization radius, rather than against all ``Nd`` of them.
+
+    ``groups`` comes from
+    :func:`petlab.geometry.build_local_analysis_groups` and is expressed
+    against the *original* response columns; this function drops degenerate
+    columns and re-indexes the groups to match, so caller and callee always
+    agree on which columns survived.
+
+    This is the regularizer that replaces PLSR here -- the two are
+    different standard fixes for the same ``Ne << Nc`` problem and aren't
+    normally combined. Restricting *which* observations each cell sees (not
+    merely down-weighting a still-global solve) is what makes it work at
+    small ``Ne``: the ``(Nd_local, Nd_local)`` response covariance each
+    group inverts is far smaller than the full ``(Nd, Nd)`` one, and
+    :func:`_truncated_pinv` caps even that at the rank the ensemble can
+    actually support.
+
+    Observation perturbations are drawn once per (MDA step, member) for the
+    *full* observation vector and then sliced per group, so two groups
+    sharing an observation see the same realization of its noise -- drawing
+    independently per group would let neighbouring regions be pulled toward
+    inconsistent versions of the same measurement.
+
+    Same multi-step schedule / covariance-inflation mechanics as
+    :func:`update_plsr_schedule` -- see its docstring for why.
+    """
+
+    sim_array, hist_vector, keep = _drop_degenerate_response_columns(sim_array, hist_vector)
+    groups = _remap_groups(groups, keep)
+
+    ne = m_prior.shape[0]
+    cd = observation_error_variance(hist_vector, np.var(sim_array, axis=0), observation_error)
+
+    m_current = m_prior
+    for alpha in alphas:
+        perturbed_obs = np.random.normal(np.tile(hist_vector, (ne, 1)), np.sqrt(alpha * cd))
+        m_next = m_current.copy()
+
+        for group in groups:
+            if group.obs_indices.size == 0:
+                continue
+
+            g_local = sim_array[:, group.obs_indices]
+            m_local = m_current[:, group.cell_indices]
+
+            cov_mg = ESMDA._covariance(m_local, g_local) * group.taper
+            cov_gg = ESMDA._covariance(g_local, g_local)
+            gain = cov_mg @ _truncated_pinv(cov_gg + (1.0 / alpha) * np.diag(cd[group.obs_indices]), ne - 1)
+
+            innovation = perturbed_obs[:, group.obs_indices] - g_local
+            m_next[:, group.cell_indices] = m_local + innovation @ gain.T
+
+        m_current = m_next
+        if inflation != 1.0:
+            mean = m_current.mean(axis=0)
+            m_current = mean + inflation * (m_current - mean)
+
+    return clip_to_prior_range(m_current, m_prior)

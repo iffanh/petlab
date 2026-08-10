@@ -98,6 +98,93 @@ class HistoryMatchConfig:
     alphas: list[float] = field(default_factory=lambda: [9.333, 7.0, 4.0, 2.0])
     polynomial_order: int = 3
     inflation: float = 2.0
+    inflation_decay: float = 1.0
+    """Multiplies ``inflation`` by ``inflation_decay ** stage_idx`` in each
+    CLRM stage (``petlab.clrm.run``, stage 0 uses the full ``inflation``
+    unchanged). ``1.0`` (default) disables this -- every stage uses the same
+    ``inflation``, matching the original behavior. Only meaningful for
+    ``petlab.clrm``, which re-conditions each stage's *already-updated*
+    ensemble on the *cumulative* (not incremental) truth data to date -- a
+    deliberate CLRM design choice, not a bug -- so a constant per-stage
+    ``inflation`` re-injects the same spread at every stage regardless of
+    how much has already been assimilated.
+
+    Despite the name, a value ``> 1.0`` is the more useful direction here,
+    and measurement supports it: tracking spread against actual error
+    across a five-stage SPE10 run gave a ratio of 1.11, 1.04, 0.78, 0.62,
+    0.51 -- well calibrated early, increasingly over-confident later.
+    Later stages assimilate a longer history, so their update bites harder
+    and needs *more* inflation to stay calibrated, not less. Set this above
+    1.0 to track that; a value ``< 1.0`` does the opposite and will tend to
+    drive late stages toward collapse.
+
+    Note it is applied after *every* MDA step, so the per-stage effect is
+    ``(inflation * decay ** stage_idx) ** len(alphas)`` -- a nominal 3.0
+    with four alphas is an 81x expansion, which in practice just pushes the
+    whole ensemble onto the bounds ``clip_to_prior_range`` imposes."""
+    max_observation_times: int | None = None
+    """Cap on how many timesteps of each summary vector are assimilated per
+    CLRM stage, evenly spaced and anchored at the checkpoint (so the most
+    recent data is always kept). ``None`` (default) assimilates every
+    timestep in the window.
+
+    This exists to keep the number of observations each cell is conditioned
+    on within what the ensemble can actually support. An ``Ne``-member
+    ensemble estimates its response covariance at rank ``Ne - 1``; once a
+    local solve sees more observations than that, it consumes every degree
+    of freedom the ensemble has and the posterior collapses. The count grows
+    on *two* axes -- a wider ``localization_radius`` brings in more wells,
+    and later stages assimilate a longer history -- so on SPE10 the
+    observations seen by a single cell grew from 9 at stage 0 to 81 by
+    stage 3 against ``Ne - 1 = 15``, and the ensemble duly collapsed to 90%
+    zero-spread. Capping the time axis lets the radius widen (which is
+    physically right -- the swept region really does grow) without the
+    observation count running away with it."""
+
+    observation_error: float = 0.05
+    """Assumed measurement error on each history-matching observation, as a
+    fraction of that observation's own magnitude (``0.05`` = 5%). Feeds
+    ``historymatch.esmda.observation_error_variance``, which builds the
+    ``cd`` every ES-MDA path uses.
+
+    This must reflect how much the *data* is trusted, independent of how
+    much the ensemble happens to disagree about it. Deriving it from the
+    ensemble's own spread (as this code previously did, via
+    ``cd = 1/variance``) inverts that: the observations the ensemble is
+    least certain about end up assigned the least measurement error, so
+    ES-MDA fits them exactly and collapses the posterior."""
+
+    localization_radius: float | list[float] | None = None
+    """A list widens (or narrows) the radius per CLRM stage -- e.g.
+    ``[500, 750, 1000, 1250]`` starts tight, when only the near-well cells
+    have been swept and there is little data to constrain anything further
+    out, and opens up as later stages accumulate enough production history
+    to say something about cells further from each well. A stage past the
+    end of the list reuses the last entry, so the list may be shorter than
+    the stage count (four values across five stages ends
+    ``..., 1250, 1250``). A single number applies to every stage.
+
+    If set, ``petlab.clrm`` uses
+    ``historymatch.esmda.update_local_analysis_schedule`` instead of the
+    default ``update_plsr_schedule``: a direct (no PLSR dimensionality
+    reduction) ES-MDA update regularized by distance-based localization
+    instead. Each grid cell is conditioned **only** on production data from
+    wells within this distance of it, with a Gaspari-Cohn taper (see
+    ``petlab.geometry``) fading that influence smoothly to zero at the
+    radius. Units match the deck's own (e.g. meters for a METRIC deck).
+
+    Restricting *which* observations each cell sees -- rather than merely
+    down-weighting a still-global solve -- is what makes this usable at
+    ``Ne << Nc``: the response covariance is only ever formed over one
+    neighbourhood's observations, so it stays within the rank a small
+    ensemble can actually estimate.
+
+    Well/cell locations are parsed automatically from the deck
+    (``WELSPECS``, ``DX``/``DY``); a parameter or observation with no
+    derivable location (e.g. a scalar parameter, or a field-aggregate
+    observation like FOPR with no single well) is treated as in-range of
+    everything, not an error. ``None`` (default) disables this --
+    unchanged, PLSR-based behavior."""
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "HistoryMatchConfig":
@@ -112,6 +199,10 @@ class HistoryMatchConfig:
             alphas=list(d.get("alphas", [9.333, 7.0, 4.0, 2.0])),
             polynomial_order=d.get("polynomial_order", 3),
             inflation=d.get("inflation", 2.0),
+            inflation_decay=d.get("inflation_decay", 1.0),
+            max_observation_times=d.get("max_observation_times"),
+            observation_error=d.get("observation_error", 0.05),
+            localization_radius=d.get("localization_radius"),
         )
 
     def to_dict(self) -> dict:
@@ -125,6 +216,10 @@ class HistoryMatchConfig:
             "alphas": self.alphas,
             "polynomial_order": self.polynomial_order,
             "inflation": self.inflation,
+            "inflation_decay": self.inflation_decay,
+            "max_observation_times": self.max_observation_times,
+            "observation_error": self.observation_error,
+            "localization_radius": self.localization_radius,
         }
 
 

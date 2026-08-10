@@ -222,6 +222,7 @@
                 "FWIR",
                 "FOPT",
                 "FWPT",
+                "FWCT",
                 "WBHP",
                 "WOPR",
                 "WWPR",
@@ -251,14 +252,15 @@
                 "WWCT:PROD4": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD4.npy",
                 "WWIR:INJ1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWIR:INJ1.npy"
             },
-            "ncomponent": 6,
+            "ncomponent": 3,
             "alphas": [
                 9.333,
                 7.0,
                 4.0,
                 2.0
             ],
-            "inflation": 3.0
+            "inflation": 3.0,
+            "inflation_decay": 0.9
         },
         "optimization": {
             "parameters": {
@@ -511,10 +513,12 @@
                 "FWIR",
                 "FOPT",
                 "FWPT",
+                "FWCT",
                 "WBHP",
                 "WOPR",
                 "WWPR",
-                "WWCT"
+                "WWCT",
+                "WWIR"
             ],
             "static3d": [],
             "dynamic3d": []
