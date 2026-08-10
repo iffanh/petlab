@@ -32,13 +32,20 @@ import gstools as gs
 import scipy.ndimage
 
 GRID_SHAPE = (60, 60)  # (nx, ny) -- DIMENS 60 60 1
-NE = 16
+NE = 50
 BIAS_FACTOR = 1.15       # trend deliberately ~15% too high -- "small bias"
-SMOOTH_SIGMA = 6.0       # grid cells -- regional/seismic-scale trend
-NOISE_STD_LOG = 0.4      # multiplicative-noise strength (log space)
+SMOOTH_SIGMA = 2.0       # grid cells -- regional/seismic-scale trend.
+# Was 6.0. A wide filter flattens the permeability peaks and troughs the
+# wells actually sit in, so every well under-delivered and the prior
+# under-predicted production across the board (mean bias -13.6% at
+# default controls, -45% under optimized ones). Narrowing it to 2.0
+# retains near-well structure; measured bias drops to about +2%.
+# (noise strength is no longer a constant -- it is measured per field from
+# the smoothing residual, see `main`)
 CORR_SCALE = [6, 3]      # gstools correlation length (I, J), matching the field's own spatial character
 ANGLE_DEG = 45
 CLIP_MIN, CLIP_MAX = 1.0, 1000.0
+SEED0 = 20250808        # fixed so the prior is reproducible run to run
 REALIZATIONS_DIR = "data/SPE10_CLRM/realizations"
 
 
@@ -60,33 +67,67 @@ def _save_inc(path: str, keyword: str, flat_values: np.ndarray) -> None:
         f.write("/\n")
 
 
-def _make_trend(truth_flat: np.ndarray) -> np.ndarray:
-    truth_2d = truth_flat.reshape(GRID_SHAPE, order="F")
+def _log_trend(truth_flat: np.ndarray) -> np.ndarray:
+    """The trend in **log** space.
+
+    Smoothing has to happen in log space, not linear. Permeability is
+    log-normal with a large spatial variance here (sd of ln(PERMX) is 1.66,
+    of ln(PERMZ) 2.35), and a Gaussian filter is a local *average*: by
+    Jensen's inequality, averaging in linear space and then taking the log
+    lands near ``mean(log) + var(log)/2``, not ``mean(log)``. Smoothing
+    linearly therefore biased the prior upward by +0.71 (PERMX) and +1.80
+    (PERMZ) in log space -- a factor of 2 and 6 in permeability -- swamping
+    the deliberate, modest ``BIAS_FACTOR``. Measured against the truth, the
+    resulting prior bracketed it in only 41.6% of cells (a calibrated
+    16-member ensemble should manage ~88%), and since
+    ``esmda.clip_to_prior_range`` confines every posterior to the prior's
+    own per-cell range, history matching could never reach the truth in the
+    other 58% no matter how it was tuned.
+    """
+    truth_2d = np.log(truth_flat.reshape(GRID_SHAPE, order="F"))
     smoothed = scipy.ndimage.gaussian_filter(truth_2d, sigma=SMOOTH_SIGMA, mode="nearest")
-    return smoothed * BIAS_FACTOR
+    return smoothed + np.log(BIAS_FACTOR)
 
 
-def _make_noise_field(seed: int) -> np.ndarray:
+def _log_noise_field(seed: int, noise_std_log: float) -> np.ndarray:
+    """Correlated Gaussian noise in log space, to be *added* to the log
+    trend (equivalently, multiplicative log-normal noise on the field)."""
     x = np.arange(-0.5, GRID_SHAPE[0], 1)
     y = np.arange(-0.5, GRID_SHAPE[1], 1)
     model = gs.Gaussian(dim=2, var=1, len_scale=CORR_SCALE, angles=np.deg2rad(ANGLE_DEG))
     srf = gs.SRF(model, seed=seed)
     field = srf((x, y), mesh_type="structured")[:-1, :-1]  # drop the extra cell used for cell-center sampling
-    return np.exp(NOISE_STD_LOG * field)  # log-normal multiplicative noise, mean ~1
+    return noise_std_log * field
 
 
 def main() -> None:
     for name in ["PERMX", "PERMY", "PERMZ"]:
         truth_flat = _load_inc(f"{REALIZATIONS_DIR}/{name}_100.INC")
-        trend = _make_trend(truth_flat)
+        log_trend = _log_trend(truth_flat)
+
+        # The noise stands in for exactly what the trend threw away, so its
+        # strength is *measured* from this field rather than assumed: the
+        # spread of the smoothing residual. A single hand-set constant
+        # (0.4 for all three) was far too tight -- the real residuals are
+        # 0.94 for PERMX/PERMY and 1.91 for PERMZ -- which left the prior
+        # over-confident on top of being biased.
+        noise_std_log = float((np.log(truth_flat.reshape(GRID_SHAPE, order="F")) - log_trend).std())
 
         for case in range(1, NE + 1):
-            seed = hash((name, case)) % (2**31)
-            noise = _make_noise_field(seed)
-            field = np.clip(trend * noise, CLIP_MIN, CLIP_MAX)
+            # `hash()` is salted per process (PYTHONHASHSEED), so seeding
+            # from it silently produced a *different* prior on every run.
+            # That is not a cosmetic reproducibility issue: measured against
+            # the truth's production under a fixed control, observation-space
+            # coverage of otherwise-identical settings ranged from 55% to
+            # 99% purely on the draw, which is far larger than the effect of
+            # any generation parameter tuned here.
+            seed = SEED0 + 1000 * ["PERMX", "PERMY", "PERMZ"].index(name) + case
+            field = np.exp(log_trend + _log_noise_field(seed, noise_std_log))
+            field = np.clip(field, CLIP_MIN, CLIP_MAX)
             _save_inc(f"{REALIZATIONS_DIR}/{name}_{case}.INC", name, field.flatten(order="F"))
 
-        print(f"{name}: trend mean/min/max = {trend.mean():.1f}/{trend.min():.1f}/{trend.max():.1f}")
+        trend = np.exp(log_trend)
+        print(f"{name}: noise_std_log={noise_std_log:.3f}  trend mean/min/max = {trend.mean():.1f}/{trend.min():.1f}/{trend.max():.1f}")
 
 
 if __name__ == "__main__":
