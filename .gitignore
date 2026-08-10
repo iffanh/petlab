@@ -23,3 +23,6 @@ build/
 EggModel*
 
 *.png
+# CLRM run logs and driver bookkeeping (results, not source)
+*.log
+STOP_REPEATS
