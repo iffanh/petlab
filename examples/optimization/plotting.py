@@ -59,9 +59,10 @@ def plot_production_fan_charts(
     keys: list[str],
     stage_labels: list[str],
     stage_data: list[dict[str, tuple[np.ndarray, np.ndarray]]],
-    truth_data: dict[str, tuple[np.ndarray, np.ndarray]],
+    truth_data: dict[str, tuple[np.ndarray, np.ndarray]] | list[dict[str, tuple[np.ndarray, np.ndarray]]],
     out_path: str,
     percentiles: tuple[float, float] = (10, 90),
+    title: str = "Ensemble production fan charts across CLRM stages",
 ) -> None:
     """A ``len(keys)`` x ``len(stage_labels)`` grid of fan charts: for each
     summary vector (a row) and each CLRM stage (a column), the ensemble's
@@ -71,9 +72,20 @@ def plot_production_fan_charts(
     ``ensemble_array`` shape ``(Ne, len(years))`` -- i.e. every realization
     already resampled onto the same time axis (see ``resample`` in
     ``petlab.io``, used the same way ES-MDA's own history-match step
-    truncates/aligns production data). ``truth_data[key]`` is
-    ``(years, values)``.
+    truncates/aligns production data).
+
+    ``truth_data`` is either a single ``{key: (years, values)}`` dict,
+    reused for every column (the common case: every column's ensemble ran
+    under a *different* control, but all get compared against the same
+    already-realized truth) -- or a list of one such dict per column, for
+    when each column's truth was *also* simulated under that column's own,
+    different control (e.g. comparing "controls optimized against the
+    prior" vs. "controls optimized against the final posterior," where the
+    truth run itself differs between the two).
     """
+
+    if isinstance(truth_data, dict):
+        truth_data = [truth_data] * len(stage_labels)
 
     n_keys, n_stages = len(keys), len(stage_labels)
     fig, axes = plt.subplots(n_keys, n_stages, figsize=(3.2 * n_stages, 2.6 * n_keys), sharex="col", squeeze=False)
@@ -86,7 +98,7 @@ def plot_production_fan_charts(
             ax.fill_between(years, lo, hi, alpha=0.3, color="tab:blue", label=f"P{percentiles[0]:g}-P{percentiles[1]:g}")
             ax.plot(years, ens.mean(axis=0), color="tab:blue", lw=1.3, label="ensemble mean")
 
-            t_years, t_vals = truth_data[key]
+            t_years, t_vals = truth_data[col][key]
             ax.plot(t_years, t_vals, color="black", lw=1.3, ls="--", label="truth")
 
             if row == 0:
@@ -97,7 +109,7 @@ def plot_production_fan_charts(
                 ax.set_xlabel("years")
 
     axes[0][0].legend(fontsize=7, loc="best")
-    fig.suptitle("Ensemble production fan charts across CLRM stages")
+    fig.suptitle(title)
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
@@ -156,9 +168,10 @@ def plot_control_schedule(
 def plot_npv_trajectory(
     stage_labels: list[str],
     stage_data: list[tuple[np.ndarray, np.ndarray]],
-    truth_data: tuple[np.ndarray, np.ndarray],
+    truth_data: tuple[np.ndarray, np.ndarray] | list[tuple[np.ndarray, np.ndarray]],
     out_path: str,
     percentiles: tuple[float, float] = (10, 90),
+    title: str = "NPV trajectory across CLRM stages",
 ) -> None:
     """One fan chart per CLRM stage of *cumulative discounted* NPV over
     time (``petlab.objective.calculate_npv``'s own per-timestep trajectory,
@@ -168,19 +181,26 @@ def plot_npv_trajectory(
     ``stage_data[i]`` is ``(years, npv_array)`` with ``npv_array`` shape
     ``(Ne, len(years))`` (one row per realization, already on a shared
     time axis -- ``calculate_npv``'s own output shape, transposed).
-    ``truth_data`` is ``(years, values)``, a single trajectory.
+
+    ``truth_data`` is either a single ``(years, values)`` trajectory, reused
+    for every column, or a list of one per column -- see
+    ``plot_production_fan_charts`` for when the latter matters (each
+    column's ensemble *and* truth were simulated under a different
+    control).
     """
+
+    if isinstance(truth_data, tuple):
+        truth_data = [truth_data] * len(stage_labels)
 
     n_stages = len(stage_labels)
     fig, axes = plt.subplots(1, n_stages, figsize=(3.2 * n_stages, 3.0), squeeze=False)
     axes = axes[0]
 
-    for ax, label, (years, npv) in zip(axes, stage_labels, stage_data):
+    for ax, label, (years, npv), (t_years, t_vals) in zip(axes, stage_labels, stage_data, truth_data):
         lo, hi = np.percentile(npv, percentiles, axis=0)
         ax.fill_between(years, lo, hi, alpha=0.3, color="tab:green", label=f"P{percentiles[0]:g}-P{percentiles[1]:g}")
         ax.plot(years, npv.mean(axis=0), color="tab:green", lw=1.3, label="ensemble mean")
 
-        t_years, t_vals = truth_data
         ax.plot(t_years, t_vals, color="black", lw=1.3, ls="--", label="truth")
 
         ax.set_title(label, fontsize=10)
@@ -188,7 +208,7 @@ def plot_npv_trajectory(
         ax.set_ylabel("NPV")
 
     axes[0].legend(fontsize=7, loc="best")
-    fig.suptitle("NPV trajectory across CLRM stages")
+    fig.suptitle(title)
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)

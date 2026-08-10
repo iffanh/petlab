@@ -2,8 +2,8 @@
     "Name": "SPE1_CLRM_Demo",
     "prior": {
         "Name": "SPE1_CLRM_Prior",
-        "Ne": 12,
-        "n_parallel": 6,
+        "Ne": 16,
+        "n_parallel": 8,
         "root": "./data/SPE1_Ensemble/SPE1_CLRM.DATA",
         "parameters": [
             {
@@ -12,10 +12,10 @@
                 "Distribution": {
                     "name": "Normal",
                     "parameters": {
-                        "mean": 0.3,
-                        "std": 0.02,
-                        "min": 0.2,
-                        "max": 0.35,
+                        "mean": 0.27,
+                        "std": 0.05,
+                        "min": 0.1,
+                        "max": 0.45,
                         "type": "float"
                     }
                 }
@@ -26,10 +26,10 @@
                 "Distribution": {
                     "name": "Normal",
                     "parameters": {
-                        "mean": 500,
-                        "std": 100,
-                        "min": 400,
-                        "max": 650,
+                        "mean": 434,
+                        "std": 110,
+                        "min": 50,
+                        "max": 800,
                         "type": "float"
                     }
                 }
@@ -40,10 +40,10 @@
                 "Distribution": {
                     "name": "Normal",
                     "parameters": {
-                        "mean": 50,
-                        "std": 10,
-                        "min": 0.1,
-                        "max": 100,
+                        "mean": 43,
+                        "std": 12,
+                        "min": 1,
+                        "max": 85,
                         "type": "float"
                     }
                 }
@@ -54,10 +54,10 @@
                 "Distribution": {
                     "name": "Normal",
                     "parameters": {
-                        "mean": 200,
-                        "std": 40,
-                        "min": 20,
-                        "max": 400,
+                        "mean": 173,
+                        "std": 45,
+                        "min": 15,
+                        "max": 330,
                         "type": "float"
                     }
                 }
@@ -116,6 +116,7 @@
                 "WOPR",
                 "WGPR",
                 "WWPR",
+                "WWCT",
                 "FOPT"
             ],
             "static3d": [],
@@ -141,14 +142,24 @@
                 7.0,
                 4.0,
                 2.0
-            ]
+            ],
+            "inflation": 2.0,
+            "inflation_decay": 0.7
         },
         "optimization": {
             "parameters": {
                 "maxIter": 60,
                 "optimizer": "DFTR",
                 "costFunction": "NPV",
-                "constraints": {},
+                "constraints": {
+                    "WGOR:PROD": {
+                        "type": "inequality",
+                        "value": 40.0,
+                        "timestep": "all",
+                        "robustness": {"type": "maximum"},
+                        "is_active": true
+                    }
+                },
                 "constants": {
                     "gamma_0": 0.6,
                     "gamma_1": 0.8,
@@ -276,6 +287,7 @@
                 "WOPR",
                 "WGPR",
                 "WWPR",
+                "WWCT",
                 "FOPT"
             ],
             "static3d": [],
@@ -347,5 +359,5 @@
         "$PERMX2",
         "$PERMX3"
     ],
-    "output_dir": "simulations/clrm/spe1_demo"
+    "output_dir": "simulations/clrm/spe1_demo_gor40_run5"
 }

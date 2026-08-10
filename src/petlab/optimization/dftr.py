@@ -76,4 +76,5 @@ def optimize(
         n_evaluations=dftr.problem.n_cf_evals,
         history=history,
         raw=dftr,
+        termination_status=getattr(dftr, "termination_status", "") or "",
     )

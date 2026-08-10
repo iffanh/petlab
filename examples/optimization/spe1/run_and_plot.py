@@ -11,20 +11,34 @@ under this folder's ``figs/``:
 2. ``property_bar_chart.png`` -- the 4 scalar parameters ($POROSITY/
    $PERMX1/$PERMX2/$PERMX3), ensemble mean +/- std at each stage (Prior +
    post-ES-MDA per stage) vs. the true scalar value.
-3. ``production_fan_charts_per_well.png`` -- per-well production (WOPR for
-   PROD, WBHP for INJ) ensemble spread vs. the truth's own production, at
-   each stage, including a "Prior" column (original ensemble at default
-   controls).
-4. ``npv_trajectory.png`` -- ensemble NPV-over-time fan chart vs. the
+3. ``production_fan_charts_per_well.png`` -- per-well production (WOPR and
+   WGOR for PROD, WBHP for INJ) ensemble spread vs. the truth's own
+   production, at each stage, including a "Prior" column (original
+   ensemble at default controls).
+4. ``production_fan_charts_prior_vs_final.png`` -- the "value of closing
+   the loop" at the per-well production level: "Optimized Prior" (ensemble
+   *and* truth both simulated under the control vector optimized once
+   against the uninformed prior, stage 0) vs. "Optimized Stage N" (both
+   simulated under the final, fully-decided control vector) -- unlike (3),
+   each column here has its *own* truth curve, since the truth run itself
+   differs between the two control vectors.
+5. ``npv_trajectory.png`` -- ensemble NPV-over-time fan chart vs. the
    truth's own NPV trajectory, per stage. SPE1's deck only extracts FOPR
    at the field level (no FWPR/FGPR/FGIR/FWIR), so NPV here is oil revenue
    only -- see ``calculate_npv``'s docstring on missing keys defaulting to
    zero cashflow.
-5. ``objective_vs_iteration.png`` / ``constraint_vs_iteration.png`` -- the
-   optimizer's per-evaluation trace within each stage, same caveat as
-   SPE10's: no equality/inequality constraints are configured, so
-   "constraint" is DFTR's aggregate feasibility measure (vartheta), not a
+6. ``npv_trajectory_prior_vs_final.png`` -- same "Optimized Prior" vs.
+   "Optimized Stage N" comparison as (4), for NPV.
+7. ``objective_vs_iteration.png`` / ``constraint_vs_iteration.png`` -- the
+   optimizer's per-evaluation trace within each stage. If
+   ``optimization.constraints`` in the config is non-empty (e.g. a max
+   water-cut limit), "constraint" is DFTR's aggregate feasibility measure
+   (vartheta) over *all* configured constraints together, not a
    per-constraint value.
+
+At the end, prints the open-loop (controls optimized once against the
+prior, applied to truth) vs. closed-loop (CLRM's actual final result) NPV
+on the truth model -- the scalar version of what (4)/(6) show as curves.
 
 Usage: ``python3 examples/optimization/spe1/run_and_plot.py [simulator_path]``
 (defaults to ``/usr/bin/flow``, only used for the Prior-baseline simulation
@@ -55,11 +69,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "sr
 from petlab import ensemble, objective  # noqa: E402
 from petlab.config import CLRMConfig  # noqa: E402
 from petlab.io import resample  # noqa: E402
-from petlab.objective import calculate_npv, get_unit  # noqa: E402
+from petlab.objective import calculate_npv, get_unit, npv_reference_years  # noqa: E402
 
 CONFIG_PATH = "data/SPE1_Ensemble/SPE1_CLRM.json"
 PARAM_NAMES = ["$POROSITY", "$PERMX1", "$PERMX2", "$PERMX3"]
-PER_WELL_FAN_KEYS = ["WOPR:PROD", "WBHP:INJ"]
+PER_WELL_FAN_KEYS = ["WOPR:PROD", "WBHP:INJ", "WGOR:PROD"]
 FIGS_DIR = os.path.join(os.path.dirname(__file__), "figs")
 
 
@@ -135,6 +149,45 @@ def _fan_chart_data(config: CLRMConfig, keys: list[str]) -> tuple[list[dict], di
     truth_data = {key: _load_summary(truth_dir, truth_name, key) for key in keys}
 
     return stage_data, truth_data, labels
+
+
+def _prior_vs_final_fan_chart_data(config: CLRMConfig, keys: list[str]) -> tuple[list[str], list[dict], list[dict]]:
+    """Unlike ``_fan_chart_data`` (which reuses the *final* stage's truth
+    run as the comparison line for every column), this pulls each of the
+    two columns' *own* truth run -- stage 0's ensemble+truth were both
+    simulated under the control vector optimized against the (uninformed)
+    prior alone; the last stage's under the final, fully-decided control
+    vector -- so this is the "value of closing the loop" comparison at the
+    per-well production level, not just the summary NPV number
+    ``_print_open_vs_closed_loop_npv`` reports."""
+
+    prior = config.prior
+    stem = _deck_stem(prior)
+    case_numbers = list(range(1, prior.ne + 1))
+    truth_name = f"{_deck_stem(config.truth)}_{config.truth_case_number}"
+
+    def _load(stage_idx: int) -> tuple[dict, dict]:
+        truth_dir = f"{config.output_dir}/stage_{stage_idx}/truth/results/summary"
+        ens_dir = f"{config.output_dir}/stage_{stage_idx}/ensemble/results/summary"
+        truth_years, _ = _load_summary(truth_dir, truth_name, keys[0])
+
+        ens = {}
+        for key in keys:
+            ens_values = []
+            for c in case_numbers:
+                real_years, real_values = _load_summary(ens_dir, f"{stem}_{c}", key)
+                ens_values.append(resample(truth_years, real_years, real_values))
+            ens[key] = (truth_years, np.array(ens_values))
+
+        truth = {key: _load_summary(truth_dir, truth_name, key) for key in keys}
+        return ens, truth
+
+    last_stage = len(config.stages) - 1
+    prior_ens, prior_truth = _load(0)
+    final_ens, final_truth = _load(last_stage)
+
+    labels = ["Optimized Prior", f"Optimized Stage {last_stage + 1}"]
+    return labels, [prior_ens, final_ens], [prior_truth, final_truth]
 
 
 def _simulate_prior_baseline(config: CLRMConfig, simulator_path: str) -> str:
@@ -224,6 +277,12 @@ def _summary_paths(summary_dir: str, names: list[str]) -> dict[str, dict[str, st
 
 
 def _npv_trajectory_data(config: CLRMConfig) -> tuple[list[tuple[np.ndarray, np.ndarray]], tuple[np.ndarray, np.ndarray]]:
+    """Per-stage ensemble *cumulative* NPV-over-time -- ``calculate_npv``
+    itself returns per-report-period discounted cashflow increments (not a
+    running total), so it's cumsum'd here along the time axis; this is the
+    same convention ``objective_value`` uses to turn those increments into
+    "the" NPV (its final entry equals the last cumsum value)."""
+
     prior = config.prior
     stem = _deck_stem(prior)
     names = [f"{stem}_{c}" for c in range(1, prior.ne + 1)]
@@ -234,16 +293,51 @@ def _npv_trajectory_data(config: CLRMConfig) -> tuple[list[tuple[np.ndarray, np.
     stage_data = []
     for stage_idx in range(len(config.stages)):
         ens_dir = f"{config.output_dir}/stage_{stage_idx}/ensemble/results/summary"
-        npv = calculate_npv(_summary_paths(ens_dir, names), [True] * len(names), unit)  # (tN, Ne)
-        years = np.load(f"{ens_dir}/{names[0]}/YEARS.npy")[: npv.shape[0]]
-        stage_data.append((years, npv.T))  # -> (Ne, tN)
+        ens_paths = _summary_paths(ens_dir, names)
+        npv = calculate_npv(ens_paths, [True] * len(names), unit)  # (tN, Ne)
+        years = npv_reference_years(ens_paths)
+        stage_data.append((years, np.cumsum(npv, axis=0).T))  # -> (Ne, tN)
 
     last_stage = len(config.stages) - 1
     truth_dir = f"{config.output_dir}/stage_{last_stage}/truth/results/summary"
-    truth_npv = calculate_npv(_summary_paths(truth_dir, [truth_name]), [True], unit)  # (tN, 1)
-    truth_years = np.load(f"{truth_dir}/{truth_name}/YEARS.npy")[: truth_npv.shape[0]]
+    truth_paths = _summary_paths(truth_dir, [truth_name])
+    truth_npv = calculate_npv(truth_paths, [True], unit)  # (tN, 1)
+    truth_years = npv_reference_years(truth_paths)
 
-    return stage_data, (truth_years, truth_npv[:, 0])
+    return stage_data, (truth_years, np.cumsum(truth_npv[:, 0]))
+
+
+def _prior_vs_final_npv_data(config: CLRMConfig) -> tuple[list[str], list[tuple], list[tuple]]:
+    """Same "each column gets its own truth run" idea as
+    ``_prior_vs_final_fan_chart_data``, for cumulative NPV instead of raw
+    production."""
+
+    prior = config.prior
+    stem = _deck_stem(prior)
+    names = [f"{stem}_{c}" for c in range(1, prior.ne + 1)]
+    truth_name = f"{_deck_stem(config.truth)}_{config.truth_case_number}"
+    unit = get_unit(f"{config.output_dir}/stage_0/BASE_{prior.name}/{names[0]}/{names[0]}.DATA")
+
+    def _load(stage_idx: int) -> tuple[tuple, tuple]:
+        ens_dir = f"{config.output_dir}/stage_{stage_idx}/ensemble/results/summary"
+        ens_paths = _summary_paths(ens_dir, names)
+        npv = calculate_npv(ens_paths, [True] * len(names), unit)  # (tN, Ne)
+        years = npv_reference_years(ens_paths)
+        ens_traj = (years, np.cumsum(npv, axis=0).T)  # -> (Ne, tN)
+
+        truth_dir = f"{config.output_dir}/stage_{stage_idx}/truth/results/summary"
+        truth_paths = _summary_paths(truth_dir, [truth_name])
+        truth_npv = calculate_npv(truth_paths, [True], unit)  # (tN, 1)
+        truth_years = npv_reference_years(truth_paths)
+        truth_traj = (truth_years, np.cumsum(truth_npv[:, 0]))
+        return ens_traj, truth_traj
+
+    last_stage = len(config.stages) - 1
+    prior_ens, prior_truth = _load(0)
+    final_ens, final_truth = _load(last_stage)
+
+    labels = ["Optimized Prior", f"Optimized Stage {last_stage + 1}"]
+    return labels, [prior_ens, final_ens], [prior_truth, final_truth]
 
 
 def _optimizer_trace_data(config: CLRMConfig, key: str) -> tuple[list[str], list[list[float]]]:
@@ -253,6 +347,45 @@ def _optimizer_trace_data(config: CLRMConfig, key: str) -> tuple[list[str], list
     labels = [f"Stage {s['stage'] + 1}" for s in result["stages"]]
     traces = [s.get("optimizer_history", {}).get(key, []) for s in result["stages"]]
     return labels, traces
+
+
+def _print_termination_status(config: CLRMConfig) -> None:
+    """A short ``objective_vs_iteration`` trace doesn't necessarily mean the
+    optimizer was starved of budget -- see ``OptimizerResult.termination_status``.
+    Prints each stage's real evaluation count vs. its recorded-trace length
+    and why DFTR actually stopped."""
+
+    with open(f"{config.output_dir}/clrm_result.json") as f:
+        result = json.load(f)
+
+    print("Optimizer termination per stage:")
+    for s in result["stages"]:
+        n_recorded = len(s.get("optimizer_history", {}).get("f", []))
+        status = s.get("termination_status", "") or "(not recorded)"
+        print(f"  Stage {s['stage'] + 1}: {s['n_evaluations']} simulator evaluations, {n_recorded} recorded iterations -- {status}")
+
+
+def _print_open_vs_closed_loop_npv(config: CLRMConfig) -> None:
+    """The value-of-closing-the-loop comparison: stage 0 optimizes *all*
+    controls jointly (nothing frozen yet), against the current, uninformed
+    prior -- so its ``truth_objective_so_far`` is exactly "optimize once
+    against prior belief only, commit that whole-horizon plan, apply it to
+    the real reservoir" (an open-loop baseline), directly comparable to
+    ``final_truth_objective`` (the actual closed-loop CLRM result: same
+    truth model, but controls progressively re-optimized against each
+    stage's history-matched ensemble)."""
+
+    with open(f"{config.output_dir}/clrm_result.json") as f:
+        result = json.load(f)
+
+    open_loop = result["stages"][0]["truth_objective_so_far"]
+    closed_loop = result["final_truth_objective"]
+    gain = closed_loop - open_loop
+    print(
+        f"Open-loop (prior-optimized only) NPV on truth: {open_loop:.4e}\n"
+        f"Closed-loop (CLRM, final) NPV on truth:         {closed_loop:.4e}\n"
+        f"Value of closing the loop:                      {gain:+.4e} ({100 * gain / abs(open_loop):+.2f}%)"
+    )
 
 
 def main() -> None:
@@ -295,6 +428,17 @@ def main() -> None:
     )
     print(f"Wrote {FIGS_DIR}/production_fan_charts_per_well.png")
 
+    cmp_labels, cmp_ens, cmp_truth = _prior_vs_final_fan_chart_data(config, PER_WELL_FAN_KEYS)
+    plot_production_fan_charts(
+        keys=PER_WELL_FAN_KEYS,
+        stage_labels=cmp_labels,
+        stage_data=cmp_ens,
+        truth_data=cmp_truth,
+        out_path=os.path.join(FIGS_DIR, "production_fan_charts_prior_vs_final.png"),
+        title="Optimized-prior vs. optimized-final-stage: production per well",
+    )
+    print(f"Wrote {FIGS_DIR}/production_fan_charts_prior_vs_final.png")
+
     npv_stage_data, npv_truth_data = _npv_trajectory_data(config)
     plot_npv_trajectory(
         stage_labels=[f"Stage {i + 1}" for i in range(len(config.stages))],
@@ -303,6 +447,16 @@ def main() -> None:
         out_path=os.path.join(FIGS_DIR, "npv_trajectory.png"),
     )
     print(f"Wrote {FIGS_DIR}/npv_trajectory.png")
+
+    npv_cmp_labels, npv_cmp_ens, npv_cmp_truth = _prior_vs_final_npv_data(config)
+    plot_npv_trajectory(
+        stage_labels=npv_cmp_labels,
+        stage_data=npv_cmp_ens,
+        truth_data=npv_cmp_truth,
+        out_path=os.path.join(FIGS_DIR, "npv_trajectory_prior_vs_final.png"),
+        title="Optimized-prior vs. optimized-final-stage: NPV trajectory",
+    )
+    print(f"Wrote {FIGS_DIR}/npv_trajectory_prior_vs_final.png")
 
     obj_labels, obj_traces = _optimizer_trace_data(config, "f")
     plot_optimizer_trace(
@@ -325,6 +479,9 @@ def main() -> None:
         higher_is_better=False,
     )
     print(f"Wrote {FIGS_DIR}/constraint_vs_iteration.png")
+
+    _print_termination_status(config)
+    _print_open_vs_closed_loop_npv(config)
 
 
 if __name__ == "__main__":

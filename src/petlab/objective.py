@@ -25,6 +25,7 @@ import pandas as pd
 from petlab import ensemble
 from petlab.config import ControlSpec, EnsembleConfig
 from petlab.deck import DeckParser
+from petlab.io import resample
 
 
 # ---------------------------------------------------------------------------
@@ -44,19 +45,47 @@ NPV_PRICES = {
 }
 
 
+def npv_reference_years(summary: dict[str, dict[str, str]]) -> np.ndarray:
+    """The shared time axis ``calculate_npv`` resamples every realization
+    onto: the actual ``YEARS`` array of whichever realization has the
+    *fewest* report steps. Every realization/truth run in a CLRM stage
+    shares the same simulated horizon (just reached via a different number
+    of adaptive-timestepping report steps), so the shortest realization's
+    own span is guaranteed to be covered by every other realization's own
+    span -- no extrapolation is ever needed. Exposed publicly so callers
+    that need to plot ``calculate_npv``'s output against a correct years
+    axis (e.g. NPV trajectory plots) use the exact same axis internally,
+    rather than separately loading one realization's own ``YEARS.npy`` and
+    slicing it to length ``tN`` -- that slice is *not* the same thing:
+    realization A's own first ``tN`` (< len(A)) steps land at an earlier
+    time than A's actual final time, since A needed extra steps to get
+    there."""
+
+    shortest = min(summary, key=lambda r: len(np.load(summary[r]["YEARS"])))
+    return np.load(summary[shortest]["YEARS"])
+
+
 def calculate_npv(summary: dict[str, dict[str, str]], is_success: list[bool], unit: str, discount_rate: float = 0.05) -> np.ndarray:
-    """Per-realization NPV time series (``time x realization``), discounted
-    daily. Any of FOPR/FWPR/FGPR/FGIR/FWIR missing from ``summary`` is
-    treated as zero (some decks don't declare gas vectors, for instance)."""
+    """Per-realization NPV time series (``time x realization``): each entry
+    is that report period's own discounted cashflow (not a running total --
+    callers that want cumulative NPV, e.g. ``objective_value``, ``cumsum``
+    this themselves). Discounted annually at ``discount_rate`` by *elapsed
+    time in years*, not by report-step index.
+
+    Every realization's own cashflow is resampled by actual elapsed time
+    (via ``petlab.io.resample``, the same linear interpolation the fan
+    charts use) onto ``npv_reference_years(summary)`` -- not by matching
+    step *index* across realizations, since realizations can reach the same
+    final time via different numbers of adaptive-timestepping report steps
+    (an index and a year are not interchangeable). Any of
+    FOPR/FWPR/FGPR/FGIR/FWIR missing from ``summary`` is treated as zero
+    (some decks don't declare gas vectors, for instance)."""
 
     prices = NPV_PRICES[unit]
-    real_names = list(summary.keys())
-
-    tN = min(len(np.load(summary[r]["YEARS"])) for r in real_names)
-    years_ref = np.load(summary[real_names[0]]["YEARS"])[:tN]
+    years_ref = npv_reference_years(summary)
 
     npv_arr = []
-    for real_name in real_names:
+    for real_name in summary:
         years = np.load(summary[real_name]["YEARS"])
         cashflow = np.zeros_like(years)
 
@@ -73,20 +102,10 @@ def calculate_npv(summary: dict[str, dict[str, str]], is_success: list[bool], un
         dy = np.diff(years, prepend=0)
         cashflow = cashflow * dy * 365
 
-        tM = len(years)
-        npv = []
-        for tn in range(tN):
-            tm = tM * tn / tN
-            w1 = tm - np.floor(tm)
-            w2 = np.ceil(tm) - tm
-            if w1 == 0.0:
-                npv_t = cashflow[int(np.floor(tm))] / (1 + discount_rate) ** tm
-            else:
-                npv_t = (w1 * cashflow[int(np.floor(tm))] + w2 * cashflow[int(np.ceil(tm))]) / (1 + discount_rate) ** tm
-            npv.append(npv_t)
-        npv_arr.append(npv)
+        cashflow_ref = resample(years_ref, years, cashflow)
+        npv_arr.append(cashflow_ref / (1 + discount_rate) ** years_ref)
 
-    return np.array(npv_arr).T  # shape: (tN, n_realizations)
+    return np.array(npv_arr).T  # shape: (len(years_ref), n_realizations)
 
 
 def calculate_cashflow_last(summary: dict[str, dict[str, str]], is_success: list[bool], unit: str) -> np.ndarray:

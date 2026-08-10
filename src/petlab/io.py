@@ -32,6 +32,11 @@ def save_to_json(filename: str, d: dict) -> None:
 
 
 def resample(base_date, custom_date, data):
+    if len(custom_date) < 2:
+        # scipy's linear interp1d needs >=2 points; a single-sample source
+        # (a degenerate one-report-step run) has nothing to interpolate
+        # against, so treat that one value as constant across base_date.
+        return np.full(np.shape(base_date), data[0])
     f = interp.interp1d(custom_date, data, fill_value="extrapolate")
     return f(base_date)
 
