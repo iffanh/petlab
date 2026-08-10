@@ -97,7 +97,7 @@ def cmd_historymatch(args: argparse.Namespace) -> None:
     darray, sim_array, hist_vector = build_response_arrays(study, hm.objectives, hm.timestep)
 
     if method == "ESMDA":
-        m_post = get_history_match_backend("ESMDA")(m_prior, sim_array, hist_vector, hm.ncomponent, alpha=args.alpha or 1.0)
+        m_post = get_history_match_backend("ESMDA")(m_prior, sim_array, hist_vector, hm.ncomponent, alpha=args.alpha or 1.0, observation_error=hm.observation_error)
     elif method == "Spectral":
         m_post = get_history_match_backend("Spectral")(m_prior, darray, hm.ncomponent, hm.polynomial_order)
     elif method == "PCESMDA":
@@ -127,7 +127,7 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
 
 def cmd_clrm(args: argparse.Namespace) -> None:
     config = CLRMConfig.from_json(args.config)
-    result = clrm.run(config, args.simulator)
+    result = clrm.run(config, args.simulator, resume=not args.restart)
 
     print(f"CLRM run '{result.name}' finished after {len(result.stages)} stage(s)")
     for s in result.stages:
@@ -181,6 +181,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("clrm", help="Run a full closed-loop (optimize -> apply to truth -> history-match) schedule")
     p.add_argument("simulator")
     p.add_argument("config", help="Path to a CLRMConfig JSON file")
+    p.add_argument("--restart", action="store_true", help="Ignore any checkpoint.json in the output directory and run every stage from stage 0 (the default resumes an interrupted run)")
     p.set_defaults(func=cmd_clrm)
 
     return parser

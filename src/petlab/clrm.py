@@ -9,9 +9,19 @@ Per stage:
 2. **Apply to truth**: run those controls (frozen so far + best-guess for
    the rest) on the held-out truth realization.
 3. **Truncate & history-match**: truncate the truth's production data to
-   this stage's checkpoint, then run ES-MDA (PLSR-reduced --
-   ``historymatch.esmda.update_plsr_schedule``) on the ensemble's uncertain
-   parameters against it.
+   this stage's checkpoint (cumulative from t=0, not just this stage's new
+   increment -- each stage re-conditions the *already-updated* ensemble on
+   the *full* history to date, by design), then run ES-MDA on the
+   ensemble's uncertain parameters against it -- PLSR-reduced
+   (``historymatch.esmda.update_plsr_schedule``) by default, or a direct
+   local-analysis update (``update_local_analysis_schedule``, where each
+   cell is conditioned only on the production data from wells within
+   ``HistoryMatchConfig.localization_radius`` of it, well/cell locations
+   parsed from the deck via ``petlab.geometry``) if that radius is set --
+   PLSR and localization are two different standard regularizers for the
+   same ``Ne << Nc`` problem, not normally combined. ``HistoryMatchConfig.inflation_decay``
+   lets later stages inflate less, since they start from a more-informed
+   ensemble than stage 0 did.
 4. **Regenerate** the ensemble's decks with the posterior parameter values
    (``IncrementalValue``, reading the ``.npy`` files this step writes)
    instead of however they were sampled originally, becoming the "current
@@ -39,11 +49,11 @@ from pathlib import Path
 
 import numpy as np
 
-from petlab import ensemble, objective, optimization
+from petlab import ensemble, geometry, objective, optimization
 from petlab.config import CLRMConfig, EnsembleConfig, ParameterSpec
 from petlab.historymatch.data import build_parameter_matrix, save_parameter_blocks
-from petlab.historymatch.esmda import update_plsr_schedule
-from petlab.io import resample, save_to_json
+from petlab.historymatch.esmda import update_local_analysis_schedule, update_plsr_schedule
+from petlab.io import read_json, resample, save_to_json
 
 
 @dataclass
@@ -67,6 +77,18 @@ class StageDiagnostics:
     plotting objective/constraint-vs-iteration, which needs the *trace*
     across evaluations, not just the final best point ``x_best`` already
     captures."""
+    localization_radius: float | None = None
+    """The localization radius actually used for this stage's assimilation
+    -- recorded per stage because ``HistoryMatchConfig.localization_radius``
+    may be a schedule that widens as the run progresses. ``None`` when
+    localization is off (the PLSR path)."""
+    termination_status: str = ""
+    """See ``OptimizerResult.termination_status``. A short trace (few
+    entries in ``optimizer_history``) despite a much larger ``n_evaluations``
+    usually means this is ``"Infeasible stationary point (restoration
+    failed)"`` -- DFTR gave up navigating a hard constraint, not "ran out of
+    budget" (``"Budget exceeded"``/``"Maximum iterations"`` would say so
+    explicitly)."""
 
 
 @dataclass
@@ -117,6 +139,27 @@ def _parameter_rmse(matrix: np.ndarray, ranges: list[tuple[int, int]], param_nam
     }
 
 
+def _print_stage_progress(s: StageDiagnostics) -> None:
+    """Print this stage's diagnostics as soon as it finishes, not just in a
+    final summary loop once every stage is done (``cli.py``'s ``cmd_clrm``
+    does that too, for a compact end-of-run recap) -- lets anyone tailing a
+    long-running CLRM's stdout (e.g. a background job) see per-stage
+    progress and termination_status as it happens, since a full run across
+    several stages can take well over an hour."""
+
+    rmse = ", ".join(
+        f"{name}: {s.parameter_rmse_before[name]:.3g} -> {s.parameter_rmse_after[name]:.3g}"
+        for name in s.parameter_rmse_before
+    )
+    radius = f" radius={s.localization_radius:g}" if s.localization_radius is not None else ""
+    print(
+        f"[stage {s.stage}, t<={s.checkpoint_years:.2f}y] predicted={s.predicted_objective:.4g} "
+        f"truth_so_far={s.truth_objective_so_far:.4g} n_evaluations={s.n_evaluations} "
+        f"termination={s.termination_status or '(n/a)'}{radius} RMSE: {rmse}",
+        flush=True,
+    )
+
+
 def _with_posterior_parameters(config: EnsembleConfig, param_names: list[str], prefixes: dict[str, str]) -> EnsembleConfig:
     """Return a copy of ``config`` whose named parameters now read the
     ES-MDA posterior ``.npy`` files instead of however they were sampled for
@@ -131,22 +174,63 @@ def _with_posterior_parameters(config: EnsembleConfig, param_names: list[str], p
     return dc_replace(config, parameters=new_params)
 
 
-def _truncate_and_build_hm_data(prior_study: ensemble.Study, truth_study: ensemble.Study, checkpoint_years: float) -> tuple[np.ndarray, np.ndarray]:
+def _observation_times(truncated_years: np.ndarray, max_times: int | None) -> np.ndarray:
+    """Which of this stage's timesteps to actually assimilate: all of them
+    by default, or ``max_times`` evenly spaced and anchored at the *last*
+    one (see ``HistoryMatchConfig.max_observation_times``). Anchoring at the
+    end keeps the most recent data -- the part the next stage's controls
+    have to react to -- rather than whatever happens to land on a stride."""
+
+    if max_times is None or truncated_years.size <= max_times:
+        return np.arange(truncated_years.size)
+    return np.unique(np.linspace(0, truncated_years.size - 1, max_times).round().astype(int))
+
+
+def _truncate_and_build_hm_data(prior_study: ensemble.Study, truth_study: ensemble.Study, checkpoint_years: float, objectives: dict[str, str], max_observation_times: int | None = None) -> tuple[np.ndarray, np.ndarray, list[str | None]]:
     """Truncate the truth model's production data to ``checkpoint_years``
     and resample every prior-ensemble member's own production data onto
-    that same truncated time axis. Returns ``(sim_array, hist_vector)``."""
+    that same truncated time axis. Returns ``(sim_array, hist_vector,
+    obs_well_names)`` -- ``obs_well_names`` names, per *column* of
+    ``sim_array``/``hist_vector``, which well that observation belongs to
+    (parsed off the summary key, e.g. ``"WOPR:PROD1"`` -> ``"PROD1"``), or
+    ``None`` for a field-aggregate key with no single well (e.g.
+    ``"FOPR"``) -- only used for distance-based covariance localization
+    (``HistoryMatchConfig.localization_radius``); ignored otherwise.
+
+    ``objectives`` is ``HistoryMatchConfig.objectives``, and selects *which*
+    summary vectors are assimilated. Only its keys matter here (its values
+    are paths, a leftover of the standalone ``hm_ensemble.py`` CLI, which
+    read the truth data from disk rather than from a truth study in the
+    same process). An empty ``objectives`` falls back to every extracted
+    summary vector.
+
+    Honouring it matters for more than tidiness: ``vectors.summary``
+    deliberately extracts more than is history-matched against (the extra
+    vectors drive NPV and the diagnostic plots), and the field-level
+    aggregates among them -- ``FOPR``, ``FWPT``, ... -- belong to no
+    well, so distance localization cannot place them and would have to
+    feed them to *every* cell. On the SPE10 CLRM case that was 54 of 100
+    surviving observations, which by itself kept each cell's local solve
+    far larger than a 16-member ensemble can support.
+    """
 
     truth_name = next(iter(truth_study.summary))
     truth_years = np.load(truth_study.summary[truth_name]["YEARS"])
     mask = truth_years <= checkpoint_years + 1e-9
-    truncated_years = truth_years[mask]
+    truncated_years = truth_years[mask][_observation_times(truth_years[mask], max_observation_times)]
 
-    match_keys = sorted(k for k in truth_study.summary[truth_name] if k != "YEARS")
+    available = {k for k in truth_study.summary[truth_name] if k != "YEARS"}
+    match_keys = sorted(available & set(objectives)) if objectives else sorted(available)
 
     hist_vector: list[float] = []
     sim_columns = []
+    obs_well_names: list[str | None] = []
     for key in match_keys:
-        hist_vector.extend(np.load(truth_study.summary[truth_name][key])[mask])
+        # the truth is sampled on `truncated_years` the same way the
+        # ensemble is, so a thinned time axis stays aligned between them
+        hist_vector.extend(resample(truncated_years, truth_years, np.load(truth_study.summary[truth_name][key])))
+        well = key.split(":")[1] if ":" in key else None
+        obs_well_names.extend([well] * len(truncated_years))
 
         column = []
         for real_name in prior_study.summary:
@@ -156,11 +240,91 @@ def _truncate_and_build_hm_data(prior_study: ensemble.Study, truth_study: ensemb
         sim_columns.append(np.array(column))  # (Ne, len(truncated_years))
 
     sim_array = np.concatenate(sim_columns, axis=1)  # (Ne, n_keys * len(truncated_years))
-    return sim_array, np.array(hist_vector)
+    return sim_array, np.array(hist_vector), obs_well_names
 
 
-def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
-    """Run the full closed-loop schedule described by ``config``."""
+def _stage_localization_radius(radius: float | list[float] | None, stage_idx: int) -> float | None:
+    """This stage's localization radius. A list is a per-stage schedule
+    (see ``HistoryMatchConfig.localization_radius``); stages past its end
+    reuse the last entry, so it may be shorter than the stage count."""
+
+    if isinstance(radius, (list, tuple)):
+        return float(radius[min(stage_idx, len(radius) - 1)])
+    return radius
+
+
+def _build_local_analysis_groups(prior_config: EnsembleConfig, param_names: list[str], ranges: list[tuple[int, int]], obs_well_names: list[str | None], radius: float) -> list:
+    """Build this stage's local-analysis groups: parses well/cell locations
+    directly from the deck (``prior_config.root``), so this works for any
+    dataset with a standard Eclipse-style ``WELSPECS`` + ``DX``/``DY``
+    grid, not just SPE10. A parameter whose column width doesn't match the
+    deck's cell count (i.e. a scalar, not a field) gets no location, and so
+    is updated against every observation -- see
+    ``geometry.build_local_analysis_groups``'s docstring."""
+
+    deck_path = prior_config.root
+    nx, ny, nz = geometry.get_dimens(deck_path)
+    cell_xy = geometry.cell_xy_centers(deck_path)
+    well_locations = geometry.get_well_locations(deck_path)
+
+    param_locations = {name: (cell_xy if (hi - lo) == nx * ny * nz else None) for name, (lo, hi) in zip(param_names, ranges)}
+    obs_locations = [geometry.well_xy(deck_path, w) if w in well_locations else None for w in obs_well_names]
+
+    return geometry.build_local_analysis_groups(param_names, ranges, param_locations, obs_locations, cutoff=radius)
+
+
+def _checkpoint_path(output_dir: str) -> str:
+    return os.path.join(output_dir, "checkpoint.json")
+
+
+def _save_checkpoint(config: CLRMConfig, stage_idx: int, frozen: dict[int, float], stages: list[StageDiagnostics], prefixes: dict[str, str], case_numbers: list[int]) -> None:
+    """Record everything needed to restart at ``stage_idx + 1``.
+
+    A CLRM run is hours of simulator time and the stages are strictly
+    sequential, so losing the process (a killed terminal, a machine
+    reboot) otherwise means starting over. Everything expensive is already
+    on disk -- each stage writes its posterior ``.npy`` files, from which
+    the next stage's ensemble is rebuilt deterministically -- so the
+    checkpoint only has to carry the small bookkeeping that lives in
+    memory: which controls have been frozen, the per-stage diagnostics
+    collected so far, and where the latest posterior was written.
+    """
+    save_to_json(_checkpoint_path(config.output_dir), {
+        "name": config.name,
+        "completed_stage": stage_idx,
+        "frozen": {str(k): v for k, v in frozen.items()},
+        "stages": [asdict(s) for s in stages],
+        "posterior_prefixes": prefixes,
+        "case_numbers": list(case_numbers),
+    })
+
+
+def _load_checkpoint(config: CLRMConfig) -> dict | None:
+    """The checkpoint for *this* config, or ``None`` if there isn't a
+    usable one. A checkpoint written by a differently-named config is
+    ignored rather than resumed from -- the output directory would match
+    but the ensemble it describes would not."""
+
+    path = _checkpoint_path(config.output_dir)
+    if not os.path.exists(path):
+        return None
+    state = read_json(path)
+    if state.get("name") != config.name:
+        print(f"ignoring checkpoint in {config.output_dir}: written by {state.get('name')!r}, not {config.name!r}", flush=True)
+        return None
+    if state["completed_stage"] + 1 >= len(config.stages):
+        print(f"checkpoint in {config.output_dir} is already past the last stage -- starting over", flush=True)
+        return None
+    return state
+
+
+def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMResult:
+    """Run the full closed-loop schedule described by ``config``.
+
+    ``resume`` (default) picks up from ``checkpoint.json`` in
+    ``config.output_dir`` if one is there, re-running only the stages that
+    never finished. Pass ``resume=False`` to ignore it and start from
+    stage 0."""
 
     Path(config.output_dir).mkdir(parents=True, exist_ok=True)
     result = CLRMResult(name=config.name, output_dir=config.output_dir)
@@ -176,13 +340,28 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
     # (different-content) decks -- and `ensemble.simulate`'s cache is keyed
     # on those paths, not file content, so it would then return stale
     # results from an earlier generation.
-    prior_study = ensemble.create(prior_config, storage_dir=os.path.join(config.output_dir, "stage_0"))
     truth_study = ensemble.create(truth_config, storage_dir=os.path.join(config.output_dir, "truth"), case_numbers=[config.truth_case_number])
 
     n_controls = len(prior_config.controls)
     frozen: dict[int, float] = {}
+    start_stage = 0
 
-    for stage_idx, stage in enumerate(config.stages):
+    state = _load_checkpoint(config) if resume else None
+    if state is None:
+        prior_study = ensemble.create(prior_config, storage_dir=os.path.join(config.output_dir, "stage_0"))
+    else:
+        # Rebuild the ensemble the interrupted run would have gone on to
+        # use: the same posterior-backed config it wrote, re-created into
+        # the same stage directory (`ensemble.create` is deterministic
+        # given those posterior files, so this reproduces it exactly).
+        start_stage = state["completed_stage"] + 1
+        frozen = {int(k): v for k, v in state["frozen"].items()}
+        result.stages = [StageDiagnostics(**s) for s in state["stages"]]
+        prior_config = _with_posterior_parameters(prior_config, config.updated_parameters, state["posterior_prefixes"])
+        prior_study = ensemble.create(prior_config, storage_dir=os.path.join(config.output_dir, f"stage_{start_stage}"), case_numbers=state["case_numbers"])
+        print(f"resuming '{config.name}' from stage {start_stage} (stages 0-{start_stage - 1} already done)", flush=True)
+
+    for stage_idx, stage in list(enumerate(config.stages))[start_stage:]:
         free_indices = [i for i in range(n_controls) if i not in frozen]
 
         controls = prior_config.controls
@@ -216,31 +395,49 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
         truth_row = truth_row[0]
         rmse_before = _parameter_rmse(m_prior, ranges, config.updated_parameters, truth_row)
 
-        sim_array, hist_vector = _truncate_and_build_hm_data(prior_study, truth_study, stage.checkpoint_years)
-        m_post = update_plsr_schedule(
-            m_prior, sim_array, hist_vector,
-            ncomponent=prior_config.historymatching.ncomponent,
-            alphas=prior_config.historymatching.alphas,
-            inflation=prior_config.historymatching.inflation,
+        sim_array, hist_vector, obs_well_names = _truncate_and_build_hm_data(
+            prior_study, truth_study, stage.checkpoint_years,
+            prior_config.historymatching.objectives,
+            prior_config.historymatching.max_observation_times,
         )
+        stage_inflation = prior_config.historymatching.inflation * (prior_config.historymatching.inflation_decay ** stage_idx)
+        radius = _stage_localization_radius(prior_config.historymatching.localization_radius, stage_idx)
+        if radius is not None:
+            groups = _build_local_analysis_groups(prior_config, config.updated_parameters, ranges, obs_well_names, radius)
+            m_post = update_local_analysis_schedule(
+                m_prior, sim_array, hist_vector, groups,
+                alphas=prior_config.historymatching.alphas,
+                inflation=stage_inflation,
+                observation_error=prior_config.historymatching.observation_error,
+            )
+        else:
+            m_post = update_plsr_schedule(
+                m_prior, sim_array, hist_vector,
+                ncomponent=prior_config.historymatching.ncomponent,
+                alphas=prior_config.historymatching.alphas,
+                inflation=stage_inflation,
+                observation_error=prior_config.historymatching.observation_error,
+            )
         rmse_after = _parameter_rmse(m_post, ranges, config.updated_parameters, truth_row)
 
         posterior_dir = os.path.join(config.output_dir, f"stage_{stage_idx}", "posterior")
         prefixes = save_parameter_blocks(m_post, ranges, config.updated_parameters, prior_study.case_numbers, posterior_dir)
 
-        result.stages.append(
-            StageDiagnostics(
-                stage=stage_idx,
-                checkpoint_years=stage.checkpoint_years,
-                x_best=list(full_best_x),
-                predicted_objective=-eval_at_best.objective,
-                truth_objective_so_far=-truth_eval.objective,
-                parameter_rmse_before=rmse_before,
-                parameter_rmse_after=rmse_after,
-                n_evaluations=opt_result.n_evaluations,
-                optimizer_history=opt_result.history,
-            )
+        stage_diag = StageDiagnostics(
+            stage=stage_idx,
+            checkpoint_years=stage.checkpoint_years,
+            x_best=list(full_best_x),
+            predicted_objective=-eval_at_best.objective,
+            truth_objective_so_far=-truth_eval.objective,
+            parameter_rmse_before=rmse_before,
+            parameter_rmse_after=rmse_after,
+            n_evaluations=opt_result.n_evaluations,
+            optimizer_history=opt_result.history,
+            localization_radius=radius,
+            termination_status=opt_result.termination_status,
         )
+        result.stages.append(stage_diag)
+        _print_stage_progress(stage_diag)
 
         # Next stage's ensemble: same wells/schedule, posterior parameters,
         # written to its own stage_{n+1} directory (see the comment above
@@ -249,6 +446,11 @@ def run(config: CLRMConfig, simulator_path: str) -> CLRMResult:
         next_storage_dir = os.path.join(config.output_dir, f"stage_{stage_idx + 1}")
         prior_study = ensemble.create(next_config, storage_dir=next_storage_dir, case_numbers=prior_study.case_numbers)
         prior_config = next_config
+
+        # Written only now, after the posterior exists on disk and the next
+        # ensemble has been built from it, so a checkpoint always describes
+        # a stage that fully completed.
+        _save_checkpoint(config, stage_idx, frozen, result.stages, prefixes, prior_study.case_numbers)
 
     result.applied_controls = [frozen[i] for i in range(n_controls)]
     final_simfolder = os.path.join(config.output_dir, "final", "truth")
