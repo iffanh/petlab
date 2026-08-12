@@ -26,18 +26,26 @@ class ESMDA:
     decide whether that's a full field, a PLSR score space, or a handful of
     scalars."""
 
-    def __init__(self, m: np.ndarray, g_obs: np.ndarray, cd: np.ndarray):
+    def __init__(self, m: np.ndarray, g_obs: np.ndarray, cd: np.ndarray, rng: np.random.Generator | None = None):
         """
         m       : prior parameter matrix, shape (Ne, Nc)
         g_obs   : observed/"truth" response, shape (Nd,)
         cd      : per-observation measurement-error variance, shape (Nd,) --
                   build it with :func:`observation_error_variance`, not from
                   the ensemble's own spread (see that function's docstring)
+        rng     : source of the observation perturbation. Defaults to fresh
+                  entropy, i.e. a different answer every run -- pass a seeded
+                  ``np.random.default_rng(...)`` to make a study reproducible.
+                  This draw is the dominant source of run-to-run variation in
+                  a CLRM study: across seven otherwise-identical SPE10 runs it
+                  alone moved the value of closing the loop between +3.2% and
+                  +10.7%, while every ensemble-health metric stayed put.
         """
         assert g_obs.shape[0] == cd.shape[0]
         self.m = m
         self.g_obs = g_obs
         self.cd = cd
+        self.rng = rng if rng is not None else np.random.default_rng()
 
     @staticmethod
     def _covariance(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -74,7 +82,7 @@ class ESMDA:
 
         m_post = np.empty_like(m)
         for j in range(m.shape[0]):
-            perturbed_obs = np.random.normal(self.g_obs, np.sqrt(alpha * np.abs(self.cd)))
+            perturbed_obs = self.rng.normal(self.g_obs, np.sqrt(alpha * np.abs(self.cd)))
             m_post[j, :] = m[j, :] + gain @ (perturbed_obs - g[j, :])
         return m_post
 
@@ -200,6 +208,7 @@ def update_plsr(
     ncomponent: int,
     alpha: float = 1.0,
     observation_error: float = 0.05,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """One PLSR-reduced ES-MDA correction step.
 
@@ -247,7 +256,7 @@ def update_plsr(
     feasible = variance > 0.0
 
     cd = score_error_variance(variance[feasible], observation_error)
-    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=cd)
+    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=cd, rng=rng)
     scores_m_post = esmda.update(scores_m, scores_d[:, feasible], alpha=alpha)
 
     m_post = plsr.inverse_transform(scores_m_post) + residual
@@ -262,6 +271,7 @@ def update_plsr_schedule(
     alphas: list[float],
     inflation: float = 1.0,
     observation_error: float = 0.05,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Multi-step ES-MDA-in-PLSR-space correction, using an ``alphas``
     schedule (each satisfying ``sum(1/alpha) == 1`` across the full
@@ -302,7 +312,7 @@ def update_plsr_schedule(
     feasible = variance > 0.0
 
     cd = score_error_variance(variance[feasible], observation_error)
-    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=cd)
+    esmda = ESMDA(m=scores_m, g_obs=hist_scores[0, feasible], cd=cd, rng=rng)
 
     scores_current = scores_m
     for alpha in alphas:
@@ -369,6 +379,7 @@ def update_local_analysis_schedule(
     alphas: list[float],
     inflation: float = 1.0,
     observation_error: float = 0.05,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Multi-step ES-MDA correction directly in physical parameter space
     (no PLSR dimensionality reduction), using **local analysis**: each
@@ -406,9 +417,11 @@ def update_local_analysis_schedule(
     ne = m_prior.shape[0]
     cd = observation_error_variance(hist_vector, np.var(sim_array, axis=0), observation_error)
 
+    rng = rng if rng is not None else np.random.default_rng()
+
     m_current = m_prior
     for alpha in alphas:
-        perturbed_obs = np.random.normal(np.tile(hist_vector, (ne, 1)), np.sqrt(alpha * cd))
+        perturbed_obs = rng.normal(np.tile(hist_vector, (ne, 1)), np.sqrt(alpha * cd))
         m_next = m_current.copy()
 
         for group in groups:

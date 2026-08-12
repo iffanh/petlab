@@ -297,3 +297,151 @@ def test_clrm_ignores_a_checkpoint_from_a_different_config(tmp_path, monkeypatch
     save_to_json(clrm._checkpoint_path(config.output_dir), state)
 
     assert clrm._load_checkpoint(config) is None
+
+
+def test_stage_rng_is_derived_per_stage_so_a_resume_reproduces_it():
+    """Each stage's generator comes from (seed, stage_idx), not from
+    sequential draws on one generator -- otherwise a run resumed at stage N
+    would perturb differently than an uninterrupted one, purely because
+    fewer stages had run in that process."""
+
+    first = clrm._stage_rng(42, 3).normal(size=5)
+    again = clrm._stage_rng(42, 3).normal(size=5)          # same stage, fresh process
+    np.testing.assert_allclose(first, again)
+
+    assert not np.allclose(first, clrm._stage_rng(42, 4).normal(size=5))   # different stage
+    assert not np.allclose(first, clrm._stage_rng(43, 3).normal(size=5))   # different seed
+
+    # unseeded stays unseeded
+    assert not np.allclose(clrm._stage_rng(None, 0).normal(size=5),
+                           clrm._stage_rng(None, 0).normal(size=5))
+
+
+def test_clrm_with_assimilation_disabled_leaves_the_ensemble_at_the_prior(tmp_path, monkeypatch):
+    """The control case: still re-optimizes every stage, but the posterior
+    must equal the prior so the only thing removed is the assimilation."""
+
+    np.random.seed(0)
+    monkeypatch.setattr(ensemble, "create", _fake_create(tmp_path))
+    monkeypatch.setattr(objective, "evaluate", _fake_evaluate)
+
+    calls: list[int] = []
+
+    def counting_optimize(*a, **kw):
+        calls.append(1)
+        return _fake_optimize(*a, **kw)
+
+    monkeypatch.setattr(optimization, "optimize", counting_optimize)
+
+    config = _resumable_config(tmp_path)
+    config.prior.historymatching.assimilate = False
+    result = clrm.run(config, simulator_path="stub")
+
+    assert len(calls) == 2                                   # both stages still optimized
+    for stage in result.stages:
+        assert stage.localization_radius is None
+        for name in stage.parameter_rmse_before:
+            assert stage.parameter_rmse_after[name] == pytest.approx(stage.parameter_rmse_before[name])
+
+
+def test_stages_warm_start_from_the_previous_solution(tmp_path, monkeypatch):
+    """Stage 1 must begin its search at stage 0's answer, not the deck
+    defaults -- the remaining controls were already chosen once, and DFTR
+    spends most of a small budget just rebuilding its model."""
+
+    np.random.seed(0)
+    monkeypatch.setattr(ensemble, "create", _fake_create(tmp_path))
+    monkeypatch.setattr(objective, "evaluate", _fake_evaluate)
+
+    seen_x0: list[list[float]] = []
+
+    def recording_optimize(cf, eqs, ineqs, x0, lb, ub, config):
+        seen_x0.append(list(x0))
+        return optimization.base.OptimizerResult(
+            x_best=[v + 1.0 for v in x0], f_best=cf(x0), n_evaluations=1, history={}
+        )
+
+    monkeypatch.setattr(optimization, "optimize", recording_optimize)
+    config = _resumable_config(tmp_path)
+    defaults = [c.default for c in config.prior.controls]
+    clrm.run(config, simulator_path="stub")
+
+    assert seen_x0[0] == defaults                    # stage 0 has nothing to warm start from
+    # stage 1 optimizes controls 2,3 -- and must start from stage 0's values
+    # for them (defaults + 1.0), not from the defaults themselves
+    assert seen_x0[1] == [defaults[2] + 1.0, defaults[3] + 1.0]
+
+
+def test_warm_start_survives_a_checkpoint_resume(tmp_path, monkeypatch):
+    """The warm start has to come back from the checkpoint too, or a resumed
+    stage would silently cold start and behave differently from an
+    uninterrupted run."""
+
+    np.random.seed(0)
+    monkeypatch.setattr(ensemble, "create", _fake_create(tmp_path))
+    monkeypatch.setattr(objective, "evaluate", _fake_evaluate)
+
+    seen_x0: list[list[float]] = []
+    calls: list[int] = []
+
+    def recording_optimize(cf, eqs, ineqs, x0, lb, ub, config):
+        calls.append(1)
+        seen_x0.append(list(x0))
+        if len(calls) == 2:
+            raise RuntimeError("simulated crash")
+        return optimization.base.OptimizerResult(
+            x_best=[v + 1.0 for v in x0], f_best=cf(x0), n_evaluations=1, history={}
+        )
+
+    monkeypatch.setattr(optimization, "optimize", recording_optimize)
+    config = _resumable_config(tmp_path)
+    with pytest.raises(RuntimeError):
+        clrm.run(config, simulator_path="stub")
+
+    x0_before_crash = seen_x0[1]
+    seen_x0.clear()
+    clrm.run(config, simulator_path="stub")
+    assert seen_x0[0] == x0_before_crash          # resumed stage 1 starts where it would have
+
+
+def test_best_point_is_resimulated_even_if_the_optimizer_already_visited_it(tmp_path, monkeypatch):
+    """`ensemble.simulate` is memoized on its arguments but returns paths into
+    a folder every evaluation overwrites. If the optimizer already evaluated
+    its own best point, the confirming re-run is a cache hit that executes
+    nothing, and the extraction that follows reads the *last* point's output
+    instead -- which is what history matching then assimilates against.
+
+    So the cache must be dropped immediately before that confirming
+    evaluation, every stage.
+    """
+
+    np.random.seed(0)
+    monkeypatch.setattr(ensemble, "create", _fake_create(tmp_path))
+
+    events: list[tuple] = []
+
+    def recording_evaluate(x, config, study, simulator_path, simfolder_path):
+        events.append(("eval", tuple(round(float(v), 6) for v in x), study.name))
+        return _fake_evaluate(x, config, study, simulator_path, simfolder_path)
+
+    monkeypatch.setattr(objective, "evaluate", recording_evaluate)
+    monkeypatch.setattr(ensemble.simulate, "cache_clear", lambda: events.append(("clear",)), raising=False)
+
+    def optimize_returning_a_visited_point(cf, eqs, ineqs, x0, lb, ub, config):
+        cf(x0)                                    # visit the point...
+        cf([v + 5.0 for v in x0])                 # ...then move away from it
+        return optimization.base.OptimizerResult(x_best=list(x0), f_best=0.0, n_evaluations=2, history={})
+
+    monkeypatch.setattr(optimization, "optimize", optimize_returning_a_visited_point)
+
+    config = _resumable_config(tmp_path)
+    clrm.run(config, simulator_path="stub")
+
+    # for every stage, the prior-side evaluation that follows a cache clear
+    # must be the one that ends that stage's optimization
+    clears = [i for i, e in enumerate(events) if e[0] == "clear"]
+    assert len(clears) == len(config.stages), events
+
+    for i in clears:
+        assert events[i + 1][0] == "eval", events
+        assert events[i + 1][2] == config.prior.name, events

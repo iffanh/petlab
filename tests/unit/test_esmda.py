@@ -9,6 +9,7 @@ from petlab.historymatch.esmda import (
     ESMDA,
     clip_to_prior_range,
     gaspari_cohn_taper,
+    observation_error_variance,
     update_local_analysis_schedule,
     update_plsr,
     update_plsr_schedule,
@@ -367,12 +368,35 @@ def test_update_local_analysis_schedule_conditions_each_cell_on_its_own_well():
     )
 
     def run(well_a_observed):
-        np.random.seed(0)
+        # both runs must see the *same* perturbation draws, or the
+        # comparison below would be measuring noise rather than the
+        # mismatch that was deliberately introduced
         hist_vector = np.array([well_a_observed, float(sim_array[:, 1].mean())])
-        return update_local_analysis_schedule(m_prior, sim_array, hist_vector, groups, alphas=[9.333, 7.0, 4.0, 2.0], inflation=1.0)
+        return update_local_analysis_schedule(m_prior, sim_array, hist_vector, groups, alphas=[9.333, 7.0, 4.0, 2.0],
+                                              inflation=1.0, rng=np.random.default_rng(0))
 
     baseline = run(float(sim_array[:, 0].mean()))
     mismatched = run(5.0)
 
     assert abs(mismatched[:, :4].mean() - baseline[:, :4].mean()) > 0.1
     np.testing.assert_array_equal(mismatched[:, 4:], baseline[:, 4:])
+
+
+def test_seeded_esmda_is_reproducible_and_unseeded_is_not():
+    """The observation perturbation is the dominant source of run-to-run
+    variation in a CLRM study, so it has to be pinnable."""
+
+    prior, sim, hist = _wide_field_problem(np.random.default_rng(3))
+    cd = observation_error_variance(hist, np.var(sim, axis=0), 0.05)
+
+    a = ESMDA(m=prior, g_obs=hist, cd=cd, rng=np.random.default_rng(7)).update(prior, sim, alpha=1.0)
+    b = ESMDA(m=prior, g_obs=hist, cd=cd, rng=np.random.default_rng(7)).update(prior, sim, alpha=1.0)
+    np.testing.assert_allclose(a, b)
+
+    c = ESMDA(m=prior, g_obs=hist, cd=cd, rng=np.random.default_rng(8)).update(prior, sim, alpha=1.0)
+    assert not np.allclose(a, c)
+
+    # the default must stay un-seeded: reproducibility is opt-in
+    d = ESMDA(m=prior, g_obs=hist, cd=cd).update(prior, sim, alpha=1.0)
+    e = ESMDA(m=prior, g_obs=hist, cd=cd).update(prior, sim, alpha=1.0)
+    assert not np.allclose(d, e)

@@ -243,6 +243,21 @@ def _truncate_and_build_hm_data(prior_study: ensemble.Study, truth_study: ensemb
     return sim_array, np.array(hist_vector), obs_well_names
 
 
+def _stage_rng(seed: int | None, stage_idx: int) -> np.random.Generator:
+    """This stage's generator for ES-MDA's observation perturbation.
+
+    Derived from ``(seed, stage_idx)`` rather than drawn sequentially from a
+    single generator, so that resuming at stage N from a checkpoint gives
+    that stage exactly the draws it would have had in an uninterrupted run --
+    a sequential generator would instead depend on how many stages happened
+    to run in this process. ``seed=None`` means fresh entropy per stage, the
+    original (irreproducible) behaviour."""
+
+    if seed is None:
+        return np.random.default_rng()
+    return np.random.default_rng([seed, stage_idx])
+
+
 def _stage_localization_radius(radius: float | list[float] | None, stage_idx: int) -> float | None:
     """This stage's localization radius. A list is a per-stage schedule
     (see ``HistoryMatchConfig.localization_radius``); stages past its end
@@ -277,7 +292,7 @@ def _checkpoint_path(output_dir: str) -> str:
     return os.path.join(output_dir, "checkpoint.json")
 
 
-def _save_checkpoint(config: CLRMConfig, stage_idx: int, frozen: dict[int, float], stages: list[StageDiagnostics], prefixes: dict[str, str], case_numbers: list[int]) -> None:
+def _save_checkpoint(config: CLRMConfig, stage_idx: int, frozen: dict[int, float], stages: list[StageDiagnostics], prefixes: dict[str, str], case_numbers: list[int], last_best: np.ndarray | None = None) -> None:
     """Record everything needed to restart at ``stage_idx + 1``.
 
     A CLRM run is hours of simulator time and the stages are strictly
@@ -296,6 +311,7 @@ def _save_checkpoint(config: CLRMConfig, stage_idx: int, frozen: dict[int, float
         "stages": [asdict(s) for s in stages],
         "posterior_prefixes": prefixes,
         "case_numbers": list(case_numbers),
+        "last_best": None if last_best is None else [float(v) for v in last_best],
     })
 
 
@@ -344,6 +360,7 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
 
     n_controls = len(prior_config.controls)
     frozen: dict[int, float] = {}
+    last_best: np.ndarray | None = None
     start_stage = 0
 
     state = _load_checkpoint(config) if resume else None
@@ -357,6 +374,7 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
         start_stage = state["completed_stage"] + 1
         frozen = {int(k): v for k, v in state["frozen"].items()}
         result.stages = [StageDiagnostics(**s) for s in state["stages"]]
+        last_best = np.array(state["last_best"]) if state.get("last_best") is not None else None
         prior_config = _with_posterior_parameters(prior_config, config.updated_parameters, state["posterior_prefixes"])
         prior_study = ensemble.create(prior_config, storage_dir=os.path.join(config.output_dir, f"stage_{start_stage}"), case_numbers=state["case_numbers"])
         print(f"resuming '{config.name}' from stage {start_stage} (stages 0-{start_stage - 1} already done)", flush=True)
@@ -365,7 +383,16 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
         free_indices = [i for i in range(n_controls) if i not in frozen]
 
         controls = prior_config.controls
-        x0 = [controls[i].default for i in free_indices]
+        # Warm start from the previous stage's solution, not the deck
+        # defaults. A receding-horizon controller re-solves a problem it has
+        # already largely solved -- the horizon shifted and the model may have
+        # moved, but the remaining controls were chosen once already. Cold
+        # starting throws that away, and it does so where it hurts most: DFTR
+        # spends n+2 evaluations building its interpolation model before it
+        # optimizes anything, so a stage with 25 free controls and a budget of
+        # 40 has only ~13 evaluations of actual search to rediscover ground it
+        # had already covered.
+        x0 = [(last_best[i] if last_best is not None else controls[i].default) for i in free_indices]
         lb = [controls[i].lb for i in free_indices]
         ub = [controls[i].ub for i in free_indices]
 
@@ -378,7 +405,23 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
         # Make sure the study's recorded simulation/extraction matches the
         # reported best point exactly (the optimizer's last function call
         # isn't always at its own best point).
+        #
+        # The cache has to be dropped first, or this silently does nothing.
+        # `ensemble.simulate` is memoized and returns *paths*, while every
+        # evaluation in a stage writes into the same folder -- so if the
+        # optimizer already visited `full_best_x`, this call is a cache hit
+        # that re-runs nothing, and the following `ensemble.extract` then
+        # reads whatever the optimizer's *last* (different) point left on
+        # disk. Measured on a perfect-information run, where the ensemble is
+        # the truth and prediction must equal realization exactly: the three
+        # cases whose deck did not match `x_best` reported NPV gaps of
+        # -0.73%, +0.05% and -0.04%, and the one that did match reported
+        # 0.00%. That corrupts `predicted_objective`, and more importantly it
+        # feeds history matching a `sim_array` simulated at controls the
+        # truth was never run at.
+        ensemble.simulate.cache_clear()
         eval_at_best = objective.evaluate(full_best_x, prior_config, prior_study, simulator_path, simfolder)
+        last_best = full_best_x
 
         # Freeze this stage's own slice of the decision for good; future
         # stages will only re-optimize what's left.
@@ -402,13 +445,19 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
         )
         stage_inflation = prior_config.historymatching.inflation * (prior_config.historymatching.inflation_decay ** stage_idx)
         radius = _stage_localization_radius(prior_config.historymatching.localization_radius, stage_idx)
-        if radius is not None:
+        if not prior_config.historymatching.assimilate:
+            # control case: re-optimize each stage, but never update the
+            # ensemble from the truth (see HistoryMatchConfig.assimilate)
+            m_post = m_prior
+            radius = None
+        elif radius is not None:
             groups = _build_local_analysis_groups(prior_config, config.updated_parameters, ranges, obs_well_names, radius)
             m_post = update_local_analysis_schedule(
                 m_prior, sim_array, hist_vector, groups,
                 alphas=prior_config.historymatching.alphas,
                 inflation=stage_inflation,
                 observation_error=prior_config.historymatching.observation_error,
+                rng=_stage_rng(prior_config.historymatching.seed, stage_idx),
             )
         else:
             m_post = update_plsr_schedule(
@@ -417,6 +466,7 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
                 alphas=prior_config.historymatching.alphas,
                 inflation=stage_inflation,
                 observation_error=prior_config.historymatching.observation_error,
+                rng=_stage_rng(prior_config.historymatching.seed, stage_idx),
             )
         rmse_after = _parameter_rmse(m_post, ranges, config.updated_parameters, truth_row)
 
@@ -450,7 +500,7 @@ def run(config: CLRMConfig, simulator_path: str, resume: bool = True) -> CLRMRes
         # Written only now, after the posterior exists on disk and the next
         # ensemble has been built from it, so a checkpoint always describes
         # a stage that fully completed.
-        _save_checkpoint(config, stage_idx, frozen, result.stages, prefixes, prior_study.case_numbers)
+        _save_checkpoint(config, stage_idx, frozen, result.stages, prefixes, prior_study.case_numbers, last_best)
 
     result.applied_controls = [frozen[i] for i in range(n_controls)]
     final_simfolder = os.path.join(config.output_dir, "final", "truth")

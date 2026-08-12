@@ -122,6 +122,36 @@ class HistoryMatchConfig:
     ``(inflation * decay ** stage_idx) ** len(alphas)`` -- a nominal 3.0
     with four alphas is an 81x expansion, which in practice just pushes the
     whole ensemble onto the bounds ``clip_to_prior_range`` imposes."""
+    assimilate: bool = True
+    """Set ``False`` to run the closed loop *without* history matching: each
+    stage still re-optimizes the remaining controls on the current ensemble,
+    but the ensemble is never updated from the truth's production.
+
+    This is the control case for attributing value. A closed-loop run does
+    two things at once -- it re-optimizes on a receding horizon *and* it
+    assimilates -- and it also spends about five times the optimizer budget
+    that a single open-loop optimization does. Comparing closed-loop against
+    open-loop alone therefore cannot say which of those produced the gain.
+    With ``assimilate=False`` the only thing removed is the assimilation, so
+    the difference against a full run isolates it."""
+
+    seed: int | None = None
+    """Seeds ES-MDA's observation perturbation, making a study reproducible.
+    ``None`` (default) draws fresh entropy, i.e. a different answer every
+    run -- which is what it did unconditionally before, and it is the
+    dominant source of run-to-run variation: across seven otherwise-identical
+    SPE10 studies it alone moved the value of closing the loop between +3.2%
+    and +10.7% while every ensemble-health metric stayed put.
+
+    ``petlab.clrm`` derives each stage's generator from ``(seed, stage_idx)``
+    rather than drawing sequentially from one generator, so a run resumed
+    from a checkpoint reproduces the same draws as an uninterrupted one.
+
+    For a consistency study, vary this and hold everything else fixed: each
+    seed is one sample of the distribution CLRM outcomes are drawn from.
+    Holding it fixed across *different* configurations also pairs them,
+    which removes this variance from the comparison."""
+
     max_observation_times: int | None = None
     """Cap on how many timesteps of each summary vector are assimilated per
     CLRM stage, evenly spaced and anchored at the checkpoint (so the most
@@ -200,6 +230,8 @@ class HistoryMatchConfig:
             polynomial_order=d.get("polynomial_order", 3),
             inflation=d.get("inflation", 2.0),
             inflation_decay=d.get("inflation_decay", 1.0),
+            assimilate=d.get("assimilate", True),
+            seed=d.get("seed"),
             max_observation_times=d.get("max_observation_times"),
             observation_error=d.get("observation_error", 0.05),
             localization_radius=d.get("localization_radius"),
@@ -217,6 +249,8 @@ class HistoryMatchConfig:
             "polynomial_order": self.polynomial_order,
             "inflation": self.inflation,
             "inflation_decay": self.inflation_decay,
+            "assimilate": self.assimilate,
+            "seed": self.seed,
             "max_observation_times": self.max_observation_times,
             "observation_error": self.observation_error,
             "localization_radius": self.localization_radius,
