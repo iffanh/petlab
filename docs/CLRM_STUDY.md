@@ -209,13 +209,12 @@ prior — a mistake made once already.
 
 Complete, on truth 1 (prior A, R²=0.85):
 
-| case | NPV |
-|---|---|
-| openloop | 6.7939e8 |
-| closed seed 1 / 2 / 3 | 7.1442e8 / 7.2081e8 / 7.1475e8 |
-| perfect (best found) | 7.5765e8 |
-
-Closed-loop mean +5.49% over open-loop (sd 0.53 pp), 48% of the gap.
+| case | NPV | vs open-loop | share of gap |
+|---|---|---|---|
+| openloop | 6.7939e8 | -- | -- |
+| noassim | 7.2774e8 | +7.12% | 62% |
+| closed seed 1 / 2 / 3 | 7.1442e8 / 7.2081e8 / 7.1475e8 | +5.49% (sd 0.53 pp) | 48% |
+| perfect (best found) | 7.5765e8 | +11.52% | 100% |
 
 `noassim_t1` was still running at handover and is the missing piece — it
 determines whether that 48% is attributable to history matching or to
