@@ -1133,6 +1133,59 @@ def npv_cdf_paired():
     print(f"wrote {p}")
 
 
+
+def npv_cdf_paired_column():
+    """npv_cdf_paired() laid out for one journal column: the same three
+    panels stacked vertically, drawn at print size (3.4 in wide) so the
+    fonts come out at 7-8 pt in the paper without any scaling. The two
+    assimilation panels share their x-axis; the legend sits above the
+    top panel so it covers no curve."""
+    SCEN_COLORS = {"unconstrained": "#888888", "capped": "#2ca02c",
+                   "demanding_var": "#1f77b4", "demanding_cvar": "#d62728"}
+    rc = {"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+          "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7}
+    with plt.rc_context(rc):
+        fig = plt.figure(figsize=(3.4, 6.4))
+        gs = fig.add_gridspec(3, 1, hspace=0.55)
+        ax0 = fig.add_subplot(gs[0])
+        ax1 = fig.add_subplot(gs[1])
+        ax2 = fig.add_subplot(gs[2], sharex=ax1)
+        for arm in ARMS:
+            npv_open = np.array([r["npv"] for r in load("openloop", arm)["runs"]])
+            npv_noas = np.array([r["npv"] for r in load("noassim", arm)["runs"]])
+            d = np.sort(npv_noas - npv_open)
+            ax0.step(d, np.arange(1, len(d) + 1) / len(d), where="post",
+                     color=SCEN_COLORS[arm], label=ARM_LABEL[arm], lw=1.1)
+        ax0.set_title("structure (noassim - openloop)")
+        for axis, feasible_only, title in (
+            (ax1, False, "assimilation (closed - noassim): all truths"),
+            (ax2, True, "assimilation: closed-feasible truths only"),
+        ):
+            for arm in ARMS:
+                d_noas = load("noassim", arm)
+                d_clos = load("closed", arm)
+                npv_noas = np.array([r["npv"] for r in d_noas["runs"]])
+                npv_clos = np.array([r["npv"] for r in d_clos["runs"]])
+                mask = (np.array([r["stages"][-1]["feasible"] for r in d_clos["runs"]])
+                        if feasible_only else np.ones(len(npv_clos), dtype=bool))
+                if not mask.any():
+                    continue
+                diff = np.sort(npv_clos[mask] - npv_noas[mask])
+                axis.step(diff, np.arange(1, len(diff) + 1) / len(diff), where="post",
+                          color=SCEN_COLORS[arm], lw=1.3 if arm == "demanding_cvar" else 1.0)
+            axis.set_title(title)
+        for axis in (ax0, ax1, ax2):
+            axis.axvline(0, color="k", lw=.6)
+            axis.set_ylabel("cumulative probability")
+            axis.set_xlabel("NPV difference, paired per truth")
+            axis.grid(alpha=.3)
+        handles, labels = ax0.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False,
+                   bbox_to_anchor=(0.5, 1.0), handlelength=1.5, columnspacing=1.0)
+        fig.subplots_adjust(left=0.16, right=0.97, top=0.885, bottom=0.07)
+        p = f"{OUT}/npv_cdf_paired_column.png"; fig.savefig(p, dpi=400); plt.close(fig)
+    print(f"wrote {p}")
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     # npv_cdf() is deliberately not called here -- its own docstring notes
@@ -1140,6 +1193,7 @@ if __name__ == "__main__":
     # shared axis; npv_cdf_paired() is the version that actually shows it.
     npv_distribution()
     npv_cdf_paired()
+    npv_cdf_paired_column()
     constraint_satisfaction()
     npv_by_feasibility()
     feasibility_transitions()

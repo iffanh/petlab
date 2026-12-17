@@ -50,8 +50,21 @@ C_STRUCT = "#1f77b4"
 C_BAD = "#d62728"
 
 
+ARCHIVE = "archive/results"
+
+
 def result(case):
-    return json.load(open(f"{B}/{case}/clrm_result.json"))
+    """The run's clrm_result.json from the study tree, or, without the
+    simulation distillate, its copy in archive/results/ (same JSON)."""
+    path = f"{B}/{case}/clrm_result.json"
+    if not os.path.exists(path):
+        path = f"{ARCHIVE}/{case}.json"
+    return json.load(open(path))
+
+
+def has_result(case):
+    return (os.path.exists(f"{B}/{case}/clrm_result.json")
+            or os.path.exists(f"{ARCHIVE}/{case}.json"))
 
 
 def npv(case):
@@ -181,6 +194,44 @@ def fig_structure_assim():
     fig.tight_layout()
     p = f"{OUT}/paper_structure_vs_assimilation.png"
     fig.savefig(p, dpi=160); plt.close(fig)
+    print(f"wrote {p}")
+
+
+def fig_structure_assim_column():
+    """fig_structure_assim() for one journal column: the same 2x2 slope
+    charts drawn at print size (3.4 in wide), so the fonts come out at
+    7-8 pt in the paper without any scaling. Reads only the final NPVs,
+    so archive/results/ is enough; the simulation distillate is not needed."""
+    rc = {"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+          "xtick.labelsize": 6.5, "ytick.labelsize": 7}
+    with plt.rc_context(rc):
+        fig, axes = plt.subplots(2, 2, figsize=(3.4, 3.6))
+        xs = [0, 1, 2]
+        bbox = dict(facecolor="white", edgecolor="none", alpha=0.8, pad=0.8)
+        for ax, (arm, label) in zip(axes.flat, SCENARIOS):
+            ol = npv(f"openloop_{GEN}{arm}") / 1e6
+            na = npv(f"noassim_{GEN}{arm}") / 1e6
+            seeds = [s for s in (1, 2, 3) if has_result(f"closed_{GEN}{arm}_s{s}")]
+            closed = [npv(f"closed_{GEN}{arm}_s{s}") / 1e6 for s in seeds]
+            ax.plot([xs[0], xs[1]], [ol, na], color="#444444", lw=1.8, marker="o", ms=4, zorder=3)
+            ax.annotate(f"{na - ol:+.1f}", xy=(0.5, (ol + na) / 2), xytext=(5, -4),
+                        textcoords="offset points", ha="left", va="top", fontsize=7, color="#444444",
+                        fontweight="bold", bbox=bbox)
+            for c, color in zip(closed, C_CLOSED):
+                ax.plot([xs[1], xs[2]], [na, c], color=color, lw=1.3, marker="o", ms=4, zorder=3)
+            mean_assim = np.mean(closed) - na
+            ax.annotate(f"{mean_assim:+.1f} avg", xy=(2.0, na), xytext=(6, -4),
+                        textcoords="offset points", ha="right", va="top", fontsize=7, color=C_ASSIM,
+                        fontweight="bold", bbox=bbox)
+            ax.set_xticks(xs); ax.set_xticklabels(["openloop", "noassim", "closed"])
+            ax.set_xlim(-0.35, 2.35)
+            ax.set_title(label.replace("\n", " "))
+            ax.grid(axis="y", alpha=.3, zorder=0)
+        for ax in axes[:, 0]:
+            ax.set_ylabel("NPV [M USD]")
+        fig.tight_layout(pad=0.3, h_pad=0.8, w_pad=0.6)
+        p = f"{OUT}/paper_structure_vs_assimilation_column.png"
+        fig.savefig(p, dpi=400); plt.close(fig)
     print(f"wrote {p}")
 
 
@@ -431,6 +482,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_npv()
     fig_structure_assim()
+    fig_structure_assim_column()
     fig_controls()
     fig_hm_rmse()
     for arm, arm_label in SCENARIOS:
