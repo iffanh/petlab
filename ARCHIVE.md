@@ -84,7 +84,8 @@ family on log-PERMX spread, z = +2.73).
 
 ## 4. The simulation distillate (downloaded separately, not in git)
 
-`clrm_simulation_distillate.tar.gz` — **not pushed to GitHub by choice**;
+`clrm_simulation_distillate.tar.gz` (436 MB, sha256 `202a542f...`, manifest in
+`archive/DISTILLATE.md`) — **not pushed to GitHub by choice**;
 download it off the old machine manually. It holds, for all 29 runs:
 
 - `clrm_result.json` and `checkpoint.json`

@@ -20,13 +20,18 @@ Background on what is input vs output is in [ARCHIVE.md](ARCHIVE.md).
 Two things must come off it by hand; everything else is on GitHub.
 
 ```bash
-# ~200-400 MB. Everything the analysis/plot scripts read.
+# 436 MB, 376,783 files. Everything the analysis/plot scripts read.
 scp <olduser>@<oldhost>:/home/muhammih/journal/petlab_backup/clrm_simulation_distillate.tar.gz .
+
+# verify it arrived intact
+sha256sum clrm_simulation_distillate.tar.gz
+# expect 202a542fe6ef4df56b0115922ba8c51a9bfb72309225cf9ca591ae5470762612
 ```
 
-Keep it somewhere you back up. If you also want the untouched raw output
-(~350 GB of decks and restart files), copy `petlab/simulations/` too — but
-nothing downstream reads it, so this is archival only.
+Full manifest in [archive/DISTILLATE.md](archive/DISTILLATE.md). Keep it
+somewhere you back up. If you also want the untouched raw output (~350 GB of
+decks and restart files), copy `petlab/simulations/` too — but nothing
+downstream reads it, so that is archival only.
 
 ---
 
