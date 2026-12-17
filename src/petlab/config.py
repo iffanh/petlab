@@ -135,6 +135,42 @@ class HistoryMatchConfig:
     With ``assimilate=False`` the only thing removed is the assimilation, so
     the difference against a full run isolates it."""
 
+    assimilate_from_stage: int = 0
+    """Skip the update for stages before this index; those stages still
+    re-optimize on the unchanged ensemble (exactly as ``assimilate=False``
+    does) and only later stages update.
+
+    Assimilating before the reservoir has told you anything is not neutral,
+    it is harmful: the gain is estimated from whatever variance happens to
+    exist, so an early stage spends a large, noise-dominated correction to
+    learn nothing. On SPE10's synthetic truth the field produces **no oil at
+    all** until ~2.0 years and **no water until ~2.6 years**, while stage 0's
+    checkpoint is at 1.60 years -- so stage 0 updates 10,800 parameters
+    against the water injection rate alone (effective rank 1.09), and stage 1
+    (3.20 years) sees water cuts of barely 0.01-0.05. Water is only properly
+    established by stage 2 (4.80 years), where three of four producers sit
+    between 0.39 and 0.53.
+
+    The measured analogue in the toy value-of-information study
+    (``examples/voi_toy``) is that the share of the available prize actually
+    captured rises from ~0.05 for an observation taken before breakthrough to
+    0.47-0.76 for one taken around it."""
+
+    scale_free_degenerate_filter: bool = False
+    """Judge each response column's degeneracy against its own scale rather
+    than against the largest-magnitude column in the whole array. Fixes a
+    units bug that silently discards every bounded observation (water cut,
+    saturation) whenever a rate column is present -- see
+    :func:`petlab.historymatch.esmda._drop_degenerate_response_columns`.
+    Defaults ``False`` so existing published results stay reproducible."""
+
+    min_error_fraction_of_spread: float = 0.0
+    """Floor the assumed observation error at this fraction of the ensemble's
+    own spread. Guards the relative-error model against bounded quantities
+    that pass through zero -- see
+    :func:`petlab.historymatch.esmda.observation_error_variance`. ~0.25 is a
+    reasonable value; ``0.0`` (default) is the previous behaviour."""
+
     seed: int | None = None
     """Seeds ES-MDA's observation perturbation, making a study reproducible.
     ``None`` (default) draws fresh entropy, i.e. a different answer every
@@ -216,6 +252,56 @@ class HistoryMatchConfig:
     everything, not an error. ``None`` (default) disables this --
     unchanged, PLSR-based behavior."""
 
+    resimulate_between_steps: bool = False
+    """Re-simulate the ensemble's production response after every ES-MDA
+    sub-step within a stage's ``alphas`` schedule, instead of computing
+    every sub-step's gain from the one response array simulated before the
+    schedule started. Only wired up for
+    ``historymatch.esmda.update_local_analysis_schedule`` (i.e. only takes
+    effect when ``localization_radius`` is also set); ``False`` (default)
+    keeps the original stale-response behavior everywhere.
+
+    This is the textbook Emerick & Reynolds ES-MDA (re-simulate every
+    step); the default without it is a documented cost-saving approximation
+    (``update_local_analysis_schedule``'s docstring) that skips
+    re-simulation between sub-steps, meaning sub-step 2 onward computes its
+    gain from parameters that have already moved but a response array that
+    hasn't. Exists to test whether that approximation is a source of the
+    systematic (not seed-dependent) posterior degradation documented in
+    ``docs/CLRM_STUDY.md`` -- turning it on multiplies each stage's
+    simulator cost by ``len(alphas)`` (a full extra Ne-member ensemble
+    simulation per sub-step), so it is opt-in, not a new default."""
+
+    reassimilate_from_prior: bool = False
+    """Every CLRM stage's ES-MDA source is the *original* prior ensemble
+    (``E_0``, exactly as ``ensemble.create`` first sampled it), re-run
+    against cumulative data each time, instead of the default chained
+    behavior where stage i assimilates against stage (i-1)'s *already-
+    updated* posterior. I.e. ``E_i = ESMDA(E_0, data<=stage_i)`` instead of
+    ``E_i = ESMDA(E_{i-1}, data<=stage_i)``.
+
+    Exists to test **ensemble inbreeding** (Houtekamer & Mitchell 1998) as
+    a driver of the monotonic posterior degradation documented in
+    ``docs/CLRM_STUDY.md``: the default chained scheme uses the same
+    ensemble to both estimate each stage's gain *and* be updated by it,
+    repeatedly, across stages -- a compounding self-referential setup, on
+    top of the (already accounted for) within-stage inbreeding a single
+    ES-MDA call has regardless of this setting. This flag removes the
+    *cross-stage* compounding specifically: every stage's gain is
+    estimated fresh from `E_0`'s untouched spread, so there is no chain of
+    increasingly-self-referential updates to compound.
+
+    Only affects what feeds the ES-MDA *update itself*; each stage's
+    control optimization still runs against the previous stage's posterior
+    (the latest available information), unchanged -- this only changes how
+    that posterior was computed, not what informs the decision.
+
+    ``False`` (default) keeps the original chained behavior. When ``True``,
+    consider also setting ``inflation=1.0``: inflation exists to re-inject
+    spread lost to repeated chained collapse, which this scheme mostly
+    avoids by construction -- leaving inflation on could reintroduce
+    distortion this flag is meant to remove, and would confound the test."""
+
     @classmethod
     def from_dict(cls, d: dict | None) -> "HistoryMatchConfig":
         d = d or {}
@@ -231,10 +317,15 @@ class HistoryMatchConfig:
             inflation=d.get("inflation", 2.0),
             inflation_decay=d.get("inflation_decay", 1.0),
             assimilate=d.get("assimilate", True),
+            assimilate_from_stage=d.get("assimilate_from_stage", 0),
+            scale_free_degenerate_filter=d.get("scale_free_degenerate_filter", False),
+            min_error_fraction_of_spread=d.get("min_error_fraction_of_spread", 0.0),
             seed=d.get("seed"),
             max_observation_times=d.get("max_observation_times"),
             observation_error=d.get("observation_error", 0.05),
             localization_radius=d.get("localization_radius"),
+            resimulate_between_steps=d.get("resimulate_between_steps", False),
+            reassimilate_from_prior=d.get("reassimilate_from_prior", False),
         )
 
     def to_dict(self) -> dict:
@@ -254,6 +345,7 @@ class HistoryMatchConfig:
             "max_observation_times": self.max_observation_times,
             "observation_error": self.observation_error,
             "localization_radius": self.localization_radius,
+            "resimulate_between_steps": self.resimulate_between_steps,
         }
 
 
@@ -382,6 +474,40 @@ class CLRMConfig:
     stages: list[CLRMStageConfig]
     updated_parameters: list[str]
     output_dir: str = "simulations/clrm"
+    tied_parameters: dict[str, list] = field(default_factory=dict)
+
+    cvar_sigma_bar: float = 0.0
+    """Assimilation jump cap ``sigma_bar`` for Theorem 28's CVaR margin
+    schedule. ``0.0`` (default) disables the margin entirely.
+
+    When set, each stage's constraints are tightened by
+    ``gamma_p = (L_c/eps)(P-p)*sigma_bar`` -- the total ensemble movement
+    still to come, pre-paid as margin today, so that a future assimilation
+    step cannot move the CVaR of a constraint far enough to empty the
+    feasible set. Only meaningful for constraints using
+    ``robustness: {"type": "cvar"}``; a VaR/percentile constraint is not
+    Lipschitz in the measure and the schedule certifies nothing for it.
+
+    **This is a cap the estimator is assumed to respect, not one it is
+    forced to.** Damping the update to enforce it is not implemented, so the
+    per-stage displacement actually observed is recorded as
+    ``StageDiagnostics.assimilation_displacement``; if it exceeds
+    ``cvar_sigma_bar`` the guarantee is void for that stage and the margin
+    was simply too small."""
+    """Parameters that are a fixed multiplicative transform of an
+    already-``updated_parameters``-updated one, rather than independently
+    sampled/assimilated -- e.g. ``{"$PERMYARR": ["$PERMXARR", 1.0],
+    "$PERMZARR": ["$PERMXARR", 0.22]}`` ties PERMY exactly to PERMX and
+    PERMZ to 0.22x it, so ES-MDA (and its already-scarce
+    observations-per-member budget, see ``docs/CLRM_STUDY.md``) only ever
+    has to correct one truly uncertain field instead of three independent
+    ones. ``tied_parameters[name] = [source_name, factor]``: after every
+    stage, ``name``'s posterior is derived from ``source_name``'s
+    just-computed posterior as ``factor * source_name`` in physical space
+    (``petlab.clrm._with_tied_parameters``), not assimilated on its own.
+    ``{}`` (default) ties nothing -- every parameter in
+    ``updated_parameters`` is independently assimilated, the original
+    behavior."""
 
     @classmethod
     def from_dict(cls, d: dict) -> "CLRMConfig":
@@ -404,6 +530,8 @@ class CLRMConfig:
             stages=stages,
             updated_parameters=list(updated_parameters),
             output_dir=d.get("output_dir", "simulations/clrm"),
+            tied_parameters=dict(d.get("tied_parameters", {})),
+            cvar_sigma_bar=d.get("cvar_sigma_bar", 0.0),
         )
 
     @classmethod

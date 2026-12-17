@@ -1,0 +1,5920 @@
+{
+  "mode": "noassim",
+  "arm": "unconstrained",
+  "config": {
+    "n_ensemble": 100,
+    "prior_width": 1.0,
+    "obs_rel_error": 0.05,
+    "obs_abs_floor": 1.0,
+    "n_starts": 4
+  },
+  "n_truths": 100,
+  "npv_mean": 123300.0352713318,
+  "npv_sd": 12711.11779657404,
+  "npv_p10": 106788.36878828213,
+  "npv_p90": 142979.59042226945,
+  "n_stages_infeasible": 0,
+  "n_stages_total": 400,
+  "runs": [
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10088,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.06267224112645,
+        22.248530863102985,
+        10.0,
+        10.0,
+        10.0,
+        32.12386861748408,
+        69.41418845861057
+      ],
+      "npv": 130193.00684804004,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122324.73284728956,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122324.73284728956,
+          "feasible": true,
+          "termination": "ABNORMAL: ",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122456.00215771023,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122457.22898834174,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10225,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.25079903703042,
+        22.221023336345485,
+        10.0,
+        10.0,
+        10.0,
+        18.25247513746777,
+        69.71151230878165
+      ],
+      "npv": 129445.72589680739,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123200.69769984364,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123200.69769984364,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123200.69769984364,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123206.36558687738,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10362,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.406216231314886,
+        21.843829004861433,
+        10.0,
+        10.0,
+        10.0,
+        21.467415143181462,
+        68.40887717220254
+      ],
+      "npv": 130592.75568470432,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120163.22765722078,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 120163.22765874473,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 120163.22765874473,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 120173.1020205628,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10499,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.63002385430069,
+        22.232210545774823,
+        10.0,
+        10.0,
+        10.0,
+        44.511012186323015,
+        69.53293229797308
+      ],
+      "npv": 101252.68308074496,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121789.6855783681,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121789.68558160044,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121844.34679127125,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121885.84288435402,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10636,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.86510733160506,
+        22.654442262062304,
+        10.0,
+        10.0,
+        10.0,
+        36.88201972382824,
+        69.48051571786873
+      ],
+      "npv": 123321.69504314882,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123193.34957846715,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123193.34957846718,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123193.34957846718,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123339.10319106888,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10773,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.97143679161555,
+        23.722731453928166,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.80069136558241
+      ],
+      "npv": 117644.7058907332,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123432.13103436411,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123432.13103863478,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123648.79848947463,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123781.31099032366,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 10910,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.90850729542692,
+        22.439828042984548,
+        10.0,
+        10.0,
+        10.0,
+        31.455392368191006,
+        69.04205526174326
+      ],
+      "npv": 131636.91588897706,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123331.36684295755,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123392.07827620763,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123408.46703087814,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123439.80013337125,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11047,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.561135952370925,
+        21.350143849658437,
+        10.0,
+        10.0,
+        10.0,
+        44.53852295708717,
+        68.9914052635236
+      ],
+      "npv": 136890.6969130707,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121345.6235881108,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121345.62358822422,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121345.62358822422,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121444.39908511349,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11184,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.73346004418021,
+        21.62703809015183,
+        10.0,
+        10.0,
+        10.0,
+        10.767726774277326,
+        68.655654629567
+      ],
+      "npv": 99604.70310927648,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122174.77943150101,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122763.65823874516,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122787.89735146545,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122788.62003184555,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11321,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.28717427030029,
+        23.20031321820117,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.28486344193543
+      ],
+      "npv": 112595.86937614795,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123938.07326067703,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123938.07327475213,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123938.07327475213,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123938.07327475213,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11458,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.198859923104536,
+        22.335817267483836,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.66955760355714
+      ],
+      "npv": 112086.06785944465,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124660.11315582482,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125201.59503783527,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125201.59503783527,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125201.59503783527,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11595,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.34711280844601,
+        22.839366292993557,
+        10.0,
+        10.0,
+        10.0,
+        18.956480713927355,
+        69.58407698295977
+      ],
+      "npv": 122937.57636426036,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123972.74291147538,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124160.50170441544,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124160.50170441544,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124160.50170441544,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11732,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.11645651232674,
+        23.067484820436952,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.45906444635868
+      ],
+      "npv": 100274.31905924558,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124985.35937448623,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124985.35937513551,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124985.35937513551,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124985.35937513551,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 11869,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.450544521858035,
+        22.32498333457453,
+        10.0,
+        10.0,
+        10.0,
+        39.05842289556218,
+        68.25022455435821
+      ],
+      "npv": 119491.0017528712,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122005.37692970461,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122155.32822505965,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122155.32822505965,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122155.32822505965,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12006,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.62161481008375,
+        21.538748110471367,
+        10.0,
+        10.0,
+        10.0,
+        27.56170953046805,
+        69.35618910918424
+      ],
+      "npv": 115801.49069128025,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122845.36607200738,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122845.36607204756,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122845.36607204756,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122862.7702875242,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12143,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.543167002390554,
+        22.21436171164357,
+        10.0,
+        10.0,
+        10.0,
+        17.64957657979808,
+        69.74471505227413
+      ],
+      "npv": 110701.63813740511,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124305.43489670398,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124329.35323736204,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124382.2688442692,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124382.2688442692,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12280,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.88560667526702,
+        22.01716599760846,
+        10.0,
+        10.0,
+        10.0,
+        48.18544651024837,
+        68.98766511754955
+      ],
+      "npv": 124375.22518980011,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122454.55860486628,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122470.3831967359,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122470.3831967359,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122493.92360284514,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12417,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.24122044785367,
+        22.841952752207728,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.85425462873573
+      ],
+      "npv": 124160.96537885991,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123376.79144530179,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123551.42469895679,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123636.67209029304,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123679.76078202232,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12554,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.56744521004265,
+        21.76282057834454,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.18895889780933
+      ],
+      "npv": 131750.3701361965,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121641.20212184609,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122113.48789001847,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122339.1066268649,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122347.25984899023,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12691,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.38826523483193,
+        22.791642018654944,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.53851565803764
+      ],
+      "npv": 143314.10441930458,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123202.0834222949,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123437.94111109652,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123455.36907887386,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123455.36907887386,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12828,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.29070193480306,
+        22.12946653777925,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.24831978184694
+      ],
+      "npv": 127723.64859483842,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121746.20461564604,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121746.20461564604,
+          "feasible": true,
+          "termination": "ABNORMAL: ",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121749.07715929125,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121750.71929443665,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 12965,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.96680620731892,
+        22.67926966413533,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.17056277859672
+      ],
+      "npv": 143606.29877797395,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123535.43329803206,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123551.06638283766,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123769.00252775256,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123832.23503006848,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13102,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.8570272214329,
+        22.276246179895978,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.18241962032205
+      ],
+      "npv": 114129.52811550973,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120353.59375436426,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121328.05289314753,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121328.05289314753,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121372.10385364346,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13239,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.123928060344824,
+        21.8240196202418,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.29879628061039
+      ],
+      "npv": 116969.75551545629,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120780.10760931975,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121250.2830581021,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121250.2830581021,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121250.2830581021,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13376,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.93880940636059,
+        22.455862026751895,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.7263566417737
+      ],
+      "npv": 134165.29702569664,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124253.54670343181,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124281.40237285012,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124281.40237285012,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124302.27170294173,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13513,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.754701328664765,
+        21.899434730346247,
+        10.0,
+        10.0,
+        10.0,
+        32.63639975249306,
+        68.64579960665775
+      ],
+      "npv": 118372.36467211177,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122653.44998731172,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122653.44998731172,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122713.39288276939,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122713.39288276939,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13650,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.49019398817486,
+        21.561681438590643,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.98307527758487
+      ],
+      "npv": 106119.59627460393,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121522.7696888124,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121673.20819783192,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122053.20154491885,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122228.94454000877,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13787,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.25099879362083,
+        23.145252950239698,
+        10.0,
+        10.0,
+        10.0,
+        18.766241306819794,
+        69.37982251537235
+      ],
+      "npv": 114245.58113524444,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122408.6398409063,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122409.91873008868,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122409.91873008868,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122409.91873008868,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 13924,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.91101854847099,
+        23.400335319237875,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.3558208512326
+      ],
+      "npv": 114854.36699891173,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124511.8246736351,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124746.85585088571,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124746.85585088571,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124746.85585088571,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14061,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.43097388313938,
+        22.481718308829432,
+        10.0,
+        10.0,
+        10.0,
+        33.42516261991027,
+        68.32904397677885
+      ],
+      "npv": 117880.00475064831,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120376.3262764703,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121230.64603720294,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121342.44553910854,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121342.44553910854,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14198,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.252928172473894,
+        22.46324419010559,
+        10.0,
+        10.0,
+        10.0,
+        13.282294314506814,
+        69.40408737035844
+      ],
+      "npv": 106427.33677658778,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121667.58395655568,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121667.58395657601,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121667.58395657601,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121667.58395657601,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14335,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.216848197898464,
+        21.22304603166516,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.10714286925092
+      ],
+      "npv": 119605.53586438583,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121490.01667263526,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121696.28286182942,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121863.2696079623,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121863.5020588704,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14472,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.15575298107671,
+        22.708562942430117,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.68211197866475
+      ],
+      "npv": 125095.34496125915,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124957.78117405249,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124957.78117408277,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124957.78117408277,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124958.47652250776,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14609,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.30114584603023,
+        21.82598789177775,
+        10.0,
+        10.0,
+        10.0,
+        28.601460587415566,
+        69.42555171027642
+      ],
+      "npv": 137038.22762390703,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121158.55575935432,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121158.55576021528,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121158.55576021528,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121158.55576021528,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14746,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.04339023839408,
+        22.439866183900165,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.06671688258368
+      ],
+      "npv": 126649.10463335873,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123072.86119156852,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123084.6256532544,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123242.52665052745,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123253.86058151045,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 14883,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.27256919685788,
+        21.781627915947464,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.85425462874713
+      ],
+      "npv": 133733.69092631948,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120777.81748474136,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122084.98119424604,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122084.98119424604,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122155.5705447346,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15020,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.223716200156304,
+        22.78822679625971,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.89765214246803
+      ],
+      "npv": 125657.53746030095,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122905.7894794843,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122905.7894798058,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122905.7894798058,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122911.06763513196,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15157,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.52677683143295,
+        23.480288107859085,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.46229340271486
+      ],
+      "npv": 127181.97686195979,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123654.00940032628,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123654.00940833079,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123770.30452086442,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123770.48705844823,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15294,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.984930908934125,
+        22.887397911797613,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.40189700701303
+      ],
+      "npv": 116209.43558575226,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123736.55612821273,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123790.38634969053,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123790.38634969053,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123822.10689416253,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15431,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.44610328690561,
+        21.763967557510746,
+        10.0,
+        10.0,
+        10.0,
+        14.818283573062079,
+        69.0846415993202
+      ],
+      "npv": 144516.19508146975,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121373.06196646584,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121839.90384594303,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121839.90384594303,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121844.02307162079,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15568,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.86308750881102,
+        22.529518835974283,
+        10.0,
+        10.0,
+        10.0,
+        42.676722680102735,
+        69.63877643581677
+      ],
+      "npv": 109009.38320265294,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121226.21709852219,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121593.5758006658,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121593.5758006658,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121759.75032566182,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15705,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.69100703981432,
+        22.46201853091177,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.81038997808704
+      ],
+      "npv": 143466.0783271471,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121006.58743090327,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122178.48148851303,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122178.48148851303,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122208.6265863657,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15842,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.08443895339975,
+        21.74063193683175,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.0163835039643
+      ],
+      "npv": 142970.7921567709,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122059.68142135142,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122083.47684524774,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122083.47684524774,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122083.47684524774,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 15979,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.32494901646882,
+        22.9192403620799,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.15695336859534
+      ],
+      "npv": 135217.17232250297,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 125207.51187531662,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125207.51187591269,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125213.02643954323,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125241.9421093035,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16116,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.52393539291649,
+        21.5155406230513,
+        10.0,
+        10.0,
+        10.0,
+        41.08462039420715,
+        69.61208418431389
+      ],
+      "npv": 127465.811260012,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123944.18769770129,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124390.11533323237,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124391.13883836858,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124491.81296683032,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16253,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.62079491121033,
+        22.17342376545033,
+        10.0,
+        10.0,
+        10.0,
+        16.49284384630456,
+        69.43511708897321
+      ],
+      "npv": 113570.5465744365,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121909.45749409379,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122014.36590198228,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122015.38767361989,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122015.38767361989,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16390,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.572330930366206,
+        22.808012370418723,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.21065659219295
+      ],
+      "npv": 122584.82023801617,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 125338.94866871453,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125338.94866871453,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125338.94866871453,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125353.32339981968,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16527,
+      "applied_controls": [
+        50.0,
+        50.0,
+        35.946628432785744,
+        21.062037458456732,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.29539679771965
+      ],
+      "npv": 143058.77481175633,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122826.7979391296,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122832.8527668946,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122832.8527668946,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122832.8527668946,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16664,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.78224099767119,
+        22.604613067552418,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        69.8478528282607
+      ],
+      "npv": 139791.83437788178,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123735.84733660707,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124819.31541262439,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124819.31541262439,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124822.11083345088,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16801,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.71657132107819,
+        21.3783596943684,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.07804195403206
+      ],
+      "npv": 146464.2832974988,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121911.7536085883,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121911.75360887345,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121918.62681090711,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121924.3045699084,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 16938,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.71927456704863,
+        22.378678967450828,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.08426901362495
+      ],
+      "npv": 120884.38272364241,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123305.69468577001,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123392.38407147727,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123392.38407147727,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123392.38407147727,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17075,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.48519817460535,
+        22.489436144487286,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.76605769911792
+      ],
+      "npv": 114134.92770740557,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122719.30647912946,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122719.30648273608,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122852.95701389722,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122915.83499268821,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17212,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.46145056597196,
+        21.904021947310493,
+        10.0,
+        10.0,
+        10.0,
+        10.115522628689373,
+        69.82766290358629
+      ],
+      "npv": 116031.1742572666,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122687.88641219512,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123906.7653759195,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123906.7653759195,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123906.7653759195,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17349,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.59528540378527,
+        22.670318571878706,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.74458481372761
+      ],
+      "npv": 124742.90252794877,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123719.66830900256,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124173.44496164542,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124173.44496164542,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124173.44496164542,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17486,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.97360093491455,
+        23.972855441888385,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.34785911061323
+      ],
+      "npv": 112047.36448646069,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123484.08278791427,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123487.90248879485,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123487.90248879485,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123515.52860884364,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17623,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.679827999905,
+        22.91602233884625,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.9837239022239
+      ],
+      "npv": 115835.61158971881,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124923.47074677522,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125055.80613688471,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125110.99444038868,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125124.76855221852,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17760,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.062689148177014,
+        22.78041478262911,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.39169480074816
+      ],
+      "npv": 129491.30596004883,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122649.31211776198,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123151.19005754302,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123151.19005754302,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123181.92747229114,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 17897,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.07641823032317,
+        23.01374270153615,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.28029630442056
+      ],
+      "npv": 130611.26031879446,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122957.69613952356,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122959.46733216716,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122983.2362622979,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123059.79932234217,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18034,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.49560023365892,
+        22.447442428827046,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.14863208683906
+      ],
+      "npv": 104751.89065783404,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122459.02198763624,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123292.33486126397,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123292.33486126397,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123325.87128479904,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18171,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.55129393301852,
+        22.482038265586887,
+        10.0,
+        10.0,
+        10.0,
+        30.621303075425974,
+        69.30215190145363
+      ],
+      "npv": 100753.89822746307,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122237.65705732223,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122383.25266005706,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122383.25266005706,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122385.7190591506,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18308,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.11612190971813,
+        21.947578962770393,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.18406445287678
+      ],
+      "npv": 118868.19444677647,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121181.16999521165,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122980.12650965592,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123080.00614089827,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123080.00614089827,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18445,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.10003623727744,
+        22.528514669555367,
+        10.0,
+        10.0,
+        10.0,
+        10.33915701039614,
+        69.64926248424096
+      ],
+      "npv": 112346.77439702507,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123575.71033411258,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123631.80010494984,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123644.4957106395,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123686.19596244268,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18582,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.64303238600798,
+        21.86519637148537,
+        10.0,
+        10.0,
+        10.0,
+        35.94986789455194,
+        68.70053210085186
+      ],
+      "npv": 140166.53832048722,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122557.87644459773,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122612.10170291847,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122612.10170291847,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122612.10170291847,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18719,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.06487766229744,
+        21.678362910020333,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.44976087683301
+      ],
+      "npv": 115705.30245935977,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121174.9496711287,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122210.87153919092,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122210.87153919092,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122210.87153919092,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18856,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.57844203928704,
+        22.904333654385788,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        69.47928758269285
+      ],
+      "npv": 136679.08292200696,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124714.78220623067,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125487.24403872146,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125487.24403872146,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125494.7447367967,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 18993,
+      "applied_controls": [
+        50.0,
+        50.0,
+        41.10890106741973,
+        23.88647388487308,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.94337798054079
+      ],
+      "npv": 117415.82664988171,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123126.97186772859,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124140.70888585728,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124338.56906752674,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124349.22932429233,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19130,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.0470562076503,
+        23.620265158164944,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.86145598018383
+      ],
+      "npv": 141624.36596730692,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124099.89213940939,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125263.33073053817,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125263.33073053817,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125287.45719122315,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19267,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.042204092768515,
+        22.63311028712662,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.67188689468647
+      ],
+      "npv": 123688.40064022092,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123518.80213089581,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123518.80213090191,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123518.80213090191,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123518.80213090191,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19404,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.11064551460723,
+        21.729535485724423,
+        10.0,
+        10.0,
+        10.0,
+        47.921623460981664,
+        68.92404243841277
+      ],
+      "npv": 139606.28390334852,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122143.47077611415,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122221.70247657344,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122221.70247657344,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122247.9719831561,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19541,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.79624893946048,
+        22.180925370802232,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.38658180929465
+      ],
+      "npv": 106141.33731413682,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123420.06291813777,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123542.17036807469,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123542.17036807469,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123542.17036807469,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19678,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.0186278223792,
+        22.56939518757921,
+        10.0,
+        10.0,
+        10.0,
+        27.479421710955666,
+        66.99066343685332
+      ],
+      "npv": 130751.28974600627,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122508.96147341047,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122508.96147537719,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122508.96147537719,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122508.96147537719,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19815,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.625262831912686,
+        23.166472423947074,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.18091638756869
+      ],
+      "npv": 129950.41163727392,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123882.48229493268,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123882.48229853305,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123882.48229853305,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123882.48229853305,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 19952,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.07963613016258,
+        22.173996052672138,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.76721572983212
+      ],
+      "npv": 141977.40710325935,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121437.97556321017,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121437.97556321017,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121437.97556321017,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121437.97556321017,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20089,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.18625870484976,
+        21.558800909107774,
+        10.0,
+        10.0,
+        10.0,
+        19.012423401882018,
+        69.47442405252795
+      ],
+      "npv": 121505.52784389656,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120090.75544814901,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 120368.23541467353,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 120368.23541467353,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 120368.23541467353,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20226,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.95826934387617,
+        22.12531073512164,
+        10.0,
+        10.0,
+        10.0,
+        31.486505184676833,
+        69.39856118863398
+      ],
+      "npv": 145330.1711597639,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123178.1201840091,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123178.12018400914,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123180.13661335541,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123180.13661335541,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20363,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.324081434811866,
+        21.480040166527022,
+        10.0,
+        10.0,
+        10.0,
+        48.08436847320005,
+        69.2647713664486
+      ],
+      "npv": 106828.48345624816,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121520.57154031728,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121824.38369893235,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121824.38369893235,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121824.38369893235,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20500,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.04833256513006,
+        23.047678392639224,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.5809385951782
+      ],
+      "npv": 108167.60073924671,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123548.34856551127,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123548.34856636148,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123548.34856636148,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123548.34856636148,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20637,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.58557767826739,
+        22.24005146648504,
+        10.0,
+        10.0,
+        10.0,
+        23.843523334919436,
+        68.77008740817985
+      ],
+      "npv": 141736.05912962125,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124502.9200705453,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124617.82861604381,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124617.82861604381,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124617.82861604381,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20774,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.968147285215316,
+        22.428832229047334,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.23704148964428
+      ],
+      "npv": 110129.33687550717,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123654.13515825359,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123654.13515934648,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123654.13515934648,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123743.286157302,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 20911,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.90238635511859,
+        22.61968492919267,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.07062644790467
+      ],
+      "npv": 145231.587208271,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 124200.77787544034,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124557.88030829107,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124557.88030829107,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124575.1068610283,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21048,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.02633787552411,
+        21.693055426717976,
+        10.0,
+        10.0,
+        10.0,
+        24.42014702722592,
+        69.40962664273911
+      ],
+      "npv": 121091.73813109443,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122256.59983651835,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123070.59956867725,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123280.64879103577,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123280.64879103577,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21185,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.22790745221781,
+        22.513046669658536,
+        10.0,
+        10.0,
+        10.0,
+        42.55335777339264,
+        68.69037982363965
+      ],
+      "npv": 104920.43338053818,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122518.64198824897,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122518.64198869374,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122518.64198869374,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122518.64198869374,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21322,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.62538391135546,
+        22.393837498776865,
+        10.0,
+        10.0,
+        10.0,
+        38.85828300507245,
+        68.37242924751632
+      ],
+      "npv": 121315.23081303258,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122402.18480210219,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122589.13009182038,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122610.02977605582,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122610.02977605582,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21459,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.80842979069281,
+        23.080117071992223,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.21419150391804
+      ],
+      "npv": 110711.55336810432,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123494.63995660767,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123706.27996524177,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123715.63546407994,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123719.38535332079,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21596,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.926993270998395,
+        22.45590144420693,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        69.69018050598108
+      ],
+      "npv": 105719.08308379512,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122018.23676609383,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122018.23676609383,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122018.23676609383,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122038.40778383473,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21733,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.5017299237561,
+        22.92447600317421,
+        10.0,
+        10.0,
+        10.0,
+        47.221578439556446,
+        69.62941589664811
+      ],
+      "npv": 132684.79826829123,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121436.9832500999,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121624.108101907,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121624.108101907,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121624.108101907,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 21870,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.11320380974344,
+        22.433544735570162,
+        10.0,
+        10.0,
+        10.0,
+        45.838100866804425,
+        68.38444959640455
+      ],
+      "npv": 124039.31601943688,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122231.76208003392,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122244.01609024029,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122244.01609024029,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122313.8299391774,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22007,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.63211736793971,
+        21.532643419737262,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.46883550220174
+      ],
+      "npv": 146008.40687916605,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120698.04554340731,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121300.14393085036,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121743.89093833196,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121743.89093833196,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22144,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.93372243880802,
+        23.040539337011104,
+        10.0,
+        10.0,
+        10.0,
+        34.119663697846335,
+        69.61948641303218
+      ],
+      "npv": 115234.55996651802,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123893.71338313658,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123954.39753430283,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123954.39753430283,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123954.39753430283,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22281,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.6311928511989,
+        22.93973841156723,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.89765214244167
+      ],
+      "npv": 138635.57231069214,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122795.76809514753,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122812.76929553611,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122900.15573009527,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122924.53015592626,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22418,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.03954170588217,
+        20.7076000391258,
+        10.0,
+        10.0,
+        10.0,
+        31.354289264659712,
+        69.63390142064105
+      ],
+      "npv": 108139.47541319704,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121661.81855339553,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122331.45781318765,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122331.45781318765,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122331.45781318765,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22555,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.31491410187161,
+        22.8181427757858,
+        10.0,
+        10.0,
+        10.0,
+        15.941146688953127,
+        69.98496015415026
+      ],
+      "npv": 128935.299135036,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121478.81197196778,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122425.88445879616,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122472.18747545482,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122496.43054986624,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22692,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.74452668853953,
+        23.225791303667382,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.74591476581563
+      ],
+      "npv": 124874.9015488706,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123450.95091504126,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124618.36950617802,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124619.0086263952,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124619.0086263952,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22829,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.01874230841425,
+        22.365311697099184,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.87792646846775
+      ],
+      "npv": 113515.88990534548,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122717.75026300664,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122921.5518512644,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122921.5518512644,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122922.6884623824,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 22966,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.897746386589304,
+        22.0585639539445,
+        10.0,
+        10.0,
+        10.0,
+        27.856920533052318,
+        68.90074983721888
+      ],
+      "npv": 125429.63699626316,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122043.12257942645,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122591.21187193686,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122631.07214609266,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122631.07214609266,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 23103,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.865493265338166,
+        21.91463322481462,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.4834788691103
+      ],
+      "npv": 145488.44208832874,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 123685.34465299502,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123685.34465309107,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123685.34465309107,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123685.34465309107,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 23240,
+      "applied_controls": [
+        48.375807831714155,
+        50.0,
+        37.540491133336786,
+        21.47170965129036,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.78047828690086
+      ],
+      "npv": 118937.25472352818,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122115.06394807906,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123005.27996404096,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123005.27996404096,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123005.27996404096,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 23377,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.25812032040373,
+        22.2001198958526,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.842465639371
+      ],
+      "npv": 109890.01648408291,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 125410.01858563564,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125416.90589774604,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125416.90589774604,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125438.07795719596,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 23514,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.18322763638232,
+        22.050230737672486,
+        10.0,
+        10.0,
+        10.0,
+        43.015036450223526,
+        68.69371135680137
+      ],
+      "npv": 107035.94523243864,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121884.48507661719,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122900.83295453998,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122900.83295453998,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122900.83295453998,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "noassim",
+      "arm": "unconstrained",
+      "seed": 23651,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.31158900368194,
+        22.01838318819628,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.84626493294249
+      ],
+      "npv": 112409.43208390329,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121386.65916884024,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121983.45780492839,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121983.45780492839,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122033.76527516759,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": [],
+          "lipschitz": [],
+          "realised_violation": []
+        }
+      ]
+    }
+  ]
+}

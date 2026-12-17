@@ -1,0 +1,8320 @@
+{
+  "mode": "closed",
+  "arm": "capped",
+  "config": {
+    "n_ensemble": 100,
+    "prior_width": 1.0,
+    "obs_rel_error": 0.05,
+    "obs_abs_floor": 1.0,
+    "n_starts": 4
+  },
+  "n_truths": 100,
+  "npv_mean": 122392.88549140113,
+  "npv_sd": 12793.465422666906,
+  "npv_p10": 105562.47314425619,
+  "npv_p90": 142243.59474774767,
+  "n_stages_infeasible": 0,
+  "n_stages_total": 400,
+  "runs": [
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10036,
+      "applied_controls": [
+        49.99999999999957,
+        49.99999999999719,
+        43.78604077889901,
+        26.097683504186175,
+        14.457625243837487,
+        10.000000000000131,
+        10.000000000000147,
+        50.0,
+        64.0
+      ],
+      "npv": 130061.56432591872,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119120.48713727714,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 131782.0737378964,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 133477.52305557585,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 133341.5247283233,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10173,
+      "applied_controls": [
+        49.99999999999986,
+        49.99999999999966,
+        41.74006323937479,
+        24.883182787239758,
+        11.97020691523132,
+        10.0,
+        30.0,
+        30.0,
+        56.61960561895995
+      ],
+      "npv": 127667.30133697159,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118432.87534575192,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 128858.59438552859,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 129921.9244547098,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 130451.77466721146,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10310,
+      "applied_controls": [
+        49.99999999999989,
+        49.99999999999906,
+        41.4609486424889,
+        24.678196550325467,
+        11.510574150682281,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 129438.88483331905,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119371.41178598836,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 129430.1275686221,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 126304.6964124219,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125853.87153754156,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10447,
+      "applied_controls": [
+        49.99999999999997,
+        49.9999999999998,
+        17.943382255164135,
+        11.675207132842097,
+        10.095581074780764,
+        12.911062237003677,
+        30.0,
+        30.0,
+        40.0
+      ],
+      "npv": 100432.36866198109,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120157.04957557941,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.015418222837621648
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 95072.17732000326,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 104199.20603526397,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 103838.12438142093,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10584,
+      "applied_controls": [
+        49.99999999999993,
+        49.99999999999969,
+        39.91762359675606,
+        22.58110328208165,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        57.54636490095365
+      ],
+      "npv": 122048.76931665826,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120238.21270635392,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111600.32122618846,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 117650.26182624919,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 117241.12387576737,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10721,
+      "applied_controls": [
+        49.99999999999981,
+        49.999999999999076,
+        38.53782306944018,
+        22.675105112076483,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        51.31929589614031
+      ],
+      "npv": 117327.72444215273,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118282.96295818003,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123919.78678169496,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122098.02914768971,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 120895.74351760338,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10858,
+      "applied_controls": [
+        50.0,
+        49.99999999999999,
+        41.08949613412803,
+        22.963481181069323,
+        10.000000000000007,
+        10.000000000000016,
+        30.0,
+        30.0,
+        53.56061128223297
+      ],
+      "npv": 130603.4234630433,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119372.93303106379,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 118341.30830773935,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 115944.69401383342,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 115559.53654932052,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 10995,
+      "applied_controls": [
+        49.99999999999948,
+        49.99999999999649,
+        40.44778888009737,
+        24.077521946797397,
+        11.231945296557077,
+        10.000000000000172,
+        10.000000000000293,
+        13.861805359075824,
+        65.17859672910099
+      ],
+      "npv": 136589.0419041671,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118938.46327905981,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 130267.4144435545,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 134718.38258538672,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 134849.9638905063,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11132,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.706153972604774,
+        17.55660166324923,
+        10.000000000000002,
+        30.0,
+        30.0,
+        30.0,
+        40.0
+      ],
+      "npv": 98764.74448334282,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118708.82091763211,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 92078.24731532624,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 91259.87477166191,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 92519.70655719665,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11269,
+      "applied_controls": [
+        49.99999999999978,
+        49.999999999998934,
+        36.02689935293999,
+        18.028978783821792,
+        10.000000000000323,
+        10.000000000000469,
+        30.0,
+        30.0,
+        58.18573813429277
+      ],
+      "npv": 111926.22462460425,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118801.70082714816,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 100293.7083119696,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 105382.16056764357,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 106149.92795162411,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11406,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.25100785964593,
+        23.070097558189335,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        51.680992403785694
+      ],
+      "npv": 111209.29989452938,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120302.80222829625,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121283.77158997075,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 117884.36184826063,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 117739.92947871056,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11543,
+      "applied_controls": [
+        49.999999999999325,
+        49.99999999999613,
+        40.75333519040348,
+        23.80184606369322,
+        10.0,
+        10.000000000000039,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 122085.37230535733,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120034.57986187507,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125425.40035552334,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123615.46626694618,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123110.08134518363,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11680,
+      "applied_controls": [
+        49.99999999999968,
+        49.99999999999815,
+        34.956740645365684,
+        16.88149175314292,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 99375.75776404374,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118044.14295795746,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 98567.58038600346,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 102616.9796315931,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 103292.38387640275,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11817,
+      "applied_controls": [
+        50.0,
+        49.99999999999999,
+        36.93230071950345,
+        20.667945581387496,
+        10.000000000005898,
+        10.000000000000249,
+        30.0,
+        30.0,
+        55.52360699416509
+      ],
+      "npv": 118626.57183159357,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121709.35181789883,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 117891.01803809284,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 117926.58437158588,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 117296.98034481631,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 11954,
+      "applied_controls": [
+        49.99999999999998,
+        49.999999999999915,
+        38.798907066119035,
+        20.982935889095735,
+        10.000000000000014,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 114384.303631751,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121923.2958506863,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 114887.3497222825,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 116668.7159078771,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 116326.21932453327,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12091,
+      "applied_controls": [
+        49.99999999999977,
+        49.99999999999868,
+        38.40965358400475,
+        19.561287642486878,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        53.526635203824384
+      ],
+      "npv": 110283.35112582604,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119015.29929176951,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 102739.08621660688,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 105659.98542054344,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 105337.149548492,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12228,
+      "applied_controls": [
+        49.99999999999981,
+        49.99999999999908,
+        38.44769929452014,
+        21.710106141914636,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 122582.01536058822,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 117642.07691511333,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115243.75558124756,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 121522.5002497583,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 120964.45568260712,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12365,
+      "applied_controls": [
+        49.999999999999524,
+        49.99999999999668,
+        40.08673923680987,
+        23.528581350345185,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 122589.71823944461,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119308.62432440821,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123215.92232175336,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125458.1996294075,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125181.45587212617,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12502,
+      "applied_controls": [
+        49.99999999999984,
+        49.999999999999446,
+        40.190802956154414,
+        24.817782932326992,
+        11.977899688480255,
+        10.0,
+        30.0,
+        30.0,
+        58.24360256865445
+      ],
+      "npv": 130361.99558352983,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119227.55066769225,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 132375.57949961824,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 132880.24712226924,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 132886.46146472218,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12639,
+      "applied_controls": [
+        49.99999999999953,
+        49.9999999999975,
+        40.566506136569664,
+        25.99815632969231,
+        15.823367626370295,
+        10.000000000000005,
+        10.0,
+        28.540913403229208,
+        66.37241628558893
+      ],
+      "npv": 143004.242102074,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119825.53319898121,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 140532.12203470274,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 141669.7021362398,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 142968.48502568057,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12776,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.629797894777596,
+        23.87425011137229,
+        10.83780326028986,
+        10.000000000000044,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 126002.0697264541,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119102.43099346902,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 126613.09688995958,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 127578.48068148189,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 128266.347017599,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 12913,
+      "applied_controls": [
+        49.99999999999941,
+        49.99999999999598,
+        45.209727125546166,
+        28.16413404745063,
+        14.14283893509187,
+        10.0,
+        10.0,
+        27.747150288620567,
+        65.98912617781376
+      ],
+      "npv": 143044.07936250055,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120374.86361403631,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 139571.18581767092,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 139290.12042070203,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 139135.86956626968,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13050,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.997722558770356,
+        20.607410010379784,
+        10.0,
+        10.000000000000071,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 113530.26851781031,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119055.14933859812,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115378.77536416132,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 118319.64563229319,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 118328.32799506806,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13187,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.07427777994522,
+        21.60367267659833,
+        10.000000000000004,
+        10.000000000000018,
+        30.0,
+        30.0,
+        50.99560160122728
+      ],
+      "npv": 116776.57828662115,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119950.8275781155,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 112146.36037594364,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 107807.44151406927,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 106981.25933793261,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13324,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999968,
+        42.630792862865306,
+        26.801334266076523,
+        13.739566096450181,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 132996.42220856942,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119426.8625900223,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 136500.11740831827,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 130641.24746604751,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 130469.142887613,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13461,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.83301262744932,
+        20.64181938315776,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        51.473742343601295
+      ],
+      "npv": 117531.7697160816,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119876.76938195646,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 110948.44318214573,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 112110.98039454168,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 111549.96658022514,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13598,
+      "applied_controls": [
+        49.9999999999999,
+        49.999999999999616,
+        38.55896518418299,
+        21.293276953171535,
+        10.0,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 105850.33606591026,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119439.61637479896,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 114556.84183252841,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 111100.45824482353,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 111251.98092099065,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13735,
+      "applied_controls": [
+        49.999999999999226,
+        49.999999999996376,
+        39.20521551715357,
+        22.34327727556391,
+        10.0,
+        10.123561327396967,
+        30.0,
+        30.0,
+        48.279455996319044
+      ],
+      "npv": 111533.53736147395,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119382.04247420529,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 116944.12489290469,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 115054.5691461694,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 115297.11018970242,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 13872,
+      "applied_controls": [
+        49.999999999999496,
+        49.99999999999388,
+        39.304863487552396,
+        21.241268093283246,
+        10.000000000000002,
+        10.000000000000002,
+        30.0,
+        30.0,
+        51.797546313810294
+      ],
+      "npv": 113767.80312281703,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121572.39275157805,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 114060.76208869656,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113225.57972730561,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113557.04815955105,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14009,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.32325265770266,
+        22.852738572465892,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        50.78804114550364
+      ],
+      "npv": 116937.55013820055,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121447.7884415174,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122028.69632046534,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113903.03180536021,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113526.08727400174,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14146,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999983,
+        36.035212629279776,
+        18.00046611463434,
+        10.0,
+        17.42299586038027,
+        30.0,
+        30.0,
+        49.474167639097445
+      ],
+      "npv": 105568.60609019248,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119237.31902853218,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 103749.4635735117,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 106398.08334997857,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 105910.8362564616,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14283,
+      "applied_controls": [
+        50.0,
+        50.0,
+        30.080067069240123,
+        18.41415211563511,
+        10.0,
+        10.000000000000053,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 118770.74101389383,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121295.24351776775,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 117886.95457482805,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123919.3218221039,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123955.04099444544,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14420,
+      "applied_controls": [
+        50.0,
+        49.99999999999998,
+        41.04920425837969,
+        23.715516894998142,
+        10.060033906649208,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 123781.43926440453,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120863.6255364199,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124129.14461797704,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124804.88034098824,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124996.38777846299,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14557,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.8412186910736,
+        24.090952748716123,
+        12.096222453499548,
+        10.0,
+        10.0,
+        50.0,
+        64.0
+      ],
+      "npv": 136498.203247423,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121230.07256483997,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 130025.91925990727,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 134641.9243361635,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 134649.61887801992,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14694,
+      "applied_controls": [
+        49.99999999999989,
+        49.9999999999992,
+        39.12250709094824,
+        21.48914071419146,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 125409.66143031341,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118910.4677425029,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 113720.7717902283,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 118878.8466086863,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 118204.27970739327,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14831,
+      "applied_controls": [
+        49.999999999999815,
+        49.99999999999904,
+        42.786101341445786,
+        26.05441174180111,
+        12.232098974443003,
+        10.000000000000131,
+        30.0,
+        30.0,
+        59.06532532142981
+      ],
+      "npv": 132250.62289182388,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120772.35925982123,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 134345.01634575054,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 131718.9152589793,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 132340.67272624702,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 14968,
+      "applied_controls": [
+        49.99999999999999,
+        49.99999999999997,
+        40.73685698649062,
+        22.805010092226112,
+        10.000000000000002,
+        10.00000000000013,
+        10.000000000000144,
+        17.992260060725798,
+        66.35292583967887
+      ],
+      "npv": 125225.05966502539,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120197.94919856552,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 119927.97082587218,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 128566.83371256257,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 127808.54593711169,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15105,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.19978992628788,
+        20.719114109881296,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 125431.73832174952,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118858.77523336008,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115742.61810966366,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124263.0278802195,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124094.33714636009,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15242,
+      "applied_controls": [
+        49.9999999999997,
+        49.99999999999902,
+        37.93774412011535,
+        21.225330147387634,
+        10.0,
+        10.000000000000902,
+        30.0,
+        30.0,
+        53.21128438592834
+      ],
+      "npv": 116531.866751378,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121222.25863414875,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 116926.5823701177,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 114132.28079707587,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113878.90341826383,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15379,
+      "applied_controls": [
+        49.99999999999978,
+        49.999999999999446,
+        33.37722288041151,
+        22.385826155715097,
+        14.646234083948158,
+        10.0,
+        30.0,
+        30.0,
+        57.30786200834546
+      ],
+      "npv": 142688.76137228133,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120043.70057296286,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 130471.25535603268,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 140979.9376466811,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 140108.59494068637,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15516,
+      "applied_controls": [
+        50.0,
+        50.0,
+        34.458054505942066,
+        17.375941652730162,
+        10.000000000000036,
+        38.87661402232673,
+        30.0,
+        30.0,
+        48.756901768233305
+      ],
+      "npv": 107095.7875942409,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119305.05102423091,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 104548.80013330605,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 107215.29035975499,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 107911.45609863737,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15653,
+      "applied_controls": [
+        49.99999999999939,
+        49.99999999999837,
+        41.822544748856764,
+        25.179307407283527,
+        11.137470913935399,
+        10.000000000000123,
+        10.00000000000029,
+        50.0,
+        64.0
+      ],
+      "npv": 142997.25141754257,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118411.84843264791,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 128545.27215567278,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 130340.49802221936,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 132148.83463836825,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15790,
+      "applied_controls": [
+        49.99999999999989,
+        49.999999999998956,
+        42.7862232575498,
+        26.821612577438987,
+        15.638227934409176,
+        10.00000000000007,
+        10.000000000000155,
+        50.0,
+        64.0
+      ],
+      "npv": 142861.59047032663,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119473.29347119182,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 138483.14754140316,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 137867.57070330429,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 138542.57892896136,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 15927,
+      "applied_controls": [
+        49.99999999999958,
+        49.999999999997364,
+        41.101635128258735,
+        24.050483200224154,
+        10.155965965192607,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 133542.74271896514,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121631.37157878514,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125163.05540503883,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 126539.68858187245,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 126888.95783901912,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16064,
+      "applied_controls": [
+        49.999999999999694,
+        49.99999999999816,
+        40.95334686155323,
+        25.29188492964105,
+        11.122617572937578,
+        10.000000000000023,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 126268.91310454304,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 117560.16989042825,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 132027.19981635493,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 128879.15949217581,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 129402.96891492585,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16201,
+      "applied_controls": [
+        50.0,
+        50.0,
+        26.462286860623518,
+        14.878844222212749,
+        10.0,
+        10.000000000000023,
+        30.0,
+        30.0,
+        50.25554697910332
+      ],
+      "npv": 112715.02094450433,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121134.69449217152,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 109734.79674866483,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 111968.66054444276,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 112105.98441339578,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16338,
+      "applied_controls": [
+        49.99999999999971,
+        49.999999999998956,
+        38.609278365566304,
+        22.262458566342435,
+        10.0,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 122546.51266956743,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119064.04969856584,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 117587.15000154829,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113530.40198230935,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113513.76344496636,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16475,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.876974537246866,
+        25.094137908045653,
+        13.567735573513886,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 141959.86117642422,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118605.12787251385,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 137029.70222731895,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 135770.64061744892,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 136298.98921362695,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16612,
+      "applied_controls": [
+        49.99999999999957,
+        49.99999999999713,
+        39.94909867337764,
+        24.2548926422528,
+        14.800085885145426,
+        10.0,
+        10.0,
+        50.0,
+        64.0
+      ],
+      "npv": 139797.77086028503,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 117913.2554072332,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 131037.35256130715,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 132339.9443829137,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.006324573187423271
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 133013.77461260208,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.006324573187423271
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16749,
+      "applied_controls": [
+        50.0,
+        50.0,
+        43.9734817801944,
+        26.877623351990373,
+        14.81701606776142,
+        10.0,
+        10.0,
+        24.01725375690844,
+        65.41324477554883
+      ],
+      "npv": 146067.29064956287,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120920.96063029578,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 136354.74798287154,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 141660.6148713298,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 142072.30551952912,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 16886,
+      "applied_controls": [
+        50.0,
+        50.0,
+        34.27024466235316,
+        22.129021012787707,
+        10.797472299098748,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 118965.13153444177,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118153.91951998485,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 128025.6762063237,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125528.8840510582,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125675.84377534695,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17023,
+      "applied_controls": [
+        49.99999999999991,
+        49.99999999999936,
+        38.08779320288939,
+        20.379229237211163,
+        13.936054871845268,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 112722.97717864337,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119665.99762552422,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111940.60026475509,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 118144.29381812728,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 117150.55820310922,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17160,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999984,
+        37.42788334598043,
+        20.285504776957325,
+        10.0,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 114762.28618766544,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119834.51633382721,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 110875.70220787988,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 107801.53312965382,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 107440.81505698961,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17297,
+      "applied_controls": [
+        49.99999999999989,
+        49.999999999999346,
+        38.11267088393267,
+        21.645594904704975,
+        10.0,
+        10.000000000000002,
+        30.0,
+        30.0,
+        53.2856394082959
+      ],
+      "npv": 123792.73883785887,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120168.22565005644,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121509.38612633264,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 120031.11680627169,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 120214.70811985373,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17434,
+      "applied_controls": [
+        49.9999999999979,
+        49.9999999999944,
+        39.432723143125656,
+        21.60409666617245,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 110968.4704923253,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119505.39663116173,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111541.72587368723,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113515.1796899464,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113848.4698385307,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17571,
+      "applied_controls": [
+        49.99999999999992,
+        49.9999999999989,
+        42.05325570638028,
+        23.807037183349735,
+        10.000000000023697,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 115354.4615885402,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122724.29618136452,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 118473.1885390961,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.03550487868731078
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 112059.65398447111,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 111753.77880772421,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17708,
+      "applied_controls": [
+        49.99999999999973,
+        49.99999999999874,
+        39.71786596265064,
+        22.125590968506,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 128123.26707335317,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119377.57828987169,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115412.90264951363,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 117757.22746892675,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 117992.05280666638,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17845,
+      "applied_controls": [
+        49.99999999999989,
+        49.99999999999894,
+        41.138492858877804,
+        23.691974453529834,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 129512.22603836282,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119574.79496985202,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 125017.18193362899,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122612.81752855732,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123025.79829937739,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 17982,
+      "applied_controls": [
+        49.99999999999914,
+        49.99999999999546,
+        39.671772776091906,
+        21.862817753879582,
+        10.000000000000005,
+        10.000000000000004,
+        30.0,
+        30.0,
+        52.48229091065066
+      ],
+      "npv": 104564.83619756719,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122447.7715477314,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111850.26834509763,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 110303.18130907271,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 110276.92659148606,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18119,
+      "applied_controls": [
+        50.0,
+        50.0,
+        35.136814296441685,
+        17.164333774832276,
+        10.000000000000052,
+        22.10718437369308,
+        30.0,
+        30.0,
+        46.369953458905684
+      ],
+      "npv": 101238.20833836084,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121661.89521438509,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 98080.46602353473,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 98157.16943629005,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 98102.8583275566,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18256,
+      "applied_controls": [
+        49.99999999999965,
+        49.99999999999831,
+        34.43629656647191,
+        20.640012255074073,
+        10.000000000010978,
+        10.000000000000206,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 117874.75372474731,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119406.47262219367,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 122116.09005133781,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123353.53232263011,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123070.64277850078,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18393,
+      "applied_controls": [
+        49.999999999999424,
+        49.999999999997854,
+        36.710449580154155,
+        18.254776514851585,
+        10.87313731941491,
+        10.000000000000036,
+        30.0,
+        30.0,
+        58.82294917895615
+      ],
+      "npv": 111477.55799848997,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121002.77348165182,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 102235.89881295682,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 107502.5354262676,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 107601.29940350549,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18530,
+      "applied_controls": [
+        49.99999999999998,
+        49.9999999999999,
+        39.866566373632374,
+        23.73733104507846,
+        12.428243390317466,
+        10.000000000000005,
+        10.000000000000018,
+        50.0,
+        64.0
+      ],
+      "npv": 140135.42030680075,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121403.10645593834,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 127434.95960202486,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 129469.16295706319,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.004198082951946541
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 130499.0962933629,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.004198082951946541
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18667,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.83235564380948,
+        20.456481692708703,
+        10.000000000008242,
+        10.000000000000497,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 115126.45495794926,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121719.33336941167,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111650.30238140853,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 114406.1274065229,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 114493.14096611705,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18804,
+      "applied_controls": [
+        49.999999999999794,
+        49.99999999999893,
+        42.24130911905035,
+        25.978290257334482,
+        13.593878544003289,
+        10.0,
+        10.000000000000009,
+        19.30131784872146,
+        68.0740199695024
+      ],
+      "npv": 136443.26166691366,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120590.58662205708,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 137656.44034754043,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 140762.4304148989,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 144228.9825390106,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 18941,
+      "applied_controls": [
+        49.99999999999997,
+        49.99999999999977,
+        40.271458620810634,
+        22.988136588248587,
+        10.000000000000732,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 115256.49718914609,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119538.3964690294,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124315.90554759458,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 119257.24296217819,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 118859.0958003996,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19078,
+      "applied_controls": [
+        49.99999999999967,
+        49.99999999999877,
+        41.68122999663152,
+        25.5750621345808,
+        12.66122956337124,
+        10.000000000000009,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 140049.82700442133,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121610.02660934141,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 132700.65928966517,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 132351.48542147185,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 133131.17313454504,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19215,
+      "applied_controls": [
+        50.0,
+        50.0,
+        41.23546255991852,
+        23.986210011033315,
+        10.0,
+        15.810119253161567,
+        30.0,
+        30.0,
+        49.89259975103258
+      ],
+      "npv": 123254.46187906738,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 117300.91382235492,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 126827.46523559043,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.036408838183282916
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 115325.84933637426,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 115260.31742097595,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19352,
+      "applied_controls": [
+        50.0,
+        50.0,
+        41.94048495861333,
+        25.7568195561301,
+        11.96840355107457,
+        10.0000000000001,
+        10.000000000000004,
+        23.917887939713477,
+        67.44476615766918
+      ],
+      "npv": 139392.2782499417,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 117528.06793720322,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 133295.49047675618,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 137526.98739228642,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 136887.8183877607,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19489,
+      "applied_controls": [
+        49.99999999999966,
+        49.99999999999911,
+        38.450892404734105,
+        20.856520556673416,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.95359937781849
+      ],
+      "npv": 104903.06996430579,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122174.39455074485,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111273.69068096807,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 114641.96005038799,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 114055.62509401517,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19626,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.94162001317111,
+        22.63295068377145,
+        10.000000000000004,
+        10.00000000000013,
+        10.0,
+        50.0,
+        64.0
+      ],
+      "npv": 130512.56584963095,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122156.7546447853,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 117098.56961421398,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124168.0665903223,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125832.22591331913,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19763,
+      "applied_controls": [
+        49.9999999999997,
+        49.999999999998764,
+        39.560668677375816,
+        23.80793179184323,
+        11.256417836071279,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 126799.36875420365,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119833.15925094631,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 130814.96530473883,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124360.97385588386,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124122.20892951943,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 19900,
+      "applied_controls": [
+        49.9999999999997,
+        49.99999999999806,
+        44.82635567674581,
+        27.800879295285277,
+        15.49716497655003,
+        10.000000000000037,
+        10.000000000001446,
+        10.000000000000242,
+        70.41516367568471
+      ],
+      "npv": 142194.13178946616,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119060.803692446,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 137709.87180871022,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 140843.75467517224,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 140554.3016119058,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20037,
+      "applied_controls": [
+        49.99999999999993,
+        49.999999999999446,
+        42.49922977367574,
+        24.395009321574623,
+        12.464195992556474,
+        10.000000000000055,
+        30.0,
+        30.0,
+        56.56919264704885
+      ],
+      "npv": 120269.55867094858,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119871.24900075725,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 124234.59057283778,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122457.28041213423,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 122375.54993026755,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20174,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.13450796730281,
+        23.60086562260913,
+        11.692075899296782,
+        10.000000000000034,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 143501.19198754226,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120355.32480243809,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 137143.9428739313,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 131757.37946347237,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 132581.88537053263,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20311,
+      "applied_controls": [
+        50.0,
+        50.0,
+        41.449766009776134,
+        23.1700746410229,
+        10.00000000000001,
+        10.000000000000025,
+        30.0,
+        30.0,
+        51.0810371414018
+      ],
+      "npv": 105507.27663082963,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122248.43242937267,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 110519.49957100803,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 108175.3961126426,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 108883.56165506932,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20448,
+      "applied_controls": [
+        49.9999999999999,
+        49.99999999999923,
+        36.219127618821354,
+        17.736926549303682,
+        10.000000000000018,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 107188.91995087727,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118830.7059862866,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 104135.02491291938,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 104574.97991489686,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 104369.80510713973,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20585,
+      "applied_controls": [
+        49.999999999999886,
+        49.999999999999694,
+        42.62337548139679,
+        26.71855368037603,
+        14.52775258491427,
+        10.000000000000112,
+        10.000000000000233,
+        39.89235165667148,
+        64.16647599006826
+      ],
+      "npv": 141352.25466732646,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122174.08783784084,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 136231.93791861896,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 138568.459626372,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 140773.02461718087,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20722,
+      "applied_controls": [
+        50.0,
+        49.99999999999999,
+        37.518560628822605,
+        19.65186846276053,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        50.97845548567825
+      ],
+      "npv": 110465.1991533413,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121282.04119983989,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 106957.7754856688,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 105459.46199474373,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 105530.84632402573,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20859,
+      "applied_controls": [
+        49.99999999999946,
+        49.99999999999813,
+        42.32411119416073,
+        26.076696553284627,
+        14.445113155505501,
+        10.000000000000034,
+        10.000000000000046,
+        50.0,
+        64.0
+      ],
+      "npv": 145244.45211937372,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119119.6458305966,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 134852.47323178872,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 134247.17818230565,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 133912.29141688306,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 20996,
+      "applied_controls": [
+        49.99999999999978,
+        49.999999999998856,
+        35.34910705324775,
+        21.125511675699673,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 120583.80725390952,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119182.31819852024,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 121024.09035277409,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122570.89572622675,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121853.61120774841,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21133,
+      "applied_controls": [
+        49.999999999999886,
+        49.99999999999933,
+        26.506637769006844,
+        13.769155577520646,
+        10.0,
+        30.0,
+        30.0,
+        30.0,
+        40.0
+      ],
+      "npv": 102478.28844604951,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118962.92113738909,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 100047.10733952059,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 104613.26219633709,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 105152.32878990771,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21270,
+      "applied_controls": [
+        49.999999999999766,
+        49.999999999998934,
+        41.13226998704085,
+        23.838736198260705,
+        10.000000000000007,
+        10.000000000000071,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 120002.90077028108,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118193.19294476311,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123489.29590536772,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122591.28688744061,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 121732.71512945222,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21407,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.38979316814685,
+        21.355196543807708,
+        10.000000000000004,
+        10.000000000000272,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 110121.45427589706,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121407.34209899158,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115596.2392273194,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 115150.44835644694,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 115772.2233927431,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21544,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.3924875366975,
+        20.725105692489283,
+        10.000000000000004,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 103926.33522455956,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119461.80945546561,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 108937.40325056197,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 106761.53295820444,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 106744.34709495919,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21681,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999992,
+        38.26041807860942,
+        22.02096454216859,
+        10.000000000000007,
+        10.000000000000025,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 131205.31905685246,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119683.53921958507,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 119685.0638710922,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 122421.3862157584,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123087.23684773193,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21818,
+      "applied_controls": [
+        49.999999999999446,
+        49.999999999997804,
+        36.07110477521236,
+        19.219150631775342,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 123502.2748380721,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122069.17400968206,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 109375.58458521018,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113525.02932742234,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113852.66508058085,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 21955,
+      "applied_controls": [
+        49.999999999999986,
+        49.99999999999994,
+        43.55847842584348,
+        28.482165573843574,
+        17.739453041785243,
+        10.0,
+        10.000000000000156,
+        40.2857788316578,
+        68.60898278516683
+      ],
+      "npv": 145709.54532313073,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121676.98240741315,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 150886.56053483742,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 154052.57499547326,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 151396.6585868233,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22092,
+      "applied_controls": [
+        49.99999999999977,
+        49.99999999999848,
+        37.23790346343849,
+        20.520889908719028,
+        10.000000000007525,
+        10.000000000000234,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 114400.04309714143,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122500.98263994214,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 114274.96996853329,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 117483.26710438338,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 117851.07748634294,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22229,
+      "applied_controls": [
+        50.0,
+        50.0,
+        41.11907599095426,
+        24.424669323241364,
+        10.24585607264397,
+        10.0,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 137722.7889970652,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 122611.21575890583,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 128741.21731046926,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 124682.99133987137,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 124514.48774713885,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22366,
+      "applied_controls": [
+        49.99999999999996,
+        49.999999999999886,
+        40.171151806350146,
+        21.753938722679536,
+        10.0,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 108010.72554405278,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121502.42527669361,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 112129.4551977239,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 108984.37044956262,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 109133.70549934781,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22503,
+      "applied_controls": [
+        49.999999999999986,
+        49.99999999999988,
+        41.525845603960704,
+        25.09247604844454,
+        10.0,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 127377.37808698128,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119441.88401712617,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 127259.73455383553,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.028130230498274456
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 118819.24928909565,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 119190.99466363603,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22640,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.37892403687178,
+        21.537434337559148,
+        10.00000000000001,
+        10.0,
+        10.0,
+        50.0,
+        64.0
+      ],
+      "npv": 124460.5068593614,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120706.76489263632,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 116840.29308127651,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 125061.39290421846,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 125538.93199983638,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22777,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.25058221787992,
+        21.426395262269526,
+        10.00000000000001,
+        10.000000000000025,
+        30.0,
+        30.0,
+        51.4880285382154
+      ],
+      "npv": 112232.05299415482,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 120245.3989920767,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115067.87351360777,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113102.39477406896,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 112921.1801161109,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 22914,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.84529912122038,
+        23.41715910082511,
+        10.411124868609539,
+        10.000000000000101,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 124471.69967432143,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118818.32512828476,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 123453.3970627209,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 123501.77654250961,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 123066.87457622084,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 23051,
+      "applied_controls": [
+        49.99999999999999,
+        49.99999999999995,
+        40.57046010084816,
+        25.92844404921541,
+        14.868601831444005,
+        10.0,
+        10.0,
+        10.0,
+        70.68156166106829
+      ],
+      "npv": 145542.0070277702,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118592.12001918456,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 141433.82797169767,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 144375.0517460507,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 144090.9380806096,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 23188,
+      "applied_controls": [
+        49.999999999999396,
+        49.9999999999953,
+        39.65141749066601,
+        21.54143817445806,
+        11.197607440217546,
+        10.000000000000517,
+        30.0,
+        30.0,
+        56.00000000000001
+      ],
+      "npv": 118791.74654410814,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119975.4858182141,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 115209.2286361496,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 114333.74857426622,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 114224.6460836393,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 23325,
+      "applied_controls": [
+        49.99999999999985,
+        49.99999999999918,
+        32.98673310292073,
+        18.665599860838753,
+        10.0,
+        10.0,
+        30.0,
+        30.0,
+        50.97937973728254
+      ],
+      "npv": 109555.94429055783,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 121014.34198941063,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 114682.37385932083,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113814.70276820281,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 114198.65761721246,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 23462,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.355448497682,
+        20.80382446151819,
+        10.000000000000004,
+        50.0,
+        30.0,
+        30.0,
+        48.0
+      ],
+      "npv": 105046.28491421868,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 119902.3234264458,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 111163.65943976786,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 111355.15902850583,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 111152.79611531486,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "closed",
+      "arm": "capped",
+      "seed": 23599,
+      "applied_controls": [
+        50.0,
+        49.99999999999964,
+        41.13581942720056,
+        22.298845413352698,
+        10.000000000000124,
+        10.000000000000657,
+        10.0,
+        50.0,
+        60.0
+      ],
+      "npv": 111851.80854740427,
+      "stages": [
+        {
+          "stage": 0,
+          "checkpoint_years": 0.0,
+          "predicted": 118279.48252166972,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "checkpoint_years": 20.0,
+          "predicted": 109460.9304757738,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "checkpoint_years": 40.0,
+          "predicted": 113806.15711506105,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "checkpoint_years": 60.0,
+          "predicted": 113538.79838616765,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": [
+            0.0
+          ],
+          "lipschitz": [
+            0.0
+          ],
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

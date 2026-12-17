@@ -13,7 +13,7 @@
 # Stop it:    touch STOP_STUDY   (finishes the run in flight, then exits)
 
 set -u
-cd /home/iffanh/playground/petlab
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 CONFIGS=data/SPE10_CLRM/studies/configs
 LOGS=data/SPE10_CLRM/studies/logs

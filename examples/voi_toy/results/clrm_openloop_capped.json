@@ -1,0 +1,3020 @@
+{
+  "mode": "openloop",
+  "arm": "capped",
+  "config": {
+    "n_ensemble": 100,
+    "prior_width": 1.0,
+    "obs_rel_error": 0.05,
+    "obs_abs_floor": 1.0,
+    "n_starts": 4
+  },
+  "n_truths": 100,
+  "npv_mean": 120653.2369205289,
+  "npv_sd": 11503.280823051356,
+  "npv_p10": 105250.30141097696,
+  "npv_p90": 138222.94679183516,
+  "n_stages_infeasible": 0,
+  "n_stages_total": 100,
+  "runs": [
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10036,
+      "applied_controls": [
+        49.99999999999957,
+        49.99999999999719,
+        39.861670442724055,
+        22.83949852054893,
+        10.000000000000016,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 125771.19405368059,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119120.48713727714,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10173,
+      "applied_controls": [
+        49.99999999999986,
+        49.99999999999966,
+        38.18156011779175,
+        22.202637053804853,
+        10.00000000000005,
+        10.000000000000123,
+        41.06960286846066,
+        30.898824652010465,
+        50.19035634761829
+      ],
+      "npv": 125480.14948600238,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118432.87534575192,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10310,
+      "applied_controls": [
+        49.99999999999989,
+        49.99999999999906,
+        37.53454049964129,
+        21.735903148701183,
+        10.000000000000025,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 127018.53496258205,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119371.41178598836,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10447,
+      "applied_controls": [
+        49.99999999999997,
+        49.9999999999998,
+        37.87822591899723,
+        22.251231831665052,
+        10.000000000000009,
+        24.431794195218348,
+        40.850117442354914,
+        32.55917762045732,
+        48.24475770209253
+      ],
+      "npv": 101618.21856584292,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120157.04957557941,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.015418222837621648
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10584,
+      "applied_controls": [
+        49.99999999999993,
+        49.99999999999969,
+        38.41407645544217,
+        23.409102109593274,
+        10.595039958622511,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 119229.36605373875,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120238.21270635392,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10721,
+      "applied_controls": [
+        49.99999999999981,
+        49.999999999999076,
+        36.72522207914155,
+        21.404094045985666,
+        10.000000000000066,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 116694.89688650095,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118282.96295818003,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10858,
+      "applied_controls": [
+        50.0,
+        49.99999999999999,
+        39.04866256397889,
+        22.499986685361993,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 129248.1932617422,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119372.93303106379,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 10995,
+      "applied_controls": [
+        49.99999999999948,
+        49.99999999999649,
+        38.638648204288586,
+        22.180367814604306,
+        10.000000000000096,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 132460.50861386606,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118938.46327905981,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11132,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.81647199013275,
+        22.340112288027015,
+        10.0,
+        49.99999999999999,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 100359.48364620755,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118708.82091763211,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11269,
+      "applied_controls": [
+        49.99999999999978,
+        49.999999999998934,
+        38.61774883747857,
+        22.660332001999432,
+        10.000000000000021,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 109632.51687949715,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118801.70082714816,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11406,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.08513063633758,
+        22.184069831856544,
+        10.0,
+        10.0,
+        40.59188310343112,
+        41.73124022218198,
+        50.167196577171225
+      ],
+      "npv": 110946.87082754783,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120302.80222829625,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11543,
+      "applied_controls": [
+        49.999999999999325,
+        49.99999999999613,
+        38.698117311212286,
+        22.462193469668435,
+        10.189078559105,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 120226.40036858001,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120034.57986187507,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11680,
+      "applied_controls": [
+        49.99999999999968,
+        49.99999999999815,
+        37.19699340241189,
+        21.585301320644017,
+        10.000000000000085,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 97798.16187460348,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118044.14295795746,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11817,
+      "applied_controls": [
+        50.0,
+        49.99999999999999,
+        37.67889556559517,
+        22.477459819647557,
+        10.0,
+        10.000000000000002,
+        15.236637525357658,
+        41.91187983178794,
+        52.67351406032048
+      ],
+      "npv": 118064.0601146834,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121709.35181789883,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 11954,
+      "applied_controls": [
+        49.99999999999998,
+        49.999999999999915,
+        38.371114592891786,
+        22.34378849007341,
+        10.00000000000001,
+        10.000000000000018,
+        22.46554345302602,
+        41.221833992974084,
+        52.44656123643626
+      ],
+      "npv": 113492.74735709082,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121923.2958506863,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12091,
+      "applied_controls": [
+        49.99999999999977,
+        49.99999999999868,
+        37.909964609915704,
+        22.168054003435977,
+        10.000000000000036,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 109217.23535373571,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119015.29929176951,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12228,
+      "applied_controls": [
+        49.99999999999981,
+        49.99999999999908,
+        36.99816337322231,
+        21.64701505721461,
+        10.000000000000043,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 119932.17274581063,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 117642.07691511333,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12365,
+      "applied_controls": [
+        49.999999999999524,
+        49.99999999999668,
+        39.12093886324031,
+        23.097762364493956,
+        10.000000000000044,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 120174.22512583999,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119308.62432440821,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12502,
+      "applied_controls": [
+        49.99999999999984,
+        49.999999999999446,
+        38.323433936367266,
+        22.51870775177392,
+        10.000000000000009,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 127326.77121976177,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119227.55066769225,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12639,
+      "applied_controls": [
+        49.99999999999953,
+        49.9999999999975,
+        37.20695391991857,
+        21.690074788109264,
+        10.000000000000039,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 137732.39422369646,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119825.53319898121,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12776,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.97398109196222,
+        22.49230245073337,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 123350.25175448103,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119102.43099346902,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 12913,
+      "applied_controls": [
+        49.99999999999941,
+        49.99999999999598,
+        39.106633684079995,
+        22.99296445016851,
+        10.285488544735971,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 138258.46021540422,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120374.86361403631,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13050,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.2514338865592,
+        21.111999016571144,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 111820.1855756746,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119055.14933859812,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13187,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.666380521433474,
+        21.87548926553635,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 116220.80683998983,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119950.8275781155,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13324,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999968,
+        38.58971691504326,
+        22.54700967089026,
+        10.000000000000007,
+        30.542686152371363,
+        25.42801795693577,
+        39.83841955780833,
+        48.248098755246154
+      ],
+      "npv": 130431.84239533906,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119426.8625900223,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13461,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.308872106001495,
+        22.40972989142717,
+        10.0,
+        10.0,
+        25.20082836920896,
+        28.854550459189152,
+        51.473742343601295
+      ],
+      "npv": 117517.07072982471,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119876.76938195646,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13598,
+      "applied_controls": [
+        49.9999999999999,
+        49.999999999999616,
+        36.978500284608586,
+        21.465145074242436,
+        10.000000000000014,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 105830.33423126691,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119439.61637479896,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13735,
+      "applied_controls": [
+        49.999999999999226,
+        49.999999999996376,
+        37.93576483868995,
+        22.41101709931254,
+        10.00000000000006,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 111487.35085729501,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119382.04247420529,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 13872,
+      "applied_controls": [
+        49.999999999999496,
+        49.99999999999388,
+        38.753757532489864,
+        22.234368730017692,
+        10.000000000004286,
+        10.0000000000008,
+        22.941980673296335,
+        43.81352152644757,
+        51.797546313810294
+      ],
+      "npv": 113764.46629780812,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121572.39275157805,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14009,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.30063047195452,
+        22.60410222153222,
+        10.000000000000048,
+        10.0,
+        18.57820239554238,
+        47.772070823123435,
+        50.78804114550364
+      ],
+      "npv": 116957.14732049523,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121447.7884415174,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14146,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999983,
+        38.13670963171264,
+        21.869933390792387,
+        10.000000000000002,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 105274.03620269046,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119237.31902853218,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14283,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.26537101519511,
+        22.733924313955338,
+        10.0,
+        41.413742668437216,
+        29.979181471942486,
+        33.67634883489496,
+        49.63157610961518
+      ],
+      "npv": 117152.59677878825,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121295.24351776775,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14420,
+      "applied_controls": [
+        50.0,
+        49.99999999999998,
+        38.20430320108685,
+        22.332064502501527,
+        10.000000000000002,
+        10.000000000000004,
+        17.201430536741675,
+        24.581172125458902,
+        52.60325528274667
+      ],
+      "npv": 122924.69488959179,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120863.6255364199,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14557,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.27801893412631,
+        22.45139594898807,
+        10.41300963572282,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 131921.24077897958,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121230.07256483997,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14694,
+      "applied_controls": [
+        49.99999999999989,
+        49.9999999999992,
+        37.94866202691387,
+        21.794608312951198,
+        10.000000000000018,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 123150.3940798735,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118910.4677425029,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14831,
+      "applied_controls": [
+        49.999999999999815,
+        49.99999999999904,
+        38.0821688610665,
+        22.233709889966168,
+        10.027259339911607,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 128748.15907438628,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120772.35925982123,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 14968,
+      "applied_controls": [
+        49.99999999999999,
+        49.99999999999997,
+        37.66547716953349,
+        21.50811769970205,
+        10.000000000000002,
+        10.000000000000004,
+        14.691758536056124,
+        32.46780352520001,
+        51.91217869454871
+      ],
+      "npv": 122034.03029516085,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120197.94919856552,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15105,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.948630997685925,
+        22.671940915872288,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 122755.44021330393,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118858.77523336008,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15242,
+      "applied_controls": [
+        49.9999999999997,
+        49.99999999999902,
+        37.471509287599275,
+        21.705957914125584,
+        10.000000000000146,
+        10.000000000000124,
+        15.57428289164196,
+        48.9760956482536,
+        52.576218266253036
+      ],
+      "npv": 116442.15975349526,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121222.25863414875,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15379,
+      "applied_controls": [
+        49.99999999999978,
+        49.999999999999446,
+        38.56650580069085,
+        22.324859557024055,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 139178.62730494543,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120043.70057296286,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15516,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.90294458830164,
+        21.78922318200219,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 106760.60751610239,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119305.05102423091,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15653,
+      "applied_controls": [
+        49.99999999999939,
+        49.99999999999837,
+        37.41229641888149,
+        21.933748630301945,
+        10.000000000000218,
+        10.000000000000306,
+        14.646936319807043,
+        36.22740900477106,
+        50.45000584038175
+      ],
+      "npv": 139675.10438766712,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118411.84843264791,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15790,
+      "applied_controls": [
+        49.99999999999989,
+        49.999999999998956,
+        38.89323400624657,
+        22.846997840575845,
+        10.054296245268997,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 137997.36288881372,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119473.29347119182,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 15927,
+      "applied_controls": [
+        49.99999999999958,
+        49.999999999997364,
+        37.8575420737442,
+        22.09836849646974,
+        10.000000000000213,
+        10.000000000000533,
+        13.599932454741017,
+        37.549800878942044,
+        53.88338574114289
+      ],
+      "npv": 132932.56030865922,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121631.37157878514,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16064,
+      "applied_controls": [
+        49.999999999999694,
+        49.99999999999816,
+        38.38882291239137,
+        22.447926253799384,
+        10.000000000000052,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 124108.85969475872,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 117560.16989042825,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16201,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.53720356900934,
+        22.285208351398502,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 111836.81094210691,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121134.69449217152,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16338,
+      "applied_controls": [
+        49.99999999999971,
+        49.999999999998956,
+        37.170489866362345,
+        22.014196087640805,
+        10.000000000000012,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 122569.99474017827,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119064.04969856584,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16475,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.66521945423247,
+        22.494080618379314,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 139572.88880924514,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118605.12787251385,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16612,
+      "applied_controls": [
+        49.99999999999957,
+        49.99999999999713,
+        37.8248636756275,
+        21.630393610331637,
+        10.000000000000128,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 136179.64433083538,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 117913.2554072332,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16749,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.583247714078034,
+        22.816550156198616,
+        10.355749540404691,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 140466.82529206236,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120920.96063029578,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 16886,
+      "applied_controls": [
+        50.0,
+        50.0,
+        35.43278143317068,
+        21.10265003146481,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 118943.8153243416,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118153.91951998485,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17023,
+      "applied_controls": [
+        49.99999999999991,
+        49.99999999999936,
+        39.114236813202915,
+        22.484967473019225,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 110539.88843550642,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119665.99762552422,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17160,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999984,
+        37.492315986043806,
+        22.342066834096823,
+        10.000000000000004,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 114744.59734173492,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119834.51633382721,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17297,
+      "applied_controls": [
+        49.99999999999989,
+        49.999999999999346,
+        38.20404296423845,
+        22.08059539388196,
+        10.000000000000004,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 122525.64812116958,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120168.22565005644,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17434,
+      "applied_controls": [
+        49.9999999999979,
+        49.9999999999944,
+        37.89969733684414,
+        22.562257943712982,
+        10.000000000000746,
+        10.000000000001869,
+        15.725955835814993,
+        27.905916703662946,
+        51.189660188395216
+      ],
+      "npv": 109829.14247947467,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119505.39663116173,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17571,
+      "applied_controls": [
+        49.99999999999992,
+        49.9999999999989,
+        39.643366639345224,
+        23.77710207666625,
+        11.289954012615723,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 115430.46604099809,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122724.29618136452,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17708,
+      "applied_controls": [
+        49.99999999999973,
+        49.99999999999874,
+        37.49842606604574,
+        21.823214277466626,
+        10.000000000000057,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 125797.21562142178,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119377.57828987169,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17845,
+      "applied_controls": [
+        49.99999999999989,
+        49.99999999999894,
+        38.49189468828208,
+        22.016613931382444,
+        10.000000000000028,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 127283.09261311055,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119574.79496985202,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 17982,
+      "applied_controls": [
+        49.99999999999914,
+        49.99999999999546,
+        38.74425861176459,
+        23.093313308975976,
+        10.000000000000357,
+        10.000000000001332,
+        41.73812185913958,
+        33.128346782468,
+        52.48229091065066
+      ],
+      "npv": 104540.5391294897,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122447.7715477314,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18119,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.02623978174938,
+        22.353340182160395,
+        10.000000000000002,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 101677.57907015098,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121661.89521438509,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18256,
+      "applied_controls": [
+        49.99999999999965,
+        49.99999999999831,
+        37.552483258107046,
+        21.95442063819883,
+        10.00000000000007,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 115745.1378779181,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119406.47262219367,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18393,
+      "applied_controls": [
+        49.999999999999424,
+        49.999999999997854,
+        37.72403790414755,
+        22.08579011053053,
+        10.000000000000327,
+        10.000000000000307,
+        46.138648464564945,
+        30.036457596042887,
+        53.11796842773574
+      ],
+      "npv": 110642.75668492558,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121002.77348165182,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18530,
+      "applied_controls": [
+        49.99999999999998,
+        49.9999999999999,
+        38.81357087123391,
+        22.880327259420888,
+        10.562784382599112,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 136652.71332001855,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121403.10645593834,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18667,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.90258796900007,
+        23.040347552480075,
+        10.0,
+        10.0,
+        48.135342759069665,
+        41.04233137128321,
+        50.61766495348308
+      ],
+      "npv": 114111.66797716028,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121719.33336941167,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18804,
+      "applied_controls": [
+        49.999999999999794,
+        49.99999999999893,
+        38.4141031398422,
+        22.418229160239214,
+        10.000000000000002,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 131029.63496343691,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120590.58662205708,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 18941,
+      "applied_controls": [
+        49.99999999999997,
+        49.99999999999977,
+        39.185553206869116,
+        22.348274853075694,
+        10.000000000000004,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 115309.87551400217,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119538.3964690294,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19078,
+      "applied_controls": [
+        49.99999999999967,
+        49.99999999999877,
+        38.249183906631224,
+        22.806844911863365,
+        10.000000000000028,
+        10.000000000000194,
+        36.74311753115782,
+        37.04867746263696,
+        52.171638759804935
+      ],
+      "npv": 138896.958498277,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121610.02660934141,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19215,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.669014935822254,
+        21.35821530682072,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 123098.04758378067,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 117300.91382235492,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19352,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.75103384650233,
+        21.46512544120865,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 133865.46242587757,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 117528.06793720322,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19489,
+      "applied_controls": [
+        49.99999999999966,
+        49.99999999999911,
+        38.38569511975007,
+        22.755089811944263,
+        10.000000000000092,
+        10.000000000000059,
+        32.74428226863513,
+        46.00202706930405,
+        51.233819955433106
+      ],
+      "npv": 103597.35095403856,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122174.39455074485,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19626,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.181912149983155,
+        23.208503195146346,
+        10.937182030157777,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 126351.12232695351,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122156.7546447853,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19763,
+      "applied_controls": [
+        49.9999999999997,
+        49.999999999998764,
+        36.82936405647971,
+        21.22691804528633,
+        10.000000000000048,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 126830.27191024461,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119833.15925094631,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 19900,
+      "applied_controls": [
+        49.9999999999997,
+        49.99999999999806,
+        39.8389825041977,
+        23.10214491883404,
+        10.000000000000007,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 136494.52995145117,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119060.803692446,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20037,
+      "applied_controls": [
+        49.99999999999993,
+        49.999999999999446,
+        39.38945352904493,
+        22.629637671094684,
+        10.000000000000009,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 117539.3729634752,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119871.24900075725,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20174,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.15454777939051,
+        22.616727782552754,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 140597.66805297256,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120355.32480243809,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20311,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.27686162924314,
+        24.48906666831893,
+        11.216038646167206,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 104819.40500133761,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122248.43242937267,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20448,
+      "applied_controls": [
+        49.9999999999999,
+        49.99999999999923,
+        38.03741752571093,
+        21.61368440232448,
+        10.00000000000002,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 107323.98440301968,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118830.7059862866,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20585,
+      "applied_controls": [
+        49.999999999999886,
+        49.999999999999694,
+        37.81277188722289,
+        22.55819436831184,
+        10.000000000000009,
+        10.000000000000117,
+        41.43615883830212,
+        10.0943840180102,
+        52.52842285536233
+      ],
+      "npv": 138219.00085588303,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122174.08783784084,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20722,
+      "applied_controls": [
+        50.0,
+        49.99999999999999,
+        38.07259717849325,
+        22.31614842837261,
+        10.000000000000002,
+        32.809574859226956,
+        38.11353064699169,
+        30.71347903864686,
+        48.95323423387154
+      ],
+      "npv": 110195.96108448807,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121282.04119983989,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20859,
+      "applied_controls": [
+        49.99999999999946,
+        49.99999999999813,
+        36.96299533253507,
+        21.67293632144248,
+        10.000000000000375,
+        10.000000000000595,
+        45.41013675811243,
+        43.51914415204523,
+        50.43175103160741
+      ],
+      "npv": 141999.95766112566,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119119.6458305966,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 20996,
+      "applied_controls": [
+        49.99999999999978,
+        49.999999999998856,
+        38.14539042854418,
+        22.609087884430533,
+        10.00000000000001,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 118798.81149705964,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119182.31819852024,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21133,
+      "applied_controls": [
+        49.999999999999886,
+        49.99999999999933,
+        37.805505329692984,
+        21.93955481484012,
+        10.00000000000002,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 104451.50008927051,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118962.92113738909,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21270,
+      "applied_controls": [
+        49.999999999999766,
+        49.999999999998934,
+        38.6311425582352,
+        22.39965499331479,
+        10.000000000000037,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 117893.00099307032,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118193.19294476311,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21407,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.44891660563714,
+        21.88778053680368,
+        10.0,
+        10.0,
+        42.634829980899,
+        10.006783984120995,
+        52.78547385782345
+      ],
+      "npv": 109572.85763505659,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121407.34209899158,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21544,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.740079789207876,
+        22.377273115254678,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 103935.58363580971,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119461.80945546561,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21681,
+      "applied_controls": [
+        49.999999999999964,
+        49.99999999999992,
+        36.09259343417085,
+        21.175252231740537,
+        10.000000000000025,
+        10.000000000000021,
+        31.91798843613362,
+        23.02942136710822,
+        51.904497530957705
+      ],
+      "npv": 130112.54283873223,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119683.53921958507,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21818,
+      "applied_controls": [
+        49.999999999999446,
+        49.999999999997804,
+        39.25836163231991,
+        22.889241634944206,
+        10.000000000000135,
+        10.000000000000426,
+        19.0297903810307,
+        18.490597392861577,
+        53.55905897160553
+      ],
+      "npv": 123009.23509892414,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122069.17400968206,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 21955,
+      "applied_controls": [
+        49.999999999999986,
+        49.99999999999994,
+        39.118712429219684,
+        23.10772454676354,
+        10.000000000000004,
+        10.000000000000018,
+        30.137958092572198,
+        33.41029805785254,
+        52.99490987790637
+      ],
+      "npv": 142207.5312051217,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121676.98240741315,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22092,
+      "applied_controls": [
+        49.99999999999977,
+        49.99999999999848,
+        38.52990839001373,
+        22.503900300500806,
+        10.503995071623658,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 112432.2076723155,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122500.98263994214,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22229,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.99305475655894,
+        22.68200500257945,
+        10.0,
+        10.0,
+        48.64438405655922,
+        32.81054627778257,
+        54.38150908991983
+      ],
+      "npv": 137323.32913854308,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122611.21575890583,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22366,
+      "applied_controls": [
+        49.99999999999996,
+        49.999999999999886,
+        38.780891595229875,
+        22.657117979593686,
+        10.295267099926848,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 107972.90661853354,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121502.42527669361,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22503,
+      "applied_controls": [
+        49.999999999999986,
+        49.99999999999988,
+        38.061824815856916,
+        22.831506929735987,
+        10.000000000000002,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 127491.461988081,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119441.88401712617,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22640,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.49531061373778,
+        22.379449004295715,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 120579.90737832361,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120706.76489263632,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22777,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.23994245352848,
+        22.15133967429025,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 111377.30866018699,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120245.3989920767,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 22914,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.21001079029444,
+        22.396156424388256,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 122351.2487452872,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118818.32512828476,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 23051,
+      "applied_controls": [
+        49.99999999999999,
+        49.99999999999995,
+        36.95442076940306,
+        21.63557801954599,
+        10.000000000000004,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 139186.70087762503,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118592.12001918456,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 23188,
+      "applied_controls": [
+        49.999999999999396,
+        49.9999999999953,
+        38.992590481692595,
+        22.281307898065744,
+        10.000000000000057,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 117193.37709008185,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119975.4858182141,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 23325,
+      "applied_controls": [
+        49.99999999999985,
+        49.99999999999918,
+        38.31733664502668,
+        22.22636818092025,
+        10.000000000000064,
+        10.000000000000245,
+        13.317170359794837,
+        30.845926319677062,
+        50.97937973728254
+      ],
+      "npv": 109329.91023894786,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121014.34198941063,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 23462,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.80465950846439,
+        22.61482644299957,
+        10.0,
+        50.0,
+        50.0,
+        50.0,
+        48.0
+      ],
+      "npv": 105036.68828555541,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 119902.3234264458,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "capped",
+      "seed": 23599,
+      "applied_controls": [
+        50.0,
+        49.99999999999964,
+        38.47363532956503,
+        22.148149966458682,
+        10.000000000000062,
+        10.000000000000085,
+        10.077203878627095,
+        16.03649622598484,
+        53.29153145360283
+      ],
+      "npv": 110690.66205834527,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 118279.48252166972,
+          "feasible": true,
+          "termination": "Optimization terminated successfully",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": [
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

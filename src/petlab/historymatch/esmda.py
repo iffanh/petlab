@@ -16,6 +16,8 @@ parameter matrix is wide (a full field) or narrow (a handful of scalars).
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 from sklearn.cross_decomposition import PLSRegression
 
@@ -102,7 +104,7 @@ def clip_to_prior_range(posterior: np.ndarray, prior: np.ndarray) -> np.ndarray:
     return np.clip(posterior, lo, hi)
 
 
-def observation_error_variance(observed: np.ndarray, ensemble_variance: np.ndarray, relative_error: float) -> np.ndarray:
+def observation_error_variance(observed: np.ndarray, ensemble_variance: np.ndarray, relative_error: float, min_fraction_of_spread: float = 0.0) -> np.ndarray:
     """Per-observation measurement-error variance for :class:`ESMDA`, for
     observations in *physical* units: ``relative_error`` as a fraction of
     the observed magnitude, plus a small floor so an observation that
@@ -119,10 +121,25 @@ def observation_error_variance(observed: np.ndarray, ensemble_variance: np.ndarr
     recover: a collapsed ensemble has zero response variance, so every
     observation is dropped as degenerate from then on).
 
-    See :func:`score_error_variance` for the PLSR-space counterpart.
+    ``min_fraction_of_spread`` puts a floor under the result at that fraction
+    of the *ensemble's own* standard deviation for the same column. A purely
+    relative model collapses on any bounded quantity that legitimately passes
+    through zero -- water cut, saturation, GOR before breakthrough -- because
+    5% of ~0 is ~0, i.e. near-infinite confidence in a measurement carrying
+    no information. Measured on SPE10: rate columns got an assumed error of
+    9-36% of the ensemble spread (reasonable), while several water-cut
+    columns got **0.1%** of it, and an update built on water cut alone scored
+    a leave-one-out R^2 of -621. The ``1e-6 * ensemble_variance`` term is far
+    too small to act as that floor -- it is 0.1% of the spread by
+    construction. A floor of ~0.25 keeps the assumed error inside the
+    0.3-1.0 band a well-posed inverse problem wants. Defaults to 0.0, i.e.
+    the previous behaviour.
     """
 
-    return (relative_error * np.abs(observed)) ** 2 + 1e-6 * ensemble_variance
+    cd = (relative_error * np.abs(observed)) ** 2 + 1e-6 * ensemble_variance
+    if min_fraction_of_spread > 0.0:
+        cd = np.maximum(cd, (min_fraction_of_spread ** 2) * ensemble_variance)
+    return cd
 
 
 def score_error_variance(ensemble_variance: np.ndarray, relative_error: float) -> np.ndarray:
@@ -168,7 +185,7 @@ def gaspari_cohn_taper(distance: np.ndarray, cutoff: float) -> np.ndarray:
     return np.clip(taper, 0.0, 1.0)
 
 
-def _drop_degenerate_response_columns(sim_array: np.ndarray, hist_vector: np.ndarray, rel_threshold: float = 1e-8) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _drop_degenerate_response_columns(sim_array: np.ndarray, hist_vector: np.ndarray, rel_threshold: float = 1e-8, scale_free: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Drop response columns (e.g. a summary vector at a timestep where
     nothing has happened yet -- no production before breakthrough, for
     instance) whose variance across the ensemble is zero, or small enough
@@ -194,10 +211,32 @@ def _drop_degenerate_response_columns(sim_array: np.ndarray, hist_vector: np.nda
     into the *original* columns) is exposed so a caller that also has a
     per-column localization matrix (built against those same original
     columns) can apply the identical mask and keep both arrays aligned.
+
+    ``scale_free`` fixes a units bug in the default rule. ``variance.max()``
+    is taken over columns in *different physical units*, so the threshold is
+    set by whichever vector has the largest numerical magnitude. On SPE10
+    that is ``WWIR:INJ1`` in m3/day, whose ensemble variance reaches 9.5e7 --
+    making the cutoff ~0.95 in absolute variance. A water cut is a
+    dimensionless fraction in [0, 1], so its variance can never exceed 0.25:
+    **it is arithmetically impossible for any WWCT column to survive
+    whenever a rate column is present**, however informative it is. Measured
+    on a real run, ``WWCT:PROD2`` had an ensemble std of 0.223 about a mean
+    of 0.154 and was still discarded as "degenerate".
+
+    With ``scale_free=True`` each column is judged against its *own* scale
+    instead, which is what the original docstring's intent (catch a constant
+    column carrying only float rounding noise) actually requires. Left
+    ``False`` by default so previously published results stay reproducible.
     """
 
-    variance = np.var(sim_array, axis=0)
-    keep = variance > rel_threshold * variance.max()
+    if scale_free:
+        std = np.std(sim_array, axis=0)
+        scale = np.maximum(np.abs(np.mean(sim_array, axis=0)), np.abs(hist_vector))
+        relative = np.where(scale > 0, std / np.maximum(scale, 1e-30), 0.0)
+        keep = (std > 0) & (relative > rel_threshold)
+    else:
+        variance = np.var(sim_array, axis=0)
+        keep = variance > rel_threshold * variance.max()
     return sim_array[:, keep], hist_vector[keep], keep
 
 
@@ -380,6 +419,9 @@ def update_local_analysis_schedule(
     inflation: float = 1.0,
     observation_error: float = 0.05,
     rng: np.random.Generator | None = None,
+    simulate_fn: Callable[[np.ndarray], np.ndarray] | None = None,
+    scale_free_filter: bool = False,
+    min_error_fraction_of_spread: float = 0.0,
 ) -> np.ndarray:
     """Multi-step ES-MDA correction directly in physical parameter space
     (no PLSR dimensionality reduction), using **local analysis**: each
@@ -409,17 +451,34 @@ def update_local_analysis_schedule(
 
     Same multi-step schedule / covariance-inflation mechanics as
     :func:`update_plsr_schedule` -- see its docstring for why.
+
+    ``simulate_fn``, if given, is called as ``simulate_fn(m_current)`` after
+    every ``alphas`` sub-step, to re-simulate the ensemble's production
+    response under the just-updated parameters before the *next* sub-step's
+    gain is computed -- the textbook Emerick & Reynolds re-simulate-every-
+    step ES-MDA. Without it (the default), every sub-step's gain is built
+    from the *same* ``sim_array`` this function was called with, i.e. from
+    the pre-update parameters -- a documented cost-saving approximation
+    (avoids multiplying per-stage simulator cost by ``len(alphas)``) that
+    from sub-step 2 onward correlates already-moved parameters against a
+    stale response. ``simulate_fn`` must return an array with the same
+    *original, unfiltered* column layout ``sim_array`` had on entry to this
+    function -- the degenerate-column mask computed once above is re-applied
+    to its output, so caller and callee stay aligned on which columns and
+    which ``groups`` indices mean what.
     """
 
-    sim_array, hist_vector, keep = _drop_degenerate_response_columns(sim_array, hist_vector)
+    sim_array, hist_vector, keep = _drop_degenerate_response_columns(sim_array, hist_vector, scale_free=scale_free_filter)
     groups = _remap_groups(groups, keep)
 
     ne = m_prior.shape[0]
-    cd = observation_error_variance(hist_vector, np.var(sim_array, axis=0), observation_error)
+    cd = observation_error_variance(hist_vector, np.var(sim_array, axis=0), observation_error,
+                                    min_fraction_of_spread=min_error_fraction_of_spread)
 
     rng = rng if rng is not None else np.random.default_rng()
 
     m_current = m_prior
+    response = sim_array
     for alpha in alphas:
         perturbed_obs = rng.normal(np.tile(hist_vector, (ne, 1)), np.sqrt(alpha * cd))
         m_next = m_current.copy()
@@ -428,7 +487,7 @@ def update_local_analysis_schedule(
             if group.obs_indices.size == 0:
                 continue
 
-            g_local = sim_array[:, group.obs_indices]
+            g_local = response[:, group.obs_indices]
             m_local = m_current[:, group.cell_indices]
 
             cov_mg = ESMDA._covariance(m_local, g_local) * group.taper
@@ -442,5 +501,9 @@ def update_local_analysis_schedule(
         if inflation != 1.0:
             mean = m_current.mean(axis=0)
             m_current = mean + inflation * (m_current - mean)
+
+        if simulate_fn is not None:
+            fresh = simulate_fn(m_current)
+            response = fresh[:, keep]
 
     return clip_to_prior_range(m_current, m_prior)

@@ -109,8 +109,14 @@ def plot_production_fan_charts(
                 ax.set_xlabel("years")
 
     axes[0][0].legend(fontsize=7, loc="best")
-    fig.suptitle(title)
-    fig.tight_layout()
+    # A long title on a narrow (few-column) figure overflows both edges at
+    # the default fontsize -- shrink it and let matplotlib wrap.
+    fig.suptitle(title, fontsize=min(12, 10 + n_stages), wrap=True)
+    # tight_layout doesn't reserve space for suptitle on its own -- fine
+    # with the usual few rows, but a tall grid (many keys) pushes row 0's
+    # titles right up into it. Scale the top margin down with row count so
+    # the reserved band stays roughly constant in absolute figure-inches.
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, min(0.97, 1.0 - 0.35 / (2.6 * n_keys))))
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
 

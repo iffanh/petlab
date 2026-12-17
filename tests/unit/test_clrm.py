@@ -146,6 +146,41 @@ def test_clrm_stage_loop_reduces_permx_mismatch(tmp_path, monkeypatch):
     assert Path(config.output_dir, "clrm_result.json").is_file()
 
 
+def test_clrm_stage_covering_fewer_than_all_controls_falls_back_to_last_best(tmp_path, monkeypatch):
+    """A config truncated to fewer stages than its control count never
+    freezes every index -- applied_controls must still fill in from the
+    last stage's best guess instead of KeyError-ing (regression: this is
+    exactly what a config collapsed to a single early stage, e.g. to test
+    a larger Ne cheaply before committing to the full horizon, looks like)."""
+    monkeypatch.setattr(ensemble, "create", _fake_create(tmp_path))
+    monkeypatch.setattr(objective, "evaluate", _fake_evaluate)
+    monkeypatch.setattr(optimization, "optimize", _fake_optimize)
+
+    prior = _make_config("stub_prior", ne=8)
+    truth = _make_config("stub_truth", ne=1)
+
+    config = CLRMConfig(
+        name="stub_clrm_truncated",
+        prior=prior,
+        truth=truth,
+        truth_case_number=100,
+        stages=[
+            CLRMStageConfig(checkpoint_years=1.0, control_indices=[0, 1]),
+        ],
+        updated_parameters=["$PERMFILE"],
+        output_dir=str(tmp_path / "clrm_out_truncated"),
+    )
+
+    result = clrm.run(config, simulator_path="stub")
+
+    assert len(result.applied_controls) == 4
+    # indices 2/3 were never frozen -- _fake_optimize returns x_best=x0, and
+    # x0 for a first (never-warm-started) stage is each control's default.
+    assert result.applied_controls[2] == pytest.approx(prior.controls[2].default)
+    assert result.applied_controls[3] == pytest.approx(prior.controls[3].default)
+    assert np.isfinite(result.final_truth_objective)
+
+
 def test_stage_localization_radius_schedule_holds_last_entry():
     """A list is a per-stage schedule that may widen as more of the field
     gets swept; stages past its end reuse the last entry, so the list is

@@ -1,0 +1,2820 @@
+{
+  "mode": "openloop",
+  "arm": "unconstrained",
+  "config": {
+    "n_ensemble": 100,
+    "prior_width": 1.0,
+    "obs_rel_error": 0.05,
+    "obs_abs_floor": 1.0,
+    "n_starts": 4
+  },
+  "n_truths": 100,
+  "npv_mean": 122992.81346529444,
+  "npv_sd": 12509.322248104365,
+  "npv_p10": 106757.00966580963,
+  "npv_p90": 142213.35304901656,
+  "n_stages_infeasible": 0,
+  "n_stages_total": 100,
+  "runs": [
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10088,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.06267224112645,
+        22.248530863102985,
+        10.0,
+        10.0,
+        10.0,
+        34.12622498043335,
+        64.49899042208668
+      ],
+      "npv": 129809.74251653178,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122324.73284728956,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10225,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.25079903703042,
+        22.221023336345485,
+        10.0,
+        10.0,
+        10.0,
+        33.341875122106245,
+        68.98215288463632
+      ],
+      "npv": 129393.81008384058,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123200.69769984364,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10362,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.40696253649102,
+        21.844388733743536,
+        10.0,
+        10.0,
+        10.0,
+        32.13866896427248,
+        67.37949439416407
+      ],
+      "npv": 130552.60735365542,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120163.22765722078,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10499,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.63151732171936,
+        22.232210545774823,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        75.39700256228072
+      ],
+      "npv": 100623.58937508601,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121789.6855783681,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10636,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.865107327946546,
+        22.654442258403794,
+        10.0,
+        10.0,
+        10.0,
+        11.873147691814626,
+        64.16889904136906
+      ],
+      "npv": 122972.75114696837,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123193.34957846715,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10773,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.97087859746607,
+        23.72263842156992,
+        10.0,
+        10.0,
+        10.0,
+        15.030717005399374,
+        61.898148348101174
+      ],
+      "npv": 118044.42708176913,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123432.13103436411,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 10910,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.907421514067586,
+        22.440596143757343,
+        10.0,
+        10.0,
+        10.0,
+        12.999675705581236,
+        65.09585274874689
+      ],
+      "npv": 131653.88690221915,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123331.36684295755,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11047,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.560986011503225,
+        21.350143849658437,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        74.15111529677165
+      ],
+      "npv": 137060.01361377473,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121345.6235881108,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11184,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.7348006631298,
+        21.62638597260924,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        58.000000986086064
+      ],
+      "npv": 100534.71445941743,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122174.77943150101,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11321,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.28695859047498,
+        23.196573863826213,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.28486344193543
+      ],
+      "npv": 112595.91101532937,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123938.07326067703,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11458,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.19892990723331,
+        22.335114031930345,
+        10.0,
+        10.0,
+        14.123486852328417,
+        40.30247593455536,
+        59.8722029506382
+      ],
+      "npv": 112151.27829880868,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124660.11315582482,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11595,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.35256071856944,
+        22.839763760692605,
+        10.0,
+        10.0,
+        10.0,
+        13.360611488738318,
+        63.72755493275285
+      ],
+      "npv": 122858.09629500874,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123972.74291147538,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11732,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.11651273454053,
+        23.067484820436952,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.45906444635868
+      ],
+      "npv": 100274.3206480958,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124985.35937448623,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 11869,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.45021982642121,
+        22.32489773779028,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        75.58668949880081
+      ],
+      "npv": 119336.0249975703,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122005.37692970461,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12006,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.62139264232721,
+        21.538748110471367,
+        10.0,
+        10.0,
+        10.0,
+        32.412873414693586,
+        67.70104159716502
+      ],
+      "npv": 115731.62691678989,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122845.36607200738,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12143,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.543909300452036,
+        22.21511046150964,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        75.59174757269408
+      ],
+      "npv": 110352.23492728465,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124305.43489670398,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12280,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.88563188632222,
+        22.01489925518224,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.33393131659946
+      ],
+      "npv": 124531.87459675931,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122454.55860486628,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12417,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.24226588573576,
+        22.841668125567054,
+        10.0,
+        10.0,
+        10.0,
+        39.07525091880536,
+        61.94488163380151
+      ],
+      "npv": 123548.23332449696,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123376.79144530179,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12554,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.56795492408285,
+        21.767514613965673,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        58.80001929506351
+      ],
+      "npv": 130538.32361189571,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121641.20212184609,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12691,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.38761687721821,
+        22.79162581639197,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        79.18477426545226
+      ],
+      "npv": 143546.12265595613,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123202.0834222949,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12828,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.29070193480306,
+        22.12946653777925,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.07227350508717
+      ],
+      "npv": 127752.60405585659,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121746.20461564604,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 12965,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.96664772653691,
+        22.68027371983389,
+        10.0,
+        10.0,
+        10.0,
+        22.284075587678803,
+        62.42098982599893
+      ],
+      "npv": 142665.11856147717,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123535.43329803206,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13102,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.85787365122262,
+        22.276063785520847,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        56.01170248745821
+      ],
+      "npv": 113452.58295650691,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120353.59375436426,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13239,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.12384433008226,
+        21.824366913381255,
+        10.0,
+        10.0,
+        21.567618338942037,
+        23.633321621258013,
+        59.61375383569124
+      ],
+      "npv": 117440.81744575471,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120780.10760931975,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13376,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.93927270994855,
+        22.456484918609295,
+        10.0,
+        10.0,
+        10.0,
+        27.37785994287407,
+        67.54420907845618
+      ],
+      "npv": 134076.24287873,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124253.54670343181,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13513,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.754701328664765,
+        21.899434730346247,
+        10.0,
+        10.0,
+        10.0,
+        29.128317709537185,
+        65.06084767735787
+      ],
+      "npv": 118475.41335481234,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122653.44998731172,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13650,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.48938649307882,
+        21.5605258051182,
+        10.0,
+        10.0,
+        20.414706748679553,
+        30.05606731442379,
+        58.20126102206924
+      ],
+      "npv": 106781.33073736538,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121522.7696888124,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13787,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.25099728029135,
+        23.144204858808912,
+        10.0,
+        10.0,
+        10.0,
+        48.93433621351464,
+        69.11059729741575
+      ],
+      "npv": 114245.19696184098,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122408.6398409063,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 13924,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.910622897207794,
+        23.402547646731374,
+        10.0,
+        10.0,
+        10.0,
+        24.402772731013826,
+        63.400000113749066
+      ],
+      "npv": 114912.00897622813,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124511.8246736351,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14061,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.431473582588495,
+        22.48203978357378,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        55.80013803110085
+      ],
+      "npv": 117677.61275862467,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120376.3262764703,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14198,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.25262696239996,
+        22.463545400179523,
+        10.0,
+        10.0,
+        10.0,
+        13.282294314506814,
+        69.40408737035844
+      ],
+      "npv": 106427.33204438143,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121667.58395655568,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14335,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.21705574158379,
+        21.221870080178423,
+        10.0,
+        10.0,
+        10.0,
+        13.22740863755258,
+        60.800039602948466
+      ],
+      "npv": 119233.48990021819,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121490.01667263526,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14472,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.15575298107671,
+        22.7087681256091,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.2355175984038
+      ],
+      "npv": 125089.83678371795,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124957.78117405249,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14609,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.30004328754667,
+        21.82626353139864,
+        10.0,
+        10.0,
+        10.0,
+        28.601460587415566,
+        69.42555171027642
+      ],
+      "npv": 137038.22904497857,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121158.55575935432,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14746,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.04329877479226,
+        22.439369372982704,
+        10.0,
+        10.0,
+        10.0,
+        13.618971573445954,
+        64.07878367673044
+      ],
+      "npv": 126402.8817791324,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123072.86119156852,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 14883,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.27185169232622,
+        21.781612215059333,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        54.000039671567215
+      ],
+      "npv": 131052.01048422624,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120777.81748474136,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15020,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.22401300774477,
+        22.78867200764242,
+        10.0,
+        10.0,
+        10.0,
+        36.98070009290255,
+        68.49855017073085
+      ],
+      "npv": 125421.42149217776,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122905.7894794843,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15157,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.52845761488144,
+        23.47944771613484,
+        10.0,
+        10.0,
+        10.0,
+        39.871815218666484,
+        65.07904618053405
+      ],
+      "npv": 126813.04975079831,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123654.00940032628,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15294,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.98662540211882,
+        22.886650875610812,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        75.5076853502319
+      ],
+      "npv": 115846.14271308863,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123736.55612821273,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15431,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.44626219977958,
+        21.7638536657287,
+        10.0,
+        10.0,
+        24.000884247670385,
+        47.27194136964435,
+        59.106967102801484
+      ],
+      "npv": 143067.6333730491,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121373.06196646584,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15568,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.72446039984219,
+        21.826692177223176,
+        10.0,
+        10.0,
+        41.8202549865392,
+        41.20171165917992,
+        59.3237323773623
+      ],
+      "npv": 108740.94717806633,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121226.21709852219,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15705,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.691925391722116,
+        22.462223958470073,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        54.60003441464711
+      ],
+      "npv": 141135.8314059654,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121006.58743090327,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15842,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.08326619883624,
+        21.740455690720168,
+        10.0,
+        10.0,
+        10.0,
+        22.756411683020374,
+        67.341107562622
+      ],
+      "npv": 142736.54649413528,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122059.68142135142,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 15979,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.324442463205614,
+        22.9192403620799,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        73.82318300591233
+      ],
+      "npv": 135240.45282460377,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 125207.51187531662,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16116,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.52115062044006,
+        21.515866130245044,
+        10.0,
+        10.0,
+        10.550330659176552,
+        10.418223882408935,
+        59.60458025931425
+      ],
+      "npv": 126880.86976527776,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123944.18769770129,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16253,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.620840409665085,
+        22.17313138667213,
+        10.0,
+        10.0,
+        10.0,
+        45.66704554547329,
+        64.25651066798002
+      ],
+      "npv": 113679.78367336409,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121909.45749409379,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16390,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.572330930366206,
+        22.808012389460515,
+        10.0,
+        10.0,
+        10.0,
+        19.01078875511734,
+        69.22101692180263
+      ],
+      "npv": 122859.36019660173,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 125338.94866871453,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16527,
+      "applied_controls": [
+        50.0,
+        50.0,
+        35.946751219825885,
+        21.059896970034632,
+        10.0,
+        10.0,
+        10.0,
+        34.0580331067092,
+        68.87689963389903
+      ],
+      "npv": 143050.3970582881,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122826.7979391296,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16664,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.781837755736966,
+        22.602622416703923,
+        10.0,
+        10.0,
+        18.360841388801724,
+        26.41964248194768,
+        55.64186544744685
+      ],
+      "npv": 138554.27443571496,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123735.84733660707,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16801,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.71666434032217,
+        21.378406203990387,
+        10.0,
+        10.0,
+        10.0,
+        39.119338700592465,
+        66.68089748224533
+      ],
+      "npv": 146020.00921974165,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121911.7536085883,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 16938,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.718231123965005,
+        22.381057150699718,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        75.5756313960925
+      ],
+      "npv": 120637.04118539786,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123305.69468577001,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17075,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.487339453113044,
+        22.489436144487286,
+        10.0,
+        10.0,
+        10.0,
+        46.983921265090615,
+        63.70948034826897
+      ],
+      "npv": 113820.98599994226,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122719.30647912946,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17212,
+      "applied_controls": [
+        50.0,
+        50.0,
+        33.35374706281459,
+        20.04475704960211,
+        12.20034174190815,
+        10.0,
+        10.0,
+        10.0,
+        55.60000006141612
+      ],
+      "npv": 116010.09956024597,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122687.88641219512,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17349,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.595335593368674,
+        22.668656998493997,
+        10.0,
+        10.0,
+        10.0,
+        18.069514833226034,
+        60.520677834447085
+      ],
+      "npv": 124624.25611306912,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123719.66830900256,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17486,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.973919508608745,
+        23.971339090473055,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        73.26746363528959
+      ],
+      "npv": 112010.96824090244,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123484.08278791427,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17623,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.679993515437815,
+        22.915359336616497,
+        10.0,
+        10.0,
+        10.0,
+        34.37459709933231,
+        64.64874335636867
+      ],
+      "npv": 116347.22608191906,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124923.47074677522,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17760,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.06272272458185,
+        22.781120642263847,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        59.20000623658975
+      ],
+      "npv": 128675.9134935558,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122649.31211776198,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 17897,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.076435354337555,
+        23.015282362821377,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        76.96290343113246
+      ],
+      "npv": 130490.1795313262,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122957.69613952356,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18034,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.49598860273107,
+        22.449848887494657,
+        10.0,
+        10.0,
+        16.230834173834925,
+        23.915599313673717,
+        57.40000847969732
+      ],
+      "npv": 104996.28099355362,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122459.02198763624,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18171,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.555959095315174,
+        22.478482544155973,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        76.47547802615014
+      ],
+      "npv": 99768.02945497615,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122237.65705732223,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18308,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.115805763476814,
+        21.947465079123468,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        51.60001190026599
+      ],
+      "npv": 116860.82699400575,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121181.16999521165,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18445,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.10094214565183,
+        22.52297347811602,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        76.28769711810446
+      ],
+      "npv": 112242.3974220363,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123575.71033411258,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18582,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.642133656971446,
+        21.864524295634208,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        73.82927665555542
+      ],
+      "npv": 140177.41061702708,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122557.87644459773,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18719,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.06393240130804,
+        21.678121837841527,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        55.200002046956556
+      ],
+      "npv": 115019.54984954989,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121174.9496711287,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18856,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.57848030853048,
+        22.905096484538927,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        58.00027786779842
+      ],
+      "npv": 134806.5761980597,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124714.78220623067,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 18993,
+      "applied_controls": [
+        50.0,
+        50.0,
+        41.108709643125565,
+        23.8873682641168,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        55.8007640664008
+      ],
+      "npv": 116874.97804232912,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123126.97186772859,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19130,
+      "applied_controls": [
+        50.0,
+        50.0,
+        40.04603904003166,
+        23.61893966656824,
+        10.0,
+        10.0,
+        17.28448543946866,
+        25.240345284351882,
+        56.00000012759773
+      ],
+      "npv": 140013.60257020814,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124099.89213940939,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19267,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.04228045540315,
+        22.6328811992227,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.67188689468647
+      ],
+      "npv": 123688.3992484584,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123518.80213089581,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19404,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.11014949062067,
+        21.730323127219044,
+        10.0,
+        10.0,
+        10.0,
+        38.069950969398135,
+        64.11624408484019
+      ],
+      "npv": 138980.47674946894,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122143.47077611415,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19541,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.79900207186482,
+        22.181677089831965,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        76.94472738839028
+      ],
+      "npv": 106143.55411285104,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123420.06291813777,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19678,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.019299815101526,
+        22.56984318272743,
+        10.0,
+        10.0,
+        10.0,
+        27.479421710955666,
+        66.99066343685332
+      ],
+      "npv": 130751.29615988414,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122508.96147341047,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19815,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.625262831912686,
+        23.16501723254464,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        71.18091638756869
+      ],
+      "npv": 129950.41752398749,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123882.48229493268,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 19952,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.07963613016258,
+        22.173996052672138,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.76721572983212
+      ],
+      "npv": 141977.40710325935,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121437.97556321017,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20089,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.1865529989523,
+        21.559660771344426,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        77.95710414196735
+      ],
+      "npv": 121591.26009721236,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120090.75544814901,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20226,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.95826934387617,
+        22.125310732333407,
+        10.0,
+        10.0,
+        10.0,
+        41.99578041411662,
+        68.9585853733855
+      ],
+      "npv": 145307.00695744768,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123178.1201840091,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20363,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.3236114985417,
+        21.479910099357905,
+        10.0,
+        10.0,
+        10.0,
+        26.911206173538872,
+        61.02602282883119
+      ],
+      "npv": 106801.99456304085,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121520.57154031728,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20500,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.049217726080236,
+        23.047383338989164,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.5809385951782
+      ],
+      "npv": 108167.63183106737,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123548.34856551127,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20637,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.58603611951845,
+        22.24048211809509,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        76.03798644318545
+      ],
+      "npv": 142163.15688096537,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124502.9200705453,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20774,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.96830767560076,
+        22.428511448276442,
+        10.0,
+        10.0,
+        10.0,
+        32.221680555048565,
+        65.74749765907265
+      ],
+      "npv": 110494.74166560604,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123654.13515825359,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 20911,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.90190915923167,
+        22.61984795620188,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        60.60227637383298
+      ],
+      "npv": 144542.40354246652,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 124200.77787544034,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21048,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.02628486881394,
+        21.693882764746284,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        55.2000000660781
+      ],
+      "npv": 120426.04497376751,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122256.59983651835,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21185,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.22760922766316,
+        22.51274844510388,
+        10.0,
+        10.0,
+        10.0,
+        42.55335777339264,
+        68.69037982363965
+      ],
+      "npv": 104920.45829589742,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122518.64198824897,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21322,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.62554293606892,
+        22.393781176087874,
+        10.0,
+        10.0,
+        10.0,
+        32.64967403846183,
+        62.577441604618926
+      ],
+      "npv": 120983.7579253365,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122402.18480210219,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21459,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.80840317104348,
+        23.079898424914134,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        79.90193916405619
+      ],
+      "npv": 110293.7246843586,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123494.63995660767,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21596,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.92699325442959,
+        22.45590144420693,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        72.4068562933341
+      ],
+      "npv": 105625.5536600643,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122018.23676609383,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21733,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.502610359130166,
+        22.923974247122008,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        77.23280944724877
+      ],
+      "npv": 132709.6834289449,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121436.9832500999,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 21870,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.11296020294967,
+        22.434089875972887,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        75.12823067552817
+      ],
+      "npv": 123818.92756553751,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122231.76208003392,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22007,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.63178799540725,
+        21.53315237689371,
+        10.0,
+        10.0,
+        17.359590993073656,
+        25.2131754344534,
+        55.60022276186772
+      ],
+      "npv": 143200.53448582703,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 120698.04554340731,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22144,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.93390059639866,
+        23.040358216548036,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        74.85193115448715
+      ],
+      "npv": 115155.18185878229,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123893.71338313658,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22281,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.63014877828997,
+        22.939276871076267,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        77.00609318891199
+      ],
+      "npv": 138462.1294598665,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122795.76809514753,
+          "feasible": true,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22418,
+      "applied_controls": [
+        50.0,
+        50.0,
+        36.03971438643415,
+        20.708058697372532,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        57.801785089974594
+      ],
+      "npv": 108679.90550608533,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121661.81855339553,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22555,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.316886963825304,
+        22.81831444337719,
+        10.0,
+        10.0,
+        18.094917429276002,
+        26.18398930231903,
+        55.40027248264768
+      ],
+      "npv": 128770.33332625494,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121478.81197196778,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22692,
+      "applied_controls": [
+        50.0,
+        50.0,
+        39.74411310476278,
+        23.225901480673663,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        55.80036320755282
+      ],
+      "npv": 123109.73363280759,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123450.95091504126,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22829,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.01611661105861,
+        22.361297244539443,
+        10.0,
+        10.0,
+        10.0,
+        14.551891692124403,
+        63.19839501587714
+      ],
+      "npv": 113562.45565493594,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122717.75026300664,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 22966,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.89834815800833,
+        22.058119234442582,
+        10.0,
+        10.0,
+        18.212335481069864,
+        18.011993020529925,
+        58.7342224119578
+      ],
+      "npv": 124808.53939249011,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122043.12257942645,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 23103,
+      "applied_controls": [
+        50.0,
+        50.0,
+        37.865493265338166,
+        21.91516478029749,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        70.4834788691103
+      ],
+      "npv": 145488.444303192,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 123685.34465299502,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 23240,
+      "applied_controls": [
+        48.375807831714155,
+        50.0,
+        36.846262969256934,
+        21.90570139797654,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        57.20000087715789
+      ],
+      "npv": 118730.15735366108,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 122115.06394807906,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 23377,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.258186990668484,
+        22.200363777044945,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        74.5664625577865
+      ],
+      "npv": 109715.97408864778,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 125410.01858563564,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 23514,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.18231171705482,
+        22.050640085797877,
+        10.0,
+        10.0,
+        17.436261869896025,
+        25.395622092265494,
+        55.800416869934416
+      ],
+      "npv": 106538.12002180782,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121884.48507661719,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    },
+    {
+      "mode": "openloop",
+      "arm": "unconstrained",
+      "seed": 23651,
+      "applied_controls": [
+        50.0,
+        50.0,
+        38.31045285137198,
+        22.019136757972422,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        57.20037248724958
+      ],
+      "npv": 111466.60000137702,
+      "stages": [
+        {
+          "stage": 0,
+          "predicted": 121386.65916884024,
+          "feasible": true,
+          "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "margin": 0.0,
+          "lipschitz": 0.0,
+          "realised_violation": []
+        }
+      ]
+    }
+  ]
+}

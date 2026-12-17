@@ -14,7 +14,7 @@
 # Stop it:    touch STOP_REPEATS   (finishes the run in flight, then exits)
 
 set -u
-cd /home/iffanh/playground/petlab
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 BASE=data/SPE10_CLRM/SPE10_CLRM_v4.json
 MIN_FREE_GB=30
