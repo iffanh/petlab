@@ -96,6 +96,10 @@ def ensemble_npv(case):
     members = sorted(os.listdir(base))
     summary = {m: {k[:-4]: f"{base}/{m}/{k}" for k in os.listdir(f"{base}/{m}")} for m in members}
     deck = f"{B}/{case}/stage_{stage}/ensemble/{members[0]}/{members[0]}.DATA"
+    if not os.path.exists(deck):
+        # The simulation distillate omits the decks; every ensemble deck is
+        # generated from the base deck, so its unit system is the same.
+        deck = "data/SPE10_CLRM/SPE10_CLRM.DATA"
     unit = obj.get_unit(deck)
     return obj.calculate_npv(summary, [True] * len(members), unit).sum(axis=0)
 
@@ -221,7 +225,10 @@ def fig_structure_assim_column():
             for c, color in zip(closed, C_CLOSED):
                 ax.plot([xs[1], xs[2]], [na, c], color=color, lw=1.3, marker="o", ms=4, zorder=3)
             mean_assim = np.mean(closed) - na
-            ax.annotate(f"{mean_assim:+.1f} avg", xy=(2.0, na), xytext=(6, -4),
+            # Just below the noassim level, flush right: the grey segment
+            # ends at noassim and the seed lines rise from it, so this
+            # corner is free.
+            ax.annotate(f"{mean_assim:+.1f} avg", xy=(2.3, na), xytext=(0, -9),
                         textcoords="offset points", ha="right", va="top", fontsize=TICK_PT, color=C_ASSIM,
                         fontweight="bold", bbox=bbox)
             ax.set_xticks(xs)
@@ -283,6 +290,14 @@ def fig_controls():
 TRUTH_LOG_PERMX = None
 
 
+PRIOR_DIR = "data/SPE10_CLRM/studies/truth_1_singleperm"
+
+
+def inc_values(path):
+    """Values of a one-keyword Eclipse include (keyword line, values, '/')."""
+    return np.array([float(v) for v in open(path).read().split()[1:-1]])
+
+
 def truth_log_permx():
     global TRUTH_LOG_PERMX
     if TRUTH_LOG_PERMX is None:
@@ -311,7 +326,14 @@ def member_rmse_by_stage(run):
     ed = f"{B}/{run}/stage_0/ensemble"
     members_0 = sorted(int(d.split("_")[-1]) for d in os.listdir(ed)
                         if d.startswith(f"{STEM}_") and os.path.isdir(f"{ed}/{d}"))
-    prior = np.array([np.log(deck_permx(f"{ed}/{STEM}_{c}/{STEM}_{c}.DATA")) for c in members_0])
+    if members_0:
+        prior = np.array([np.log(deck_permx(f"{ed}/{STEM}_{c}/{STEM}_{c}.DATA")) for c in members_0])
+    else:
+        # The simulation distillate omits the decks. Deck SPE10_CLRM_<c> took
+        # its PERMX from PERMX_<c>.INC (IncrementalArray), so read the same
+        # file-backed prior directly; case numbers from the stage-0 summaries.
+        cases = sorted(int(m.split("_")[-1]) for m in os.listdir(f"{ed}/results/summary"))
+        prior = np.array([np.log(inc_values(f"{PRIOR_DIR}/PERMX_{c}.INC")) for c in cases])
     out = [np.sqrt(((prior - truth) ** 2).mean(axis=1)).mean()]
 
     stages = sorted(int(d.split("_")[1]) for d in os.listdir(f"{B}/{run}")

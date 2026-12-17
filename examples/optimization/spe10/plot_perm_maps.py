@@ -60,6 +60,14 @@ def deck_array(path, kw="PERMX"):
     return np.array([float(x) for x in r[:r.index("/")].split()])
 
 
+PRIOR_DIR = "data/SPE10_CLRM/studies/truth_1_singleperm"
+
+
+def inc_values(path):
+    """Values of a one-keyword Eclipse include (keyword line, values, '/')."""
+    return np.array([float(v) for v in open(path).read().split()[1:-1]])
+
+
 def grid(v):
     return np.log10(np.asarray(v).reshape(NX, NY, order="F"))
 
@@ -86,10 +94,19 @@ def ensemble_mean(run, stage, which="prior"):
     ed = f"{B}/{run}/stage_{stage}/ensemble"
     cases = sorted(int(d.split("_")[-1]) for d in os.listdir(ed)
                    if d.startswith(f"{STEM}_") and os.path.isdir(f"{ed}/{d}"))
+    if not cases and stage == 0:
+        # The distillate keeps no decks: the stage-0 ensemble is the
+        # file-backed prior, PERMX_<case>.INC for the cases that were run.
+        cases = sorted(int(f.split("_")[-1]) for f in os.listdir(f"{ed}/results/summary")
+                       if f.startswith(f"{STEM}_") and f.split("_")[-1].isdigit())
+        return np.mean([np.log(inc_values(f"{PRIOR_DIR}/PERMX_{c}.INC")) for c in cases], axis=0)
     return np.mean([np.log(deck_array(f"{ed}/{STEM}_{c}/{STEM}_{c}.DATA")) for c in cases], axis=0)
 
 
 def truth_field(run, case):
+    deck = f"{B}/{run}/truth/BASE_{STEM}_Truth/{STEM}_{case}/{STEM}_{case}.DATA"
+    if not os.path.exists(deck):  # distillate: no truth deck, use the include
+        return np.log(inc_values(f"{PRIOR_DIR}/PERMX_{case}.INC"))
     return np.log(deck_array(f"{B}/{run}/truth/BASE_{STEM}_Truth/{STEM}_{case}/{STEM}_{case}.DATA"))
 
 
@@ -145,27 +162,32 @@ def fig_closed_posteriors(scenarios, vmin, vmax):
     print(f"wrote {p}")
 
 
+def make(gen):
+    """Both permeability-map figures for one study generation."""
+    globals()["GEN"] = gen
+    labels = {"": "unconstrained", "c": "capped", "d": "demanding (VaR)", "f": "demanding (CVaR)"}
+    scenarios = []
+    for a in ("", "c", "d", "f"):
+        seeds = [s for s in (1, 2, 3) if os.path.isdir(f"{B}/closed_{gen}{a}_s{s}")]
+        if seeds:
+            scenarios.append((a, labels[a], 201, seeds))
+    if not scenarios:
+        return
+
+    base_run = f"closed_{gen}{scenarios[0][0]}_s{scenarios[0][3][0]}"
+    tr = truth_field(base_run, scenarios[0][2])
+    pri = ensemble_mean(base_run, 0, "prior")
+    all_posteriors = [posterior_field(f"closed_{gen}{arm}_s{s}")
+                      for arm, _, _, seeds in scenarios for s in seeds]
+    fields = [tr, pri] + all_posteriors
+    vmin = min(grid(np.exp(x)).min() for x in fields)
+    vmax = max(grid(np.exp(x)).max() for x in fields)
+
+    fig_truth_prior(scenarios, vmin, vmax)
+    fig_closed_posteriors(scenarios, vmin, vmax)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    labels = {"": "unconstrained", "c": "capped", "d": "demanding (VaR)", "f": "demanding (CVaR)"}
     for gen in (sys.argv[1:] or ["v2", "v3"]):
-        globals()["GEN"] = gen
-        scenarios = []
-        for a in ("", "c", "d", "f"):
-            seeds = [s for s in (1, 2, 3) if os.path.isdir(f"{B}/closed_{gen}{a}_s{s}")]
-            if seeds:
-                scenarios.append((a, labels[a], 201, seeds))
-        if not scenarios:
-            continue
-
-        base_run = f"closed_{gen}{scenarios[0][0]}_s{scenarios[0][3][0]}"
-        tr = truth_field(base_run, scenarios[0][2])
-        pri = ensemble_mean(base_run, 0, "prior")
-        all_posteriors = [posterior_field(f"closed_{gen}{arm}_s{s}")
-                          for arm, _, _, seeds in scenarios for s in seeds]
-        fields = [tr, pri] + all_posteriors
-        vmin = min(grid(np.exp(x)).min() for x in fields)
-        vmax = max(grid(np.exp(x)).max() for x in fields)
-
-        fig_truth_prior(scenarios, vmin, vmax)
-        fig_closed_posteriors(scenarios, vmin, vmax)
+        make(gen)

@@ -533,9 +533,13 @@ def npv_by_feasibility_column():
                                boxprops=dict(lw=0.5))
             for patch, c in zip(bp["boxes"], colors):
                 patch.set_facecolor(c); patch.set_alpha(.45)
-            for p_, n, d in zip(positions, ns, data):
-                ax[a].annotate(f"n={n}", xy=(p_, d.max()), xytext=(0, 1.5), textcoords="offset points",
-                               ha="center", va="bottom", fontsize=TICK_PT)
+            # Counts in one row along the top of the panel, coloured like
+            # their box, clear of whiskers and outliers (headroom set below).
+            trans = ax[a].get_xaxis_transform()
+            for p_, n, c in zip(positions, ns, colors):
+                ax[a].text(p_, 0.975, f"{n}", transform=trans, ha="center", va="top",
+                           fontsize=TICK_PT, color={feas_color: "#1a661a", infeas_color: "#a31d1d"}[c])
+            ax[a].set_xlim(min(positions) - 1.0, max(positions) + 1.0)
             ax[a].set_xticks(mode_ticks)
             ax[a].set_xticklabels(MODES, rotation=25, ha="right", rotation_mode="anchor")
             ax[a].set_title(short[arm], pad=3)
@@ -543,6 +547,10 @@ def npv_by_feasibility_column():
             ax[a].margins(y=0.13)
             ax[a].set_ylabel(r"NPV [$\times 10^3$]")
             ax[a].label_outer()
+        lo, hi = ax[0].get_ylim()  # shared y: room above the data for the counts
+        ticks = [t for t in ax[0].get_yticks() if lo <= t <= hi]
+        ax[0].set_ylim(lo, hi + 0.10 * (hi - lo))
+        ax[0].set_yticks(ticks)  # no tick in the headroom
         handles = [plt.Rectangle((0, 0), 1, 1, fc=feas_color, alpha=.45, label="feasible"),
                    plt.Rectangle((0, 0), 1, 1, fc=infeas_color, alpha=.45, label="infeasible")]
         fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
@@ -1237,6 +1245,7 @@ def npv_cdf_paired_column():
             axis.set_ylabel("cumulative probability")
             axis.set_xlabel("NPV difference, paired per truth")
             axis.grid(alpha=.3)
+            axis.xaxis.set_major_locator(plt.MaxNLocator(5))  # labels apart at column width
         handles, labels = ax0.get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False,
                    bbox_to_anchor=(0.5, 1.0), handlelength=1.5, columnspacing=1.0)

@@ -54,3 +54,6 @@ data/SPE10_CLRM/studies/*
 
 # Distilled results + reference archives (see ARCHIVE.md).
 !archive/**
+
+# Cached toy history-match trace (make_paper_figures.py fig05)
+examples/voi_toy/results/history_match_trace.pkl

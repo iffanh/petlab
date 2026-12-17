@@ -127,7 +127,7 @@ def restyle(fig: matplotlib.figure.Figure, width_in: float, *, height_in: float 
         for t in ax.texts:
             set_text(t, _other_text_pt(t, s))
 
-    for leg in fig.legends:
+    for leg in list(fig.legends):
         _restyle_legend(leg, s, set_text)
     if fig._suptitle is not None:
         set_text(fig._suptitle, LABEL_PT)
@@ -145,9 +145,12 @@ def restyle(fig: matplotlib.figure.Figure, width_in: float, *, height_in: float 
 
 
 def _restyle_legend(leg, s, set_text) -> None:
-    for t in leg.get_texts():
-        set_text(t, LABEL_PT)
-    set_text(leg.get_title(), LABEL_PT)
+    """Legend at print size.
+
+    A legend fixes its spacing in pixels when it is created, so resizing its
+    text afterwards leaves the old, large gaps. A legend from a figure that
+    was shrunk is therefore built again, from its own handles, at print size.
+    """
     for hdl in leg.legend_handles:
         if isinstance(hdl, Line2D):
             _scale_line(hdl, s)
@@ -155,12 +158,30 @@ def _restyle_legend(leg, s, set_text) -> None:
             _scale_collection(hdl, s)
         elif isinstance(hdl, Patch):
             _scale_patch(hdl, s)
-    leg.get_frame().set_linewidth(0.5)
-    leg.handlelength = min(leg.handlelength, 1.6)
-    leg.handletextpad = min(leg.handletextpad, 0.5)
-    leg.borderpad = min(leg.borderpad, 0.3)
-    leg.labelspacing = min(leg.labelspacing, 0.3)
-    leg.columnspacing = min(leg.columnspacing, 1.0)
+    if s > 0.9:  # drawn near print size already: keep it as it is
+        for t in leg.get_texts():
+            set_text(t, LABEL_PT)
+        set_text(leg.get_title(), LABEL_PT)
+        leg.get_frame().set_linewidth(0.5)
+        return
+
+    parent = leg.parent
+    title = leg.get_title().get_text()
+    kw = dict(loc=leg._loc, ncols=leg._ncols, frameon=leg.get_frame_on(),
+              fontsize=LABEL_PT, title=title or None, title_fontsize=LABEL_PT,
+              handlelength=min(leg.handlelength, 1.6), handletextpad=min(leg.handletextpad, 0.5),
+              borderpad=min(leg.borderpad, 0.3), labelspacing=min(leg.labelspacing, 0.3),
+              columnspacing=min(leg.columnspacing, 1.0), borderaxespad=min(leg.borderaxespad, 0.3),
+              markerscale=leg.markerscale, numpoints=leg.numpoints, scatterpoints=leg.scatterpoints)
+    if leg._bbox_to_anchor is not None:
+        kw["bbox_to_anchor"] = leg._bbox_to_anchor
+    handles = list(leg.legend_handles)
+    labels = [t.get_text() for t in leg.get_texts()]
+    leg.remove()
+    new = parent.legend(handles, labels, **kw)
+    new.get_frame().set_linewidth(0.5)
+    for t in new.get_texts():
+        set_text(t, LABEL_PT)
 
 
 @contextlib.contextmanager
