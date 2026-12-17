@@ -108,3 +108,6 @@ it. `requirements.txt` is kept for the old `pip install -r requirements.txt`
 workflow, but the `pyproject.toml` extras above are the more precise/lighter
 option (e.g. it doesn't force a C-compiler-requiring `chaospy` install on
 you just to use the default ES-MDA + DFTR path).
+## License
+
+MIT. See [LICENSE](LICENSE).
