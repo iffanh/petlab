@@ -1,0 +1,628 @@
+{
+  "Name": "SPE10_closed_v2d_s2",
+  "prior": {
+    "Name": "SPE10_CLRM_Prior",
+    "Ne": 50,
+    "n_parallel": 12,
+    "root": "./data/SPE10_CLRM/SPE10_CLRM.DATA",
+    "parameters": [
+      {
+        "Name": "$PERMXARR",
+        "Type": "IncrementalArray",
+        "Distribution": {
+          "parameters": {
+            "prefix": "data/SPE10_CLRM/studies/truth_1_singleperm/PERMX_",
+            "suffix": ".INC"
+          }
+        }
+      },
+      {
+        "Name": "$PERMYARR",
+        "Type": "IncrementalArray",
+        "Distribution": {
+          "parameters": {
+            "prefix": "data/SPE10_CLRM/studies/truth_1_singleperm/PERMY_",
+            "suffix": ".INC"
+          }
+        }
+      },
+      {
+        "Name": "$PERMZARR",
+        "Type": "IncrementalArray",
+        "Distribution": {
+          "parameters": {
+            "prefix": "data/SPE10_CLRM/studies/truth_1_singleperm/PERMZ_",
+            "suffix": ".INC"
+          }
+        }
+      }
+    ],
+    "controls": [
+      {
+        "Name": "$PROD1BHP1",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP1",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP1",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP1",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP1",
+        "Default": 300.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP2",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP2",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP2",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP2",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP2",
+        "Default": 300.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP3",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP3",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP3",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP3",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP3",
+        "Default": 300.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP4",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP4",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP4",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP4",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP4",
+        "Default": 300.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP5",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP5",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP5",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP5",
+        "Default": 150.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP5",
+        "Default": 300.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      }
+    ],
+    "vectors": {
+      "summary": [
+        "FOPR",
+        "FWPR",
+        "FLPR",
+        "FWIR",
+        "FOPT",
+        "FWPT",
+        "FWCT",
+        "WBHP",
+        "WOPR",
+        "WWPR",
+        "WWCT",
+        "WWIR"
+      ],
+      "static3d": [],
+      "dynamic3d": []
+    },
+    "historymatching": {
+      "method": "ESMDA",
+      "updatepath": "./simulations/historymatch/spe10_demo/posterior",
+      "model3d": [
+        "$PERMXARR",
+        "$PERMYARR",
+        "$PERMZARR"
+      ],
+      "timestep": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/YEARS.npy",
+      "objectives": {
+        "WOPR:PROD1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD1.npy",
+        "WWCT:PROD1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD1.npy",
+        "WOPR:PROD2": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD2.npy",
+        "WWCT:PROD2": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD2.npy",
+        "WOPR:PROD3": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD3.npy",
+        "WWCT:PROD3": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD3.npy",
+        "WOPR:PROD4": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WOPR:PROD4.npy",
+        "WWCT:PROD4": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWCT:PROD4.npy",
+        "WWIR:INJ1": "./simulations/storage/SPE10_CLRM_Truth/results/summary/SPE10_CLRM_100/WWIR:INJ1.npy"
+      },
+      "ncomponent": 20,
+      "alphas": [
+        9.333,
+        7.0,
+        4.0,
+        2.0
+      ],
+      "inflation": 1.0,
+      "inflation_decay": 1.0,
+      "observation_error": 0.05,
+      "max_observation_times": 3,
+      "seed": 2,
+      "assimilate": true,
+      "scale_free_degenerate_filter": true,
+      "min_error_fraction_of_spread": 0.25,
+      "assimilate_from_stage": 0,
+      "reassimilate_from_prior": true
+    },
+    "optimization": {
+      "parameters": {
+        "maxIter": 15,
+        "optimizer": "DFTR",
+        "costFunction": "NPV",
+        "constraints": {
+          "FOPT": {
+            "type": "inequality",
+            "value": 2300000.0,
+            "timestep": "last",
+            "minimum": true,
+            "robustness": {
+              "type": "percentile",
+              "value": 90
+            },
+            "is_active": true
+          }
+        },
+        "constants": {
+          "gamma_0": 0.6,
+          "gamma_1": 0.8,
+          "gamma_2": 1.5,
+          "eta_1": 1e-12,
+          "eta_2": 1e-11,
+          "mu": 0.01,
+          "gamma_vartheta": 0.1,
+          "kappa_vartheta": 0.0001,
+          "kappa_radius": 0.8,
+          "kappa_mu": 10,
+          "kappa_tmd": 0.01,
+          "init_radius": 0.5,
+          "stopping_radius": 1e-05,
+          "L_threshold": 10.0
+        },
+        "options": {
+          "budget": 102,
+          "max_points": 26
+        }
+      }
+    }
+  },
+  "truth": {
+    "Name": "SPE10_CLRM_Truth",
+    "Ne": 1,
+    "n_parallel": 14,
+    "root": "./data/SPE10_CLRM/SPE10_CLRM.DATA",
+    "parameters": [
+      {
+        "Name": "$PERMXARR",
+        "Type": "IncrementalArray",
+        "Distribution": {
+          "parameters": {
+            "prefix": "data/SPE10_CLRM/studies/truth_1_singleperm/PERMX_",
+            "suffix": ".INC"
+          }
+        }
+      },
+      {
+        "Name": "$PERMYARR",
+        "Type": "IncrementalArray",
+        "Distribution": {
+          "parameters": {
+            "prefix": "data/SPE10_CLRM/studies/truth_1_singleperm/PERMY_",
+            "suffix": ".INC"
+          }
+        }
+      },
+      {
+        "Name": "$PERMZARR",
+        "Type": "IncrementalArray",
+        "Distribution": {
+          "parameters": {
+            "prefix": "data/SPE10_CLRM/studies/truth_1_singleperm/PERMZ_",
+            "suffix": ".INC"
+          }
+        }
+      }
+    ],
+    "controls": [
+      {
+        "Name": "$PROD1BHP1",
+        "Default": 215.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP1",
+        "Default": 223.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP1",
+        "Default": 185.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP1",
+        "Default": 222.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP1",
+        "Default": 400.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP2",
+        "Default": 188.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP2",
+        "Default": 199.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP2",
+        "Default": 125.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP2",
+        "Default": 81.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP2",
+        "Default": 300.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP3",
+        "Default": 152.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP3",
+        "Default": 227.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP3",
+        "Default": 223.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP3",
+        "Default": 90.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP3",
+        "Default": 314.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP4",
+        "Default": 143.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP4",
+        "Default": 238.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP4",
+        "Default": 71.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP4",
+        "Default": 226.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP4",
+        "Default": 284.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD1BHP5",
+        "Default": 232.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD2BHP5",
+        "Default": 238.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD3BHP5",
+        "Default": 236.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$PROD4BHP5",
+        "Default": 87.0,
+        "lb": 50,
+        "ub": 250,
+        "type": "float"
+      },
+      {
+        "Name": "$INJ1BHP5",
+        "Default": 292.0,
+        "lb": 250,
+        "ub": 450,
+        "type": "float"
+      }
+    ],
+    "vectors": {
+      "summary": [
+        "FOPR",
+        "FWPR",
+        "FLPR",
+        "FWIR",
+        "FOPT",
+        "FWPT",
+        "FWCT",
+        "WBHP",
+        "WOPR",
+        "WWPR",
+        "WWCT",
+        "WWIR"
+      ],
+      "static3d": [],
+      "dynamic3d": []
+    },
+    "historymatching": {
+      "method": "ESMDA",
+      "updatepath": "",
+      "model3d": [],
+      "timestep": "",
+      "objectives": {}
+    },
+    "optimization": {
+      "parameters": {
+        "optimizer": "DFTR",
+        "costFunction": "NPV",
+        "constraints": {}
+      }
+    }
+  },
+  "truth_case_number": 201,
+  "stages": [
+    {
+      "checkpoint_years": 1.5989048596851472,
+      "control_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "checkpoint_years": 3.1978097193702943,
+      "control_indices": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "checkpoint_years": 4.7967145790554415,
+      "control_indices": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "checkpoint_years": 6.395619438740589,
+      "control_indices": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "checkpoint_years": 7.994524298425736,
+      "control_indices": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    }
+  ],
+  "updated_parameters": [
+    "$PERMXARR"
+  ],
+  "output_dir": "simulations/clrm/study/closed_v2d_s2",
+  "tied_parameters": {
+    "$PERMYARR": [
+      "$PERMXARR",
+      1.0
+    ],
+    "$PERMZARR": [
+      "$PERMXARR",
+      0.22
+    ]
+  }
+}

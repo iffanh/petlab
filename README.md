@@ -2,6 +2,16 @@
 
 ## An open-source framework for Closed-Loop Reservoir Management (CLRM).
 
+> **Picking this up on a new machine?** Start with
+> **[RECOVERY.md](RECOVERY.md)** — staged instructions from "clone and read
+> the numbers" through to "run a new case". **[ARCHIVE.md](ARCHIVE.md)**
+> explains what is input, what is output, and what can be rebuilt from what.
+>
+> The CLRM study results live in `docs/CLRM_STUDY.md` (SPE10, start at §19)
+> and `docs/CLRM_STUDY_TOY.md` (Barros toy model). Raw simulation output
+> (~350 GB) is deliberately **not** in this repo; the distillate every
+> analysis script actually reads is a separate download — see ARCHIVE.md §4.
+
 `petlab` mutates Eclipse-style `.DATA` decks by substituting `$PLACEHOLDER`
 tokens, runs them through a simulator binary (OPM `flow` or `eclrun`), and
 reads the results back via `resdata` -- so it works non-intrusively with any

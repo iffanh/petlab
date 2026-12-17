@@ -28,7 +28,29 @@ EggModel*
 STOP_REPEATS
 
 # note: the pre-existing `studies/` rule above already covers
-# data/SPE10_CLRM/studies/ -- the truth/prior fields there are regenerated
-# deterministically by data/SPE10_CLRM/generate_study_priors.py, and the
-# configs by examples/optimization/spe10/make_study_configs.py, so neither
-# is tracked. See docs/CLRM_STUDY.md.
+# data/SPE10_CLRM/studies/ -- the truth/prior *fields* there are regenerated
+# deterministically by data/SPE10_CLRM/generate_study_priors.py (and the
+# single-PERM / synthetic-truth generators beside it), so they are not
+# tracked. See docs/CLRM_STUDY.md and ARCHIVE.md.
+
+# ---------------------------------------------------------------------
+# Exceptions, added 2026-12-17 for the GitHub backup. Everything below is
+# deliberately tracked despite the broad rules above.
+# ---------------------------------------------------------------------
+
+# The study CONFIGS are *not* regenerable: make_study_configs.py only knows
+# the real-truth `_t1` matrix, while every v2/v3 config was hand-derived.
+# Losing these would make the study irreproducible, so they are tracked at
+# their original paths (the run pipeline reads them from here).
+!data/SPE10_CLRM/studies/
+data/SPE10_CLRM/studies/*
+!data/SPE10_CLRM/studies/configs/
+!data/SPE10_CLRM/studies/configs/*.json
+
+# Figures are study output, but they are the paper's deliverable and cost
+# ~50 MB, so they are kept rather than regenerated.
+!docs/figures/**
+!examples/voi_toy/results/**/*.png
+
+# Distilled results + reference archives (see ARCHIVE.md).
+!archive/**
