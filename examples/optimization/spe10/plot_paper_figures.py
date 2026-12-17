@@ -205,7 +205,7 @@ def fig_structure_assim_column():
     rc = {"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
           "xtick.labelsize": 6.5, "ytick.labelsize": 7}
     with plt.rc_context(rc):
-        fig, axes = plt.subplots(2, 2, figsize=(3.4, 3.6))
+        fig, axes = plt.subplots(2, 2, figsize=(3.4, 3.8))
         xs = [0, 1, 2]
         bbox = dict(facecolor="white", edgecolor="none", alpha=0.8, pad=0.8)
         for ax, (arm, label) in zip(axes.flat, SCENARIOS):
@@ -229,7 +229,11 @@ def fig_structure_assim_column():
             ax.grid(axis="y", alpha=.3, zorder=0)
         for ax in axes[:, 0]:
             ax.set_ylabel("NPV [M USD]")
-        fig.tight_layout(pad=0.3, h_pad=0.8, w_pad=0.6)
+        handles = [plt.Line2D([], [], color=c, lw=1.3, marker="o", ms=4) for c in C_CLOSED]
+        fig.legend(handles, [f"closed, seed {s}" for s in (1, 2, 3)], loc="upper center",
+                   ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.5, 1.0),
+                   handlelength=1.5, columnspacing=1.2)
+        fig.tight_layout(pad=0.3, h_pad=0.8, w_pad=0.6, rect=(0, 0, 1, 0.94))
         p = f"{OUT}/paper_structure_vs_assimilation_column.png"
         fig.savefig(p, dpi=400); plt.close(fig)
     print(f"wrote {p}")
