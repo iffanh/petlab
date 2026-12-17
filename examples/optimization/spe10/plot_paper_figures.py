@@ -202,10 +202,11 @@ def fig_structure_assim_column():
     charts drawn at print size (3.4 in wide), so the fonts come out at
     7-8 pt in the paper without any scaling. Reads only the final NPVs,
     so archive/results/ is enough; the simulation distillate is not needed."""
-    rc = {"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-          "xtick.labelsize": 6.5, "ytick.labelsize": 7}
+    from petlab.paperstyle import COLUMN_WIDTH_IN, LABEL_PT, TICK_PT
+    rc = {"font.size": LABEL_PT, "axes.titlesize": LABEL_PT, "axes.labelsize": LABEL_PT,
+          "xtick.labelsize": TICK_PT, "ytick.labelsize": TICK_PT}
     with plt.rc_context(rc):
-        fig, axes = plt.subplots(2, 2, figsize=(3.4, 3.8))
+        fig, axes = plt.subplots(2, 2, figsize=(COLUMN_WIDTH_IN, 3.7))
         xs = [0, 1, 2]
         bbox = dict(facecolor="white", edgecolor="none", alpha=0.8, pad=0.8)
         for ax, (arm, label) in zip(axes.flat, SCENARIOS):
@@ -215,25 +216,27 @@ def fig_structure_assim_column():
             closed = [npv(f"closed_{GEN}{arm}_s{s}") / 1e6 for s in seeds]
             ax.plot([xs[0], xs[1]], [ol, na], color="#444444", lw=1.8, marker="o", ms=4, zorder=3)
             ax.annotate(f"{na - ol:+.1f}", xy=(0.5, (ol + na) / 2), xytext=(5, -4),
-                        textcoords="offset points", ha="left", va="top", fontsize=7, color="#444444",
+                        textcoords="offset points", ha="left", va="top", fontsize=TICK_PT, color="#444444",
                         fontweight="bold", bbox=bbox)
             for c, color in zip(closed, C_CLOSED):
                 ax.plot([xs[1], xs[2]], [na, c], color=color, lw=1.3, marker="o", ms=4, zorder=3)
             mean_assim = np.mean(closed) - na
             ax.annotate(f"{mean_assim:+.1f} avg", xy=(2.0, na), xytext=(6, -4),
-                        textcoords="offset points", ha="right", va="top", fontsize=7, color=C_ASSIM,
+                        textcoords="offset points", ha="right", va="top", fontsize=TICK_PT, color=C_ASSIM,
                         fontweight="bold", bbox=bbox)
-            ax.set_xticks(xs); ax.set_xticklabels(["openloop", "noassim", "closed"])
+            ax.set_xticks(xs)
+            ax.set_xticklabels(["openloop", "noassim", "closed"], rotation=25, ha="right",
+                               rotation_mode="anchor")
             ax.set_xlim(-0.35, 2.35)
             ax.set_title(label.replace("\n", " "))
             ax.grid(axis="y", alpha=.3, zorder=0)
         for ax in axes[:, 0]:
             ax.set_ylabel("NPV [M USD]")
         handles = [plt.Line2D([], [], color=c, lw=1.3, marker="o", ms=4) for c in C_CLOSED]
-        fig.legend(handles, [f"closed, seed {s}" for s in (1, 2, 3)], loc="upper center",
-                   ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.5, 1.0),
+        fig.legend(handles, [f"closed s{s}" for s in (1, 2, 3)], loc="upper center",
+                   ncol=3, frameon=False, fontsize=TICK_PT, bbox_to_anchor=(0.5, 1.0),
                    handlelength=1.5, columnspacing=1.2)
-        fig.tight_layout(pad=0.3, h_pad=0.8, w_pad=0.6, rect=(0, 0, 1, 0.94))
+        fig.tight_layout(pad=0.3, h_pad=0.6, w_pad=0.5, rect=(0, 0, 1, 0.935))
         p = f"{OUT}/paper_structure_vs_assimilation_column.png"
         fig.savefig(p, dpi=400); plt.close(fig)
     print(f"wrote {p}")
@@ -251,7 +254,7 @@ def fig_controls():
                 (f"noassim_{GEN}{arm}", "noassim", C_NOASSIM, ":")]
         runs += [(f"closed_{GEN}{arm}_s{s}", f"closed s{s}", color, "-")
                  for s, color in zip((1, 2, 3), C_CLOSED)
-                 if os.path.exists(f"{B}/closed_{GEN}{arm}_s{s}/clrm_result.json")]
+                 if has_result(f"closed_{GEN}{arm}_s{s}")]
         for row, well in enumerate(WELLS):
             ax = axes[row][col]
             for case, rlabel, color, ls in runs:

@@ -496,6 +496,61 @@ def npv_by_feasibility():
     print(f"wrote {p}")
 
 
+def npv_by_feasibility_column():
+    """npv_by_feasibility() drawn for one journal column (76 mm). Same
+    boxes and counts; short panel titles (the constraint levels are in
+    the paper's text), NPV in thousands so the axis labels stay narrow,
+    and the legend in one row above the panels."""
+    from petlab.paperstyle import COLUMN_WIDTH_IN, LABEL_PT, TICK_PT
+    short = {"unconstrained": "unconstrained", "capped": "capped",
+             "demanding_var": "demanding VaR", "demanding_cvar": "demanding CVaR"}
+    th = truths()
+    feas_color, infeas_color = "#2ca02c", "#d62728"
+    rc = {"font.size": LABEL_PT, "axes.titlesize": LABEL_PT, "axes.labelsize": LABEL_PT,
+          "xtick.labelsize": TICK_PT, "ytick.labelsize": TICK_PT, "legend.fontsize": LABEL_PT}
+    with plt.rc_context(rc):
+        fig, ax2d = plt.subplots(2, 2, figsize=(COLUMN_WIDTH_IN, 3.7), sharey=True)
+        ax = ax2d.flatten()
+        for a, arm in enumerate(ARMS):
+            positions, data, colors, ns, mode_ticks = [], [], [], [], []
+            pos = 1.0
+            for m in MODES:
+                npv = np.array([r["npv"] for r in load(m, arm)["runs"]]) / 1e3
+                feas = _realised_feasible(arm, m, th)
+                mode_positions = []
+                for mask, color in ((feas, feas_color), (~feas, infeas_color)):
+                    if mask.sum() > 0:
+                        positions.append(pos); data.append(npv[mask]); colors.append(color)
+                        ns.append(int(mask.sum())); mode_positions.append(pos)
+                    pos += 1.0
+                mode_ticks.append(sum(mode_positions) / len(mode_positions))
+                pos += 0.8
+            bp = ax[a].boxplot(data, positions=positions, widths=0.8, whis=(10, 90), showfliers=True,
+                               patch_artist=True,
+                               flierprops=dict(markersize=2, markeredgewidth=0.4),
+                               medianprops=dict(color="#ff7f0e", lw=0.8),
+                               whiskerprops=dict(lw=0.6), capprops=dict(lw=0.6),
+                               boxprops=dict(lw=0.5))
+            for patch, c in zip(bp["boxes"], colors):
+                patch.set_facecolor(c); patch.set_alpha(.45)
+            for p_, n, d in zip(positions, ns, data):
+                ax[a].annotate(f"n={n}", xy=(p_, d.max()), xytext=(0, 1.5), textcoords="offset points",
+                               ha="center", va="bottom", fontsize=TICK_PT)
+            ax[a].set_xticks(mode_ticks)
+            ax[a].set_xticklabels(MODES, rotation=25, ha="right", rotation_mode="anchor")
+            ax[a].set_title(short[arm], pad=3)
+            ax[a].grid(alpha=.3, axis="y", lw=0.5)
+            ax[a].margins(y=0.13)
+            ax[a].set_ylabel(r"NPV [$\times 10^3$]")
+            ax[a].label_outer()
+        handles = [plt.Rectangle((0, 0), 1, 1, fc=feas_color, alpha=.45, label="feasible"),
+                   plt.Rectangle((0, 0), 1, 1, fc=infeas_color, alpha=.45, label="infeasible")]
+        fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
+                   bbox_to_anchor=(0.5, 1.0), handlelength=1.2, columnspacing=1.2)
+        fig.tight_layout(pad=0.3, h_pad=0.6, w_pad=0.4, rect=(0, 0, 1, 0.94))
+        p = f"{OUT}/npv_by_feasibility_column.png"; fig.savefig(p, dpi=600); plt.close(fig)
+    print(f"wrote {p}")
+
 def feasibility_transitions():
     """For each constrained arm, does moving from one mode to the next
     (structure: openloop->noassim; assimilation: noassim->closed; total:
@@ -1142,10 +1197,13 @@ def npv_cdf_paired_column():
     top panel so it covers no curve."""
     SCEN_COLORS = {"unconstrained": "#888888", "capped": "#2ca02c",
                    "demanding_var": "#1f77b4", "demanding_cvar": "#d62728"}
-    rc = {"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-          "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7}
+    from petlab.paperstyle import COLUMN_WIDTH_IN, LABEL_PT, TICK_PT
+    short = {"unconstrained": "unconstrained", "capped": "capped",
+             "demanding_var": "demanding VaR", "demanding_cvar": "demanding CVaR"}
+    rc = {"font.size": LABEL_PT, "axes.titlesize": LABEL_PT, "axes.labelsize": LABEL_PT,
+          "xtick.labelsize": TICK_PT, "ytick.labelsize": TICK_PT, "legend.fontsize": LABEL_PT}
     with plt.rc_context(rc):
-        fig = plt.figure(figsize=(3.4, 6.4))
+        fig = plt.figure(figsize=(COLUMN_WIDTH_IN, 6.2))
         gs = fig.add_gridspec(3, 1, hspace=0.55)
         ax0 = fig.add_subplot(gs[0])
         ax1 = fig.add_subplot(gs[1])
@@ -1155,7 +1213,7 @@ def npv_cdf_paired_column():
             npv_noas = np.array([r["npv"] for r in load("noassim", arm)["runs"]])
             d = np.sort(npv_noas - npv_open)
             ax0.step(d, np.arange(1, len(d) + 1) / len(d), where="post",
-                     color=SCEN_COLORS[arm], label=ARM_LABEL[arm], lw=1.1)
+                     color=SCEN_COLORS[arm], label=short[arm], lw=1.1)
         ax0.set_title("structure (noassim - openloop)")
         for axis, feasible_only, title in (
             (ax1, False, "assimilation (closed - noassim): all truths"),
@@ -1182,8 +1240,8 @@ def npv_cdf_paired_column():
         handles, labels = ax0.get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False,
                    bbox_to_anchor=(0.5, 1.0), handlelength=1.5, columnspacing=1.0)
-        fig.subplots_adjust(left=0.16, right=0.97, top=0.885, bottom=0.07)
-        p = f"{OUT}/npv_cdf_paired_column.png"; fig.savefig(p, dpi=400); plt.close(fig)
+        fig.subplots_adjust(left=0.17, right=0.97, top=0.895, bottom=0.07)
+        p = f"{OUT}/npv_cdf_paired_column.png"; fig.savefig(p, dpi=600); plt.close(fig)
     print(f"wrote {p}")
 
 if __name__ == "__main__":
