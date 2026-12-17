@@ -20,12 +20,15 @@ Background on what is input vs output is in [ARCHIVE.md](ARCHIVE.md).
 Two things must come off it by hand; everything else is on GitHub.
 
 ```bash
-# 436 MB, 376,783 files. Everything the analysis/plot scripts read.
+# Two files, 436 MB + 648 MB. Everything the analysis/plot scripts read.
 scp <olduser>@<oldhost>:/home/muhammih/journal/petlab_backup/clrm_simulation_distillate.tar.gz .
+scp <olduser>@<oldhost>:/home/muhammih/journal/petlab_backup/clrm_simulation_supplement.tar.gz .
 
-# verify it arrived intact
-sha256sum clrm_simulation_distillate.tar.gz
-# expect 202a542fe6ef4df56b0115922ba8c51a9bfb72309225cf9ca591ae5470762612
+# verify they arrived intact
+sha256sum -c - <<'EOF'
+202a542fe6ef4df56b0115922ba8c51a9bfb72309225cf9ca591ae5470762612  clrm_simulation_distillate.tar.gz
+113fd75c8339b600282e9c927c930c8f795673cc84eef565b802344d808fc698  clrm_simulation_supplement.tar.gz
+EOF
 ```
 
 Full manifest in [archive/DISTILLATE.md](archive/DISTILLATE.md). Keep it
@@ -97,6 +100,7 @@ relative to it:
 
 ```bash
 tar -xzf /path/to/clrm_simulation_distillate.tar.gz   # creates simulations/clrm/study/...
+tar -xzf /path/to/clrm_simulation_supplement.tar.gz   # decks + sampled_parameters
 ls simulations/clrm/study          # expect 29 run directories
 ```
 

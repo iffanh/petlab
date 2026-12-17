@@ -84,21 +84,27 @@ family on log-PERMX spread, z = +2.73).
 
 ## 4. The simulation distillate (downloaded separately, not in git)
 
-`clrm_simulation_distillate.tar.gz` (436 MB, sha256 `202a542f...`, manifest in
-`archive/DISTILLATE.md`) — **not pushed to GitHub by choice**;
-download it off the old machine manually. It holds, for all 29 runs:
+**Two files**, neither pushed to GitHub by choice; download both off the old
+machine manually. Full manifest and checksums in `archive/DISTILLATE.md`.
 
-- `clrm_result.json` and `checkpoint.json`
-- every `*/results/summary/**/*.npy` — the per-stage ensemble and realised-truth
-  production vectors (FOPT, WOPR, WWCT, WWIR, YEARS, ...)
-- every `*/posterior/*.npy` — the ES-MDA posterior parameter fields
+| file | size | files | holds |
+|---|---|---|---|
+| `clrm_simulation_distillate.tar.gz` | 436 MB | 376,783 | `clrm_result.json`, `checkpoint.json`, every `*/results/summary/**/*.npy`, every `*/posterior/*.npy` |
+| `clrm_simulation_supplement.tar.gz` | 648 MB | 24,894 | the truth decks, the ensemble member decks, and every `*/sampled_parameters/*.npy` |
 
-376,783 files, preserved at their **original relative paths** under
-`simulations/clrm/study/`. Untar it at the repo root and every plotting and
-analysis script works unmodified, because that is exactly where they look.
+The supplement exists because an audit of what each plotting script actually
+opens found three paths the first archive missed: `plot_perm_maps.py` reads
+the truth permeability out of a **deck**, not an `.INC`, and builds its prior
+panel from the **ensemble member decks**; `plot_truth_summary.py` and
+`compare_studies.py` read `sampled_parameters/*.npy`.
 
-What it deliberately omits: the decks, restart files and binary simulator
-output — the other ~349 GB, which nothing downstream reads.
+Both preserve their **original relative paths** under
+`simulations/clrm/study/`. Untar both at the repo root and every plotting and
+analysis script works unmodified. **Verified end to end**: a clean clone plus
+these two archives regenerates all 83 SPE10 figures and the toy set.
+
+What they deliberately omit: restart files and binary simulator output — the
+other ~349 GB, which nothing downstream reads.
 
 ---
 
