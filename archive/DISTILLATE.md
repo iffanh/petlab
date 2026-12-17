@@ -1,15 +1,16 @@
 # CLRM simulation archives — what the two tarballs are
 
-An identical copy of this file sits next to the tarballs themselves, so it
-travels with them. Written for whoever restores this on another machine,
-most likely future you. These two tarballs are the **simulation-side half** of the backup of
-the SPE10 closed-loop reservoir management (CLRM) study. The other half —
-code, docs, study configs, figures, and the headline numbers — is on GitHub
-at **github.com/iffanh/petlab**.
+An identical copy of this file sits next to the tarballs themselves, so the
+description travels with them.
 
-Neither half is sufficient alone. The repo gives you every *conclusion*;
-these archives give you the *arrays underneath them*, so figures and
-analyses can be rebuilt rather than merely re-read.
+These two tarballs are the **simulation-side half** of the backup of the
+SPE10 closed-loop reservoir management (CLRM) study. The other half — code,
+docs, study configs, figures, and the headline numbers — is on GitHub at
+**github.com/iffanh/petlab**.
+
+Neither half is sufficient alone. The repo holds every *conclusion*; these
+archives hold the *arrays underneath them*, so figures and analyses can be
+rebuilt rather than only re-read.
 
 ---
 
@@ -215,7 +216,7 @@ simulator working directories — roughly 349 GB. Nothing downstream reads
 them. Their only use would be forensic re-inspection of a specific
 simulation, and even then a rerun would be the normal route.
 
-Be aware that a rerun is **a new sample, not a replay**: optimizer paths on
+A rerun is **a new sample, not a replay**: optimizer paths on
 this problem are strongly path-dependent (three warm starts on the same
 truth landed 23% apart), so a rerun will not reproduce a stored NPV exactly.
 That is a property of the problem, documented in the study, not a defect in
